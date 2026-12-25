@@ -17,14 +17,14 @@ input[type=range]{width:200px;padding:0;margin:0 6px;border:0;background:none;ac
 .nm{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ic{height:28px;width:auto;max-width:none;vertical-align:middle}img.ic[src*="school-6"]{height:44px}
 .detail{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;align-items:start}
-.art{text-align:center}.art>img{max-width:100%;max-height:75vh;border-radius:12px}.art>img.small{width:300px}.art h1{margin:0;font-size:26px}
+.art{text-align:center}.art>img{max-width:100%;max-height:75vh;border-radius:12px}.art>img.small{width:300px;aspect-ratio:5/4}.art h1{margin:0;font-size:26px}
 .panel{background:var(--card);border:3px solid var(--line);border-radius:14px;padding:12px}
 .row{display:flex;gap:10px;align-items:center;padding:5px 4px;border-bottom:2px dotted var(--line)}
 .row b{margin-left:auto;font-size:19px;font-variant-numeric:tabular-nums}.row i{width:42px;text-align:center;font-style:normal;font-weight:800;background:var(--line);color:var(--blue);border-radius:6px}
 .add{display:flex;font-size:12px;padding:0 56px 0 16px;opacity:.8}.add b{margin-left:auto;color:var(--blue);font-size:13px}
 .stat{border-bottom:2px dotted var(--line)}.stat .row{border-bottom:0}.add:last-child{padding-bottom:4px}
 .icons{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:18px 0}.picker{display:flex;flex-wrap:wrap;gap:8px}.picker span{height:0;margin-top:-8px}
-.mrow{display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap}.mpic{width:200px}.mpic img{display:block;width:100%;border-radius:6px}.mskills{flex:1;min-width:240px}.mskills article:first-child{margin-top:0}.mem h2{margin:20px 0 8px;font-size:20px}
+.mrow{display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap}.mpic{width:200px}.mpic img{display:block;width:100%;border-radius:6px;aspect-ratio:25/14}.mskills{flex:1;min-width:240px}.mskills article:first-child{margin-top:0}.mem h2{margin:20px 0 8px;font-size:20px}
 article.relic{border-left-color:var(--pink)}.rhead{display:flex;align-items:center;gap:8px;margin-bottom:4px}.rhead img{width:32px;height:32px;border-radius:4px;flex-shrink:0}.rhead small{display:block;opacity:.75;font-weight:400}.rtier{color:var(--pink);font-weight:700;margin-right:4px}
 .mtags{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 8px}.mtags span{font-size:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1px 8px;opacity:.9}
 .note{background:var(--card);border:2px solid var(--line);border-left:4px solid var(--pink);border-radius:10px;padding:8px 14px;margin-bottom:12px;font-size:13px;line-height:1.45;opacity:.92}.note b{color:var(--pink)}
@@ -110,7 +110,7 @@ function detail(c){
 <p class="icons">${icons('attr',c)} ${icon('type',c)} ${icon('role',c)} <span>Position: <b>${esc(label(c.pos))}</b></span></p><div id="st">${statRows(c)}</div>`,
   skills:`<p>${toggle()} ${slider()}</p>${c.skills.map(skill).join('')}`,
   info:`<p>${toggle()}</p><article>${esc(tx(c,'desc').replace(/\\n/g,'\n'))}</article><dl>${[['hobby','Hobby'],['birth','Birthplace'],['fav','Likes']].map(([k,l])=>`<dt>${l}<dd>${esc(tx(c,k))}`).join('')}<dt>Released<dd>${esc(c.date||'?')}<dt>Team<dd>${icon('team',c)}<dt>School<dd>${icon('school',c)}</dl>`};
-  view.innerHTML=`<div class="detail"><div class="art"><img src="art/${c.id}.png" alt="" onerror="this.onerror=()=>this.remove();this.className='small';this.src='wiki/img/units/${c.id}.png'"><div>${icon('rarity',c)}</div><div>${esc(tx(c,'title'))}</div><h1>${esc(tx(c,'name'))}</h1></div>
+  view.innerHTML=`<div class="detail"><div class="art"><img class="small" src="wiki/img/units/${c.id}.png" alt="" onerror="this.remove()"><div>${icon('rarity',c)}</div><div>${esc(tx(c,'title'))}</div><h1>${esc(tx(c,'name'))}</h1></div>
 <div class="panel"><div class="tabs">${[['stats','Stats'],['skills','Skills'],['info','Student info']].map(([k,l])=>`<button aria-pressed="${tab===k}" onclick="tab='${k}';render()">${l}</button>`).join('')}</div>${body[tab]}</div></div>`;
 }
 let mq='', mrar='';
