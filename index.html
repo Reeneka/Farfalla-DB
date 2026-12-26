@@ -521,6 +521,7 @@
     <nav>
       <a href="#c" onclick="if (location.hash === '#c') window.scrollTo({ top: 0, behavior: 'smooth' })">Characters</a>
       <a href="#m" onclick="if (location.hash === '#m') window.scrollTo({ top: 0, behavior: 'smooth' })">Memories</a>
+      <a href="#k" onclick="if (location.hash === '#k') window.scrollTo({ top: 0, behavior: 'smooth' })">Combat</a>
     </nav>
     <div id="view"></div>
   </main>
@@ -49382,6 +49383,19 @@ function memories() {
   memList();
 }
 
+let ctab = 'dmg';
+
+function combat() {
+  const card = (title, body = '') => `<article><h3>${title}</h3>${body}</article>`;
+  const tab = (k, name) => `<button aria-pressed="${ctab === k}" onclick="ctab='${k}';render()">${name}</button>`;
+  const body = ctab === 'dmg'
+    ? card('Damage Formula', '(ATK − Enemy DEF) × Skill Power × (1 + Type DMG %) × (1 + Weakness 25% + Attribute DMG %) × Crit (1.5 + CRT DMG %)')
+      + card('Attack Formula', '(Base + Rarity + Affinity + Module + Academy Type + Academy Attribute + Maze Gear) × (1 + Module ATK %) × (1 + Synergy % − Row Penalty %) × (1 + Skill ATK %) + Memory Flat ATK')
+      + '<p><small>Notes: these apply outside Maze. Decimals are dropped by the game (rounded down).</small></p>'
+    : [["Poison", "At the start of the Affected Unit’s actions, the Unit takes damage equal to 10% of its current HP (capped at 100% of the Applier’s ATK). Some Units deal different Poison damage, e.g. Lucia’s EX deals 30% of current HP (still capped by the 100% Applier’s ATK lol)."], ["Burn", "At the start of the Affected Unit’s actions, the Unit takes damage equal to 30% of the Applier’s ATK."], ["Stun", "The Affected Unit can’t act. Cancels a charging skill (like the balls). The Unit will lose their AP on their turn to cleanse the Stun. If the Unit has a maxed EX Gauge, all EX Gauge will be lost too. Can’t be self-cleansed since the Unit can’t act duh. Cleanse from another source will cleanse it."], ["Freeze", "The Affected Unit can’t act. Cancels a charging skill (like the balls). The Unit will lose their AP on their turn to cleanse the Freeze. If the Unit has a maxed EX Gauge, all EX Gauge will be lost too. Can’t be self-cleansed since the Unit can’t act duh. Cleanse from another source will cleanse it.\nIf the Unit is hit during Freeze, they take 50% more damage and the Freeze is removed."], ["Confusion", "The Affected Unit’s Active Skill attacks hit their own side, and their damage is reduced by a % set by the Applier’s skill. If the Confused attacker’s ATK is equal to or lower than the target’s DEF, 10% of ATK is used instead of the usual (ATK − DEF)."], ["Blindness", "The Affected Unit’s skills have a chance to miss, set by the Applier’s skill (up to 100%)."]].map(([n, t]) => card(n, t)).join('');
+  view.innerHTML = `<div class="tabs">${tab('dmg', 'Damage Formula')}${tab('status', 'Abnormal Status')}</div>${body}`;
+}
+
 function render() {
   const h = location.hash.slice(1);
   const c = D.c.find(x => 'c' + x.id === h);
@@ -49389,6 +49403,8 @@ function render() {
     detail(c);
   } else if (h === 'm') {
     memories();
+  } else if (h === 'k') {
+    combat();
   } else {
     list();
   }
