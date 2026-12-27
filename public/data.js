@@ -34285,15 +34285,15 @@ const D = {
       [
         [
           1,
-          "(Activation Limit) Activates before another ally in the back line is attacked by an enemy with an Active Skill. Applies 1 Baton to the attacking enemy, lowering its ATK by {0}% for this action (stackable), and draws the attack to self, taking it in their place, until the action ends. Does not activate if own HP is below 40%."
+          "(Activation Limit) Activates before another ally is attacked by Back Row enemy Active Skill. Applies 1 Baton to the attacking enemy, lowering its ATK by {0}% for this action (stackable), and draws the attack to self, taking it in their place, until the action ends. Does not activate if own HP is below 40%."
         ],
         [
           11,
-          "(Activation Limit) Activates before another ally in the back line is attacked by an enemy with an Active Skill. Grants self an effect that nullifies debuffs taken during this action, then applies 1 Baton to the attacking enemy, lowering its ATK by {0}% for this action (stackable), and draws the attack to self, taking it in their place, until the action ends. Does not activate if own HP is below 40%."
+          "(Activation Limit) Activates before another ally is attacked by Back Row enemy Active Skill. Grants self an effect that nullifies debuffs taken during this action, then applies 1 Baton to the attacking enemy, lowering its ATK by {0}% for this action (stackable), and draws the attack to self, taking it in their place, until the action ends. Does not activate if own HP is below 40%."
         ],
         [
           12,
-          "(Activation Limit) Activates before another ally in the back line is attacked by an enemy with an Active Skill. Grants self an effect that nullifies debuffs taken during this action, then applies 1 Baton to the attacking enemy, lowering its ATK by {0}% for this action (stackable), and draws the attack to self, taking it in their place, until the action ends. Also lowers the ATK of the enemy back line by {1}% for 3 actions (stackable). Does not activate if own HP is below 40%."
+          "(Activation Limit) Activates before another ally is attacked by Back Row enemy Active Skill. Grants self an effect that nullifies debuffs taken during this action, then applies 1 Baton to the attacking enemy, lowering its ATK by {0}% for this action (stackable), and draws the attack to self, taking it in their place, until the action ends. Also lowers the ATK of the enemy back line by {1}% for 3 actions (stackable). Does not activate if own HP is below 40%."
         ]
       ],
       {
