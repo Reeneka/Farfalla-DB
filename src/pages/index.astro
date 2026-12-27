@@ -1,28 +1,4 @@
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Muv-Luv Girls Garden Database</title>
-  <link rel="stylesheet" href="/style.css">
-</head>
-<body>
-  <main>
-    <div class="note">
-      work in progress. translation is taken from bullshit. help me to make this more readable.<br>
-      oh yeah, there's a jp toggle to help too~!
-    </div>
-    <nav>
-      <a href="#c" onclick="if (location.hash === '#c') window.scrollTo({ top: 0, behavior: 'smooth' })">Characters</a>
-      <a href="#m" onclick="if (location.hash === '#m') window.scrollTo({ top: 0, behavior: 'smooth' })">Memories</a>
-      <a href="#k" onclick="if (location.hash === '#k') window.scrollTo({ top: 0, behavior: 'smooth' })">Combat</a>
-    </nav>
-    <div id="view"></div>
-  </main>
-
-  <button id="top" type="button" aria-label="Go to top" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })">&#8593; Top</button>
-
-  <script is:inline src="/data.js"></script>
-<script is:inline src="/app.js"></script>
-</body>
-</html>
+---
+import Page from '../layouts/Page.astro';
+---
+<Page title="FarfallaDB" desc="lazy muv-luv girls garden database" path="/" />

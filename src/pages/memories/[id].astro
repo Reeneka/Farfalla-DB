@@ -1,0 +1,10 @@
+---
+import Page from '../../layouts/Page.astro';
+import { D, LABEL } from '../../lib/data.js';
+
+export const getStaticPaths = () => D.m.map(m => ({ params: { id: String(m.id) }, props: { m } }));
+
+const { m } = Astro.props;
+const desc = [LABEL[m.rarity] || m.rarity, ...(m.tags?.[0] || [])].join('\n');
+---
+<Page title={m.en || m.name} desc={desc} path={`/memories/${m.id}`} image={`/wiki/img/memoria/small/${m.art}.png`} />

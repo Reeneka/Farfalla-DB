@@ -1526,7 +1526,7 @@ const D = {
       "pos": "Front",
       "role": "PhysicalAttacker",
       "team": "Chaos Maiden",
-      "school": "Scala Campus",
+      "school": "Scalar Campus",
       "teamId": 201,
       "schoolId": 2,
       "crit": 0.15,
@@ -1552,7 +1552,7 @@ const D = {
         "title": "Hedonistic Wild Card",
         "desc": "Leader of Chaos Maiden. She has a natural genius for piloting, but her personality is nothing but trouble. She's cheerful and charismatic, but also childish and tactless. It seems there's some secret about her origins...",
         "hobby": "Sunbathing",
-        "birth": "Scala",
+        "birth": "Scalar",
         "fav": "Oddly designed knickknacks, animals"
       },
       "date": "2025-09-03",
@@ -1581,7 +1581,7 @@ const D = {
       "pos": "Front",
       "role": "Tank",
       "team": "Chaos Maiden",
-      "school": "Scala Campus",
+      "school": "Scalar Campus",
       "teamId": 201,
       "schoolId": 2,
       "crit": 0.15,
@@ -1607,7 +1607,7 @@ const D = {
         "title": "Rascal in a Loose Yukata",
         "desc": "Leader of Chaos Maiden. She has a natural genius for piloting, but her personality is nothing but trouble. She's cheerful and charismatic, but also childish and tactless. It seems there's some secret about her origins...",
         "hobby": "Sunbathing",
-        "birth": "Scala",
+        "birth": "Scalar",
         "fav": "Oddly designed knickknacks, animals"
       },
       "date": "2025-12-02",
@@ -1636,7 +1636,7 @@ const D = {
       "pos": "FrontBack",
       "role": "IntelligenceAttacker",
       "team": "Chaos Maiden",
-      "school": "Scala Campus",
+      "school": "Scalar Campus",
       "teamId": 201,
       "schoolId": 2,
       "crit": 0.15,
@@ -1662,7 +1662,7 @@ const D = {
         "title": "Freely Sparkling Joker Card",
         "desc": "Leader of Chaos Maiden. She has a natural genius for piloting, but her personality is nothing but trouble. She's cheerful and charismatic, but also childish and tactless. It seems there's some secret about her origins...",
         "hobby": "Sunbathing",
-        "birth": "Scala",
+        "birth": "Scalar",
         "fav": "Oddly designed knickknacks, animals"
       },
       "date": "2026-09-01",
@@ -1691,7 +1691,7 @@ const D = {
       "pos": "Back",
       "role": "Support",
       "team": "Chaos Maiden",
-      "school": "Scala Campus",
+      "school": "Scalar Campus",
       "teamId": 201,
       "schoolId": 2,
       "crit": 0.1,
@@ -1715,9 +1715,9 @@ const D = {
       "en": {
         "name": "Liu Cuilan",
         "title": "Architect of Chaos",
-        "desc": "From the Hualian community in the Scala district. As the daughter of a merchant family, she's picked up a somewhat sharp edge from knowing the world of business, but at heart she's caring and looks after people well. She dislikes being bound to her family's trade and hopes to one day land a stable job with good treatment at a proper company.",
+        "desc": "From the Hualian community in the Scalar district. As the daughter of a merchant family, she's picked up a somewhat sharp edge from knowing the world of business, but at heart she's caring and looks after people well. She dislikes being bound to her family's trade and hopes to one day land a stable job with good treatment at a proper company.",
         "hobby": "Collecting tea leaves and teaware",
-        "birth": "Scala",
+        "birth": "Scalar",
         "fav": "Clean places"
       },
       "date": "2025-09-03",
@@ -1746,7 +1746,7 @@ const D = {
       "pos": "FrontBack",
       "role": "Tank",
       "team": "Chaos Maiden",
-      "school": "Scala Campus",
+      "school": "Scalar Campus",
       "teamId": 201,
       "schoolId": 2,
       "crit": 0.1,
@@ -1770,9 +1770,9 @@ const D = {
       "en": {
         "name": "Liu Cuilan",
         "title": "Bashful Casino Bunny",
-        "desc": "From the Hualian community in the Scala district. As the daughter of a merchant family, she's picked up a somewhat sharp edge from knowing the world of business, but at heart she's caring and looks after people well. She dislikes being bound to her family's trade and hopes to one day land a stable job with good treatment at a proper company.",
+        "desc": "From the Hualian community in the Scalar district. As the daughter of a merchant family, she's picked up a somewhat sharp edge from knowing the world of business, but at heart she's caring and looks after people well. She dislikes being bound to her family's trade and hopes to one day land a stable job with good treatment at a proper company.",
         "hobby": "Collecting tea leaves and teaware",
-        "birth": "Scala",
+        "birth": "Scalar",
         "fav": "Clean places"
       },
       "date": "2026-04-21",
@@ -1801,7 +1801,7 @@ const D = {
       "pos": "FrontBack",
       "role": "IntelligenceAttacker",
       "team": "Chaos Maiden",
-      "school": "Scala Campus",
+      "school": "Scalar Campus",
       "teamId": 201,
       "schoolId": 2,
       "crit": 0.15,
@@ -1825,9 +1825,9 @@ const D = {
       "en": {
         "name": "Saya Shiun",
         "title": "Lady of Secret Longing",
-        "desc": "The daughter of a tea ceremony family from the Scala district with roots in Amatsu. She became a pilot as a form of spiritual training to master the way of tea. Others see her as a gentle, easygoing young lady, but it seems her teammates see her rather differently.",
+        "desc": "The daughter of a tea ceremony family from the Scalar district with roots in Amatsu. She became a pilot as a form of spiritual training to master the way of tea. Others see her as a gentle, easygoing young lady, but it seems her teammates see her rather differently.",
         "hobby": "Tea ceremony",
-        "birth": "Scala",
+        "birth": "Scalar",
         "fav": "Tea, Japanese sweets"
       },
       "date": "2025-09-03",
@@ -1856,7 +1856,7 @@ const D = {
       "pos": "FrontBack",
       "role": "PhysicalAttacker",
       "team": "Chaos Maiden",
-      "school": "Scala Campus",
+      "school": "Scalar Campus",
       "teamId": 201,
       "schoolId": 2,
       "crit": 0.15,
@@ -1880,9 +1880,9 @@ const D = {
       "en": {
         "name": "Saya Shiun",
         "title": "Bunny in Heat",
-        "desc": "The daughter of a tea ceremony family from the Scala district with roots in Amatsu. She became a pilot as a form of spiritual training to master the way of tea. Others see her as a gentle, easygoing young lady, but it seems her teammates see her rather differently.",
+        "desc": "The daughter of a tea ceremony family from the Scalar district with roots in Amatsu. She became a pilot as a form of spiritual training to master the way of tea. Others see her as a gentle, easygoing young lady, but it seems her teammates see her rather differently.",
         "hobby": "Tea ceremony",
-        "birth": "Scala",
+        "birth": "Scalar",
         "fav": "Tea, Japanese sweets"
       },
       "date": "2026-04-28",
@@ -1911,7 +1911,7 @@ const D = {
       "pos": "FrontBack",
       "role": "IntelligenceAttacker",
       "team": "Chaos Maiden",
-      "school": "Scala Campus",
+      "school": "Scalar Campus",
       "teamId": 201,
       "schoolId": 2,
       "crit": 0.15,
@@ -1937,7 +1937,7 @@ const D = {
         "title": "Empty Actress",
         "desc": "She has an elusive personality and usually seems to be lost in a daze. But once she's piloting an MG, she becomes a top-tier pilot capable of handling any situation with remarkable skill. By her own account, she came to the academy to learn about emotions.",
         "hobby": "None",
-        "birth": "Scala",
+        "birth": "Scalar",
         "fav": "None (quiet time)"
       },
       "date": "2025-09-03",
@@ -1966,7 +1966,7 @@ const D = {
       "pos": "FrontBack",
       "role": "Control",
       "team": "Chaos Maiden",
-      "school": "Scala Campus",
+      "school": "Scalar Campus",
       "teamId": 201,
       "schoolId": 2,
       "crit": 0.15,
@@ -1992,7 +1992,7 @@ const D = {
         "title": "White Steam of a Wavering Self",
         "desc": "She has an elusive personality and usually seems to be lost in a daze. But once she's piloting an MG, she becomes a top-tier pilot capable of handling any situation with remarkable skill. By her own account, she came to the academy to learn about emotions.",
         "hobby": "None",
-        "birth": "Scala",
+        "birth": "Scalar",
         "fav": "None (quiet time)"
       },
       "date": "2025-11-25",
@@ -2021,7 +2021,7 @@ const D = {
       "pos": "FrontBack",
       "role": "PhysicalAttacker",
       "team": "Chaos Maiden",
-      "school": "Scala Campus",
+      "school": "Scalar Campus",
       "teamId": 201,
       "schoolId": 2,
       "crit": 0.15,
@@ -2047,7 +2047,7 @@ const D = {
         "title": "Enthusiastic Sport-Fest Committee Member",
         "desc": "She has an elusive personality and usually seems to be lost in a daze. But once she's piloting an MG, she becomes a top-tier pilot capable of handling any situation with remarkable skill. By her own account, she came to the academy to learn about emotions.",
         "hobby": "None",
-        "birth": "Scala",
+        "birth": "Scalar",
         "fav": "None (quiet time)"
       },
       "date": "2026-11-02",
@@ -2076,7 +2076,7 @@ const D = {
       "pos": "FrontBack",
       "role": "Control",
       "team": "Chaos Maiden",
-      "school": "Scala Campus",
+      "school": "Scalar Campus",
       "teamId": 201,
       "schoolId": 2,
       "crit": 0.2,
@@ -2102,7 +2102,7 @@ const D = {
         "title": "Love-Seeking Troublemaker",
         "desc": "A girl with roots in Nova Ceres. She has a bad habit of teasing people she's close to and gauging their affection by their reaction. She comes from a single-parent household; her mother is hospitalized with a mental illness. She became a pilot to earn money for her mother's treatment and to secure a stable future.",
         "hobby": "Gothic lolita fashion",
-        "birth": "Scala",
+        "birth": "Scalar",
         "fav": "Sweets, princess-style clothing"
       },
       "date": "2025-09-03",
@@ -2131,7 +2131,7 @@ const D = {
       "pos": "Back",
       "role": "Support",
       "team": "Chaos Maiden",
-      "school": "Scala Campus",
+      "school": "Scalar Campus",
       "teamId": 201,
       "schoolId": 2,
       "crit": 0.1,
@@ -2157,7 +2157,7 @@ const D = {
         "title": "Seaside Sweet Devil",
         "desc": "A girl with roots in Nova Ceres. She has a bad habit of teasing people she's close to and gauging their affection by their reaction. She comes from a single-parent household; her mother is hospitalized with a mental illness. She became a pilot to earn money for her mother's treatment and to secure a stable future.",
         "hobby": "Gothic lolita fashion",
-        "birth": "Scala",
+        "birth": "Scalar",
         "fav": "Sweets, princess-style clothing"
       },
       "date": "2026-07-28",
@@ -2186,7 +2186,7 @@ const D = {
       "pos": "Front",
       "role": "PhysicalAttacker",
       "team": "In Scarlet",
-      "school": "Scala Campus",
+      "school": "Scalar Campus",
       "teamId": 202,
       "schoolId": 2,
       "crit": 0.15,
@@ -2241,7 +2241,7 @@ const D = {
       "pos": "FrontBack",
       "role": "PhysicalAttacker",
       "team": "In Scarlet",
-      "school": "Scala Campus",
+      "school": "Scalar Campus",
       "teamId": 202,
       "schoolId": 2,
       "crit": 0.15,
@@ -4021,7 +4021,7 @@ const D = {
       "pos": "Back",
       "role": "Control",
       "team": "Disciplinary Committee",
-      "school": "Scala Campus",
+      "school": "Scalar Campus",
       "teamId": 701,
       "schoolId": 2,
       "crit": 0.15,
@@ -4045,9 +4045,9 @@ const D = {
       "en": {
         "name": "Jiang Xiaohua",
         "title": "Disciplinary Committee Schemer",
-        "desc": "From a distinguished family in the Hualian community of the Scala district. She has a wide range of connections whose full extent is unknown. She admires Kagura Shiouten and will push herself somewhat unreasonably for her sake. She's bad with spicy food and tries to hide it, though it's an open secret.",
+        "desc": "From a distinguished family in the Hualian community of the Scalar district. She has a wide range of connections whose full extent is unknown. She admires Kagura Shiouten and will push herself somewhat unreasonably for her sake. She's bad with spicy food and tries to hide it, though it's an open secret.",
         "hobby": "Health exercises",
-        "birth": "Scala",
+        "birth": "Scalar",
         "fav": "Books"
       },
       "date": "2025-09-09",
@@ -4076,7 +4076,7 @@ const D = {
       "pos": "Front",
       "role": "Tank",
       "team": "Disciplinary Committee",
-      "school": "Scala Campus",
+      "school": "Scalar Campus",
       "teamId": 701,
       "schoolId": 2,
       "crit": 0.1,
@@ -4100,9 +4100,9 @@ const D = {
       "en": {
         "name": "Jiang Xiaohua",
         "title": "Beachside Schemer",
-        "desc": "From a distinguished family in the Hualian community of the Scala district. She has a wide range of connections whose full extent is unknown. She admires Kagura Shiouten and will push herself somewhat unreasonably for her sake. She's bad with spicy food and tries to hide it, though it's an open secret.",
+        "desc": "From a distinguished family in the Hualian community of the Scalar district. She has a wide range of connections whose full extent is unknown. She admires Kagura Shiouten and will push herself somewhat unreasonably for her sake. She's bad with spicy food and tries to hide it, though it's an open secret.",
         "hobby": "Health exercises",
-        "birth": "Scala",
+        "birth": "Scalar",
         "fav": "Books"
       },
       "date": "2026-07-21",
@@ -9675,7 +9675,7 @@ const D = {
       [
         [
           1,
-          "Attacks the highest-ATK enemy, {威力} Power, and removes 1 AP. If the target has a status ailment, resets the cooldown of Hyperfocus."
+          "Attacks the highest-ATK enemy, {威力} Power, and removes 1 AP. If the target has an Abnormal Status, resets the cooldown of Hyperfocus."
         ]
       ],
       {
@@ -9720,7 +9720,7 @@ const D = {
       [
         [
           1,
-          "Attacks 1 enemy, {威力} Power. If it has a status ailment, attacks again with {威力2} Power."
+          "Attacks 1 enemy, {威力} Power. If it has an Abnormal Status, attacks again with {威力2} Power."
         ]
       ],
       {
@@ -9793,7 +9793,7 @@ const D = {
         ],
         [
           11,
-          "2-hit attack on 1 enemy, {威力} Power. If the target has a status ailment, lowers its damage dealt by {dmg}% for 1 action (stacks)."
+          "2-hit attack on 1 enemy, {威力} Power. If the target has an Abnormal Status, lowers its damage dealt by {dmg}% for 1 action (stacks)."
         ]
       ],
       {
@@ -10515,11 +10515,11 @@ const D = {
       [
         [
           1,
-          "At turn end: own row takes {value}% less damage from EN attacks, up to 3 times (stacks). If self has a status ailment, removes all own debuffs."
+          "At turn end: own row takes {value}% less damage from EN attacks, up to 3 times (stacks). If self has an Abnormal Status, removes all own debuffs."
         ],
         [
           11,
-          "At turn end: own row takes {value}% less damage from EN attacks, up to 3 times (stacks). The row also regenerates HP ({威力} Power) for 2 actions. If self has a status ailment, removes all own debuffs."
+          "At turn end: own row takes {value}% less damage from EN attacks, up to 3 times (stacks). The row also regenerates HP ({威力} Power) for 2 actions. If self has an Abnormal Status, removes all own debuffs."
         ]
       ],
       {
@@ -10910,7 +10910,7 @@ const D = {
       [
         [
           1,
-          "Attacks a single enemy with {0} Power. If the enemy has an ailment, reduces its PP by 1."
+          "Attacks a single enemy with {0} Power. If the enemy has an Abnormal Status, reduces its PP by 1."
         ]
       ],
       {
@@ -11008,11 +11008,11 @@ const D = {
       [
         [
           1,
-          "Attacks all enemies with {0} Power. If the target has an ailment, inflicts Stun for 1 action."
+          "Attacks all enemies with {0} Power. If the target has an Abnormal Status, inflicts Stun for 1 action."
         ],
         [
           11,
-          "Attacks all enemies with {0} Power. If the target has an ailment, inflicts Stun for 1 action and a debuff that increases damage taken by {1}% once (stackable)."
+          "Attacks all enemies with {0} Power. If the target has an Abnormal Status, inflicts Stun for 1 action and a debuff that increases damage taken by {1}% once (stackable)."
         ]
       ],
       {
@@ -11085,11 +11085,11 @@ const D = {
       [
         [
           1,
-          "If the target is Poisoned, temporarily lowers its DEF by 20% (stackable), then attacks the enemy front and back rows with {0} Power."
+          "If the target is Poisoned, lowers its DEF by 20% for this attack, then attacks both the front row and back row of the target with {0} Power."
         ],
         [
           11,
-          "If the target is Poisoned, temporarily lowers its DEF by 20% (stackable), then attacks the enemy front and back rows with {0} Power. If the target's HP is 80% or more, also inflicts Poison for 3 actions on it. While Poisoned, Target takes damage equal to 10% of current HP at the start of each of its Active actions (max: applier's ATK × 100%)."
+          "If the target is Poisoned, lowers its DEF by 20% for this attack, then attacks both the front row and back row of the target with {0} Power. If the target's HP is 80% or more, also inflicts Poison for 3 actions on it. While Poisoned, Target takes damage equal to 10% of current HP at the start of each of its Active actions (max: applier's ATK × 100%)."
         ]
       ],
       {
@@ -15677,11 +15677,11 @@ const D = {
       [
         [
           1,
-          "Activates immediately before self is attacked. Guards {0}% of the enemy's attack and grants self a buff that nullifies 1 ailment directed at self."
+          "Activates immediately before self is attacked. Guards {0}% of the enemy's attack and grants self a buff that nullifies 1 Abnormal Status directed at self."
         ],
         [
           11,
-          "Activates immediately before self is attacked. Guards {0}% of the enemy's attack and grants self a buff that nullifies 1 ailment directed at self. Also grants the ally placed behind self an effect (stackable) that reduces the damage taken from their next attack by {1}%."
+          "Activates immediately before self is attacked. Guards {0}% of the enemy's attack and grants self a buff that nullifies 1 Abnormal Status directed at self. Also grants the ally placed behind self an effect (stackable) that reduces the damage taken from their next attack by {1}%."
         ]
       ],
       {
@@ -16935,7 +16935,7 @@ const D = {
         ],
         [
           15,
-          "Activates every time self uses an Active Skill.\nIf self has Flower Dance, restores own HP by Max HP × {0}%; if self does not have Flower Dance, applies 1 Flower Dance.\nAlso raises own Max HP by {1}% (stackable) and grants a buff that nullifies ailments directed at self for 1 action."
+          "Activates every time self uses an Active Skill.\nIf self has Flower Dance, restores own HP by Max HP × {0}%; if self does not have Flower Dance, applies 1 Flower Dance.\nAlso raises own Max HP by {1}% (stackable) and grants a buff that nullifies Abnormal Statuses directed at self for 1 action."
         ]
       ],
       {
@@ -24083,11 +24083,11 @@ const D = {
       [
         [
           1,
-          "Activates when an enemy is inflicted with an ailment. Attacks the row containing the afflicted single enemy with {1} Power and inflicts Stun for 1 action. If the target already has Stun for 1 action, it is overwritten with Stun for 2 actions. Does not activate at the start of battle, at the start of the turn, or at the end of the turn."
+          "Activates when an enemy is inflicted with an Abnormal Status. Attacks the row containing the afflicted single enemy with {1} Power and inflicts Stun for 1 action. If the target already has Stun for 1 action, it is overwritten with Stun for 2 actions. Does not activate at the start of battle, at the start of the turn, or at the end of the turn."
         ],
         [
           11,
-          "Activates when an enemy is inflicted with an ailment. Temporarily raises own ATK by {0}% (stackable), then attacks the row containing the afflicted single enemy with {1} Power and inflicts Stun for 1 action. If the target already has Stun for 1 action, it is overwritten with Stun for 2 actions. Does not activate at the start of battle, at the start of the turn, or at the end of the turn."
+          "Activates when an enemy is inflicted with an Abnormal Status. Temporarily raises own ATK by {0}% (stackable), then attacks the row containing the afflicted single enemy with {1} Power and inflicts Stun for 1 action. If the target already has Stun for 1 action, it is overwritten with Stun for 2 actions. Does not activate at the start of battle, at the start of the turn, or at the end of the turn."
         ]
       ],
       {
@@ -30159,7 +30159,7 @@ const D = {
         ],
         [
           11,
-          "Attacks all enemies with {0} Power and removes up to 3 buffs from the targets. Also grants all allies a buff that nullifies ailments for 2 actions."
+          "Attacks all enemies with {0} Power and removes up to 3 buffs from the targets. Also grants all allies a buff that nullifies Abnormal Statuses for 2 actions."
         ]
       ],
       {
@@ -34285,15 +34285,15 @@ const D = {
       [
         [
           1,
-          "(Activation Limit) Activates before another ally in the back line is attacked by an enemy with an Active Skill. Applies 1 Baton to the attacking enemy, lowering its ATK by {0}% for this action (stackable), and draws the attack to self, taking it in their place, until the action ends. Does not activate if own HP is below 40%."
+          "(Activation Limit) Activates before another ally is attacked by Back Row enemy Active Skill. Applies 1 Baton to the attacking enemy, lowering its ATK by {0}% for this action (stackable), and draws the attack to self, taking it in their place, until the action ends. Does not activate if own HP is below 40%."
         ],
         [
           11,
-          "(Activation Limit) Activates before another ally in the back line is attacked by an enemy with an Active Skill. Grants self an effect that nullifies debuffs taken during this action, then applies 1 Baton to the attacking enemy, lowering its ATK by {0}% for this action (stackable), and draws the attack to self, taking it in their place, until the action ends. Does not activate if own HP is below 40%."
+          "(Activation Limit) Activates before another ally is attacked by Back Row enemy Active Skill. Grants self an effect that nullifies debuffs taken during this action, then applies 1 Baton to the attacking enemy, lowering its ATK by {0}% for this action (stackable), and draws the attack to self, taking it in their place, until the action ends. Does not activate if own HP is below 40%."
         ],
         [
           12,
-          "(Activation Limit) Activates before another ally in the back line is attacked by an enemy with an Active Skill. Grants self an effect that nullifies debuffs taken during this action, then applies 1 Baton to the attacking enemy, lowering its ATK by {0}% for this action (stackable), and draws the attack to self, taking it in their place, until the action ends. Also lowers the ATK of the enemy back line by {1}% for 3 actions (stackable). Does not activate if own HP is below 40%."
+          "(Activation Limit) Activates before another ally is attacked by Back Row enemy Active Skill. Grants self an effect that nullifies debuffs taken during this action, then applies 1 Baton to the attacking enemy, lowering its ATK by {0}% for this action (stackable), and draws the attack to self, taking it in their place, until the action ends. Also lowers the ATK of the enemy back line by {1}% for 3 actions (stackable). Does not activate if own HP is below 40%."
         ]
       ],
       {
@@ -36094,7 +36094,7 @@ const D = {
       [
         [
           1,
-          "Activates when self is inflicted with an ailment. Grants self 1 Refinement and, for 1 action, a Sub-Unit \"Dorzia II\" with HP equal to own Max HP × {0}%, which adds damage equal to ATK × {1}% when attacking. Does not activate at the start of battle, at the start of the turn, or at the end of the turn."
+          "Activates when self is inflicted with an Abnormal Status. Grants self 1 Refinement and, for 1 action, a Sub-Unit \"Dorzia II\" with HP equal to own Max HP × {0}%, which adds damage equal to ATK × {1}% when attacking. Does not activate at the start of battle, at the start of the turn, or at the end of the turn."
         ]
       ],
       {
@@ -40826,7 +40826,7 @@ const D = {
       [
         [
           1,
-          "Activates after another ally attacks with an Active Skill. Follows up on the enemy that ally attacked with an EN attack of {1} Power.\nIf the attacking ally is Cute or Aggressive, recovers 1 PP and raises own ATK by {0}% for this skill only before attacking (stackable). However, if self has an ailment, the recovered PP is removed.\nDoes not activate if own HP is below 40%.\nDoes not activate if own AP is below 2."
+          "Activates after another ally attacks with an Active Skill. Follows up on the enemy that ally attacked with an EN attack of {1} Power.\nIf the attacking ally is Cute or Aggressive, recovers 1 PP and raises own ATK by {0}% for this skill only before attacking (stackable). However, if self has an Abnormal Status, the recovered PP is removed.\nDoes not activate if own HP is below 40%.\nDoes not activate if own AP is below 2."
         ]
       ],
       {
@@ -47561,13 +47561,13 @@ const D = {
       "wiki"
     ],
     "400272": [
-      "Ailment Nullify [Back Right]",
+      "Abnormal Status Nullify [Back Right]",
       "Passive",
       0,
       [
         [
           1,
-          "Activates at the start of battle. Grants Back Right allies a buff that nullifies 1 incoming ailment."
+          "Activates at the start of battle. Grants Back Right allies a buff that nullifies 1 incoming Abnormal Status."
         ]
       ],
       {},

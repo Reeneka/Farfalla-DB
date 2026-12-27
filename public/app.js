@@ -98,7 +98,7 @@ function skillArc(c) {
     const t = list.length > 1 ? n / (list.length - 1) * 2 - 1 : 0;
     const name = esc(tl === 'jp' ? s[5] : s[0]);
     return `<button type="button" class="type-${s[1].toLowerCase()}" data-i="${i}" style="--y:${Math.round((1 - t * t) * ARC_DEPTH)}px" title="${name}" aria-label="${name}" aria-pressed="${tab === 'skills' && i === selectedSkill}" onclick="tab='skills';selectedSkill=${i};render()">
-      <b>${{ Extra: 'EX', Active: 'A', Passive: 'P' }[s[1]] || ''}</b>${skillIcon(s)}<img loading="lazy" decoding="async" src="wiki/img/skills/${id}.png" alt="" onerror="this.remove()">
+      <b>${{ Extra: 'EX', Active: 'A', Passive: 'P' }[s[1]] || ''}</b>${skillIcon(s)}<img loading="lazy" decoding="async" src="/wiki/img/skills/${id}.png" alt="" onerror="this.remove()">
     </button>`;
   }).join('');
   return `<div class="arc">${buttons}</div>`;
@@ -152,7 +152,7 @@ function selectSkill(idx, charId) {
   }
 }
 
-const img = (path, w) => `<img loading="lazy" decoding="async" src="wiki/img/${path}" width="${w}" loading="lazy" alt="" onerror="this.remove()">`;
+const img = (path, w) => `<img loading="lazy" decoding="async" src="/wiki/img/${path}" width="${w}" loading="lazy" alt="" onerror="this.remove()">`;
 
 const LABEL = {
   Sr: 'SR',
@@ -177,7 +177,7 @@ const ICON = {
 const icon = (k, c) => {
   const n = k === 'team' ? c.teamId : k === 'school' ? c.schoolId : ICON[k]?.[c[k]];
   return n
-    ? `<img loading="lazy" decoding="async" class="ic" src="wiki/img/icons/${k === 'attr' ? 'attribute' : k}-${n}.png" alt="${esc(label(c[k]))}" title="${esc(label(c[k]))}" onerror="this.replaceWith(this.alt)">`
+    ? `<img loading="lazy" decoding="async" class="ic" src="/wiki/img/icons/${k === 'attr' ? 'attribute' : k}-${n}.png" alt="${esc(label(c[k]))}" title="${esc(label(c[k]))}" onerror="this.replaceWith(this.alt)">`
     : esc(label(c[k] ?? ''));
 };
 
@@ -285,7 +285,7 @@ function rows() {
 }
 
 function grid() {
-  document.getElementById('list').innerHTML = rows().map(c => `<a class="card" href="#c${c.id}" title="${esc(c.en.title || c.title)}">
+  document.getElementById('list').innerHTML = rows().map(c => `<a class="card" href="/characters/${c.id}" title="${esc(c.en.title || c.title)}">
   <div class="pic">
     ${img(`units/${c.id}.png`, 200)}
     <div class="pow">Power<b>${(c.CombatPower[1] ?? 0).toLocaleString()}</b></div>
@@ -347,7 +347,7 @@ function detail(c) {
 
   view.innerHTML = `<div class="detail">
   <div class="art">
-    <img class="small" src="wiki/img/units/${c.id}.png" alt="" onerror="this.remove()">
+    <img class="small" src="/wiki/img/units/${c.id}.png" alt="" onerror="this.remove()">
     <div>${icon('rarity', c)}</div>
     <div>${esc(tx(c, 'title'))}</div>
     <h1>${esc(tx(c, 'name'))}</h1>
@@ -380,7 +380,7 @@ function relic(r) {
 
 function memList() {
   const q = mq.trim().toLowerCase();
-  const found = D.m.filter(m =>
+  const found = mid ? D.m.filter(m => m.id === mid) : D.m.filter(m =>
     (!mrar || m.rarity === mrar) &&
     (!q || [
       m.name, m.en,
@@ -393,13 +393,13 @@ function memList() {
     ].join(' ').toLowerCase().includes(q))
   );
 
-  document.getElementById('mlist').innerHTML = `<p>${found.length} of ${D.m.length} memories</p>` + found.map(m => {
+  document.getElementById('mlist').innerHTML = (mid ? '' : `<p>${found.length} of ${D.m.length} memories</p>`) + found.map(m => {
     const tags = m.tags ? `<div class="mtags">${(m.tags[tl === 'jp' ? 1 : 0] || []).map(t => `<span>${esc(t)}</span>`).join('')}</div>` : '';
     return `<section class="mem">
-  <h2>${esc(tl === 'jp' ? m.name : m.en || m.name)} ${icon('rarity', m)}</h2>
+  <h2><a href="/memories/${m.id}">${esc(tl === 'jp' ? m.name : m.en || m.name)}</a> ${icon('rarity', m)}</h2>
   ${tags}
   <div class="mrow">
-    <div class="mpic"><img loading="lazy" decoding="async" src="wiki/img/memoria/small/${m.art}.png" width="200" loading="lazy" alt="" onerror="this.onerror=()=>this.remove();this.src='wiki/img/units/${m.art}.png'"></div>
+    <div class="mpic"><img loading="lazy" decoding="async" src="/wiki/img/memoria/small/${m.art}.png" width="200" loading="lazy" alt="" onerror="this.onerror=()=>this.remove();this.src='/wiki/img/units/${m.art}.png'"></div>
     <div class="mskills">${m.skills.map(i => skill(i)).join('')}${(m.relics || []).map(relic).join('')}</div>
   </div>
 </section>`;
@@ -411,14 +411,20 @@ const memFind = () => {
   memList();
 };
 
+let mid = 0;
+
 function memories() {
+  if (mid) {
+    view.innerHTML = `<p>${toggle()}</p><div id="mlist"></div>`;
+    memList();
+    return;
+  }
   view.innerHTML = `<p>${toggle()}</p>
 <div class="tabs">
   ${['', 'Sr', 'Ssr', 'Ur'].map(r => `<button aria-pressed="${mrar === r}" onclick="mrar='${r}';render()">${r ? label(r) : 'All'}</button>`).join('')}
 </div>
 <div class="tabs">
-  <input id="mq" aria-label="Search memories" placeholder="Name or effect" value="${esc(mq)}" onkeydown="if(event.key==='Enter')memFind()">
-  <button onclick="memFind()">Search</button>
+  <input id="mq" aria-label="Search memories" placeholder="Name or effect" value="${esc(mq)}" oninput="memFind()">
 </div>
 <div id="mlist"></div>`;
   memList();
@@ -428,7 +434,7 @@ let ctab = 'dmg';
 
 function combat() {
   const card = (title, body = '') => `<article><h3>${title}</h3>${body}</article>`;
-  const tab = (k, name) => `<button aria-pressed="${ctab === k}" onclick="ctab='${k}';render()">${name}</button>`;
+  const tab = (k, name) => `<a href="/combat/${k === 'dmg' ? 'damage-formula' : 'abnormal-status'}"><button aria-pressed="${ctab === k}">${name}</button></a>`;
   const body = ctab === 'dmg'
     ? card('Damage Formula', '(ATK − Enemy DEF) × Skill Power × (1 + Type DMG %) × (1 + Weakness 25% + Attribute DMG %) × Crit (1.5 + CRT DMG %)')
       + card('Attack Formula', '(Base + Rarity + Affinity + Module + Academy Type + Academy Attribute + Maze Gear) × (1 + Module ATK %) × (1 + Synergy % − Row Penalty %) × (1 + Skill ATK %) + Memory Flat ATK')
@@ -437,14 +443,28 @@ function combat() {
   view.innerHTML = `<div class="tabs">${tab('dmg', 'Damage Formula')}${tab('status', 'Abnormal Status')}</div>${body}`;
 }
 
+// browser tab name
+function setTitle(section, sub, c) {
+  const id = Number(sub);
+  const m = section === 'memories' && D.m.find(x => x.id === id);
+  const page = c ? c.en?.name || c.name
+    : m ? m.en || m.name
+    : section === 'combat' ? (sub === 'abnormal-status' ? 'Abnormal Status' : sub ? 'Damage Formula' : 'Combat')
+    : { characters: 'Characters', memories: 'Memories' }[section];
+  document.title = page ? `${page} | FarfallaDB` : 'FarfallaDB';
+}
+
 function render() {
-  const h = location.hash.slice(1);
-  const c = D.c.find(x => 'c' + x.id === h);
+  const [, section, sub] = location.pathname.split('/');
+  const c = section === 'characters' && D.c.find(x => String(x.id) === sub);
+  mid = section === 'memories' ? Number(sub) || 0 : 0;
+  setTitle(section, sub, c);
   if (c) {
     detail(c);
-  } else if (h === 'm') {
+  } else if (section === 'memories') {
     memories();
-  } else if (h === 'k') {
+  } else if (section === 'combat') {
+    ctab = sub === 'abnormal-status' ? 'status' : 'dmg';
     combat();
   } else {
     list();
@@ -454,7 +474,7 @@ function render() {
 const topBtn = document.getElementById('top');
 const syncTop = () => topBtn && topBtn.classList.toggle('show', (window.scrollY || document.documentElement.scrollTop || document.body.scrollTop) > 150);
 
-onhashchange = () => {
+const navigate = () => {
   rar = null;
   affLv = null;
   selectedSkill = 0;
@@ -465,6 +485,23 @@ onhashchange = () => {
 
 addEventListener('scroll', syncTop, { passive: true });
 addEventListener('load', syncTop);
+// old #links keep working
+const old = location.hash.match(/^#(c(\d*)|m|k)$/);
+if (old) {
+  history.replaceState(null, '', old[1] === 'm' ? '/memories' : old[1] === 'k' ? '/combat' : '/characters' + (old[2] ? '/' + old[2] : ''));
+}
+
+// switch pages without reloading
+addEventListener('click', e => {
+  const a = e.target.closest('a[href^="/"]');
+  if (!a || e.button || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  e.preventDefault();
+  if (a.getAttribute('href') === location.pathname) return;
+  history.pushState(null, '', a.getAttribute('href'));
+  navigate();
+});
+addEventListener('popstate', () => render());
+
 render();
 syncTop();
   
