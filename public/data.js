@@ -11085,11 +11085,11 @@ const D = {
       [
         [
           1,
-          "If the target is Poisoned, temporarily lowers its DEF by 20% (stackable), then attacks the enemy front and back rows with {0} Power."
+          "If the target is Poisoned, lowers its DEF by 20% for this attack, then attacks both the front row and back row of the target with {0} Power."
         ],
         [
           11,
-          "If the target is Poisoned, temporarily lowers its DEF by 20% (stackable), then attacks the enemy front and back rows with {0} Power. If the target's HP is 80% or more, also inflicts Poison for 3 actions on it. While Poisoned, Target takes damage equal to 10% of current HP at the start of each of its Active actions (max: applier's ATK × 100%)."
+          "If the target is Poisoned, lowers its DEF by 20% for this attack, then attacks both the front row and back row of the target with {0} Power. If the target's HP is 80% or more, also inflicts Poison for 3 actions on it. While Poisoned, Target takes damage equal to 10% of current HP at the start of each of its Active actions (max: applier's ATK × 100%)."
         ]
       ],
       {
