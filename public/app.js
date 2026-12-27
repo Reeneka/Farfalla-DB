@@ -444,10 +444,22 @@ function combat() {
   view.innerHTML = `<div class="tabs">${tab('dmg', 'Damage Formula')}${tab('status', 'Abnormal Status')}</div>${body}`;
 }
 
+// browser tab name
+function setTitle(section, sub, c) {
+  const id = Number(sub);
+  const m = section === 'memories' && D.m.find(x => x.id === id);
+  const page = c ? c.en?.name || c.name
+    : m ? m.en || m.name
+    : section === 'combat' ? (sub === 'abnormal-status' ? 'Abnormal Status' : sub ? 'Damage Formula' : 'Combat')
+    : { characters: 'Characters', memories: 'Memories' }[section];
+  document.title = page ? `${page} | FarfallaDB` : 'FarfallaDB';
+}
+
 function render() {
   const [, section, sub] = location.pathname.split('/');
   const c = section === 'characters' && D.c.find(x => String(x.id) === sub);
   mid = section === 'memories' ? Number(sub) || 0 : 0;
+  setTitle(section, sub, c);
   if (c) {
     detail(c);
   } else if (section === 'memories') {

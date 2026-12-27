@@ -13,7 +13,8 @@ const embed = JSON.stringify({ component: { type: 17, components: [
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{title}</title>
+  <title>{title === 'FarfallaDB' ? title : `${title} | FarfallaDB`}</title>
+  <link rel="icon" type="image/png" href="/favicon.png">
   <meta name="description" content={desc}>
   <meta property="og:title" content={title}>
   <meta property="og:description" content={desc}>
