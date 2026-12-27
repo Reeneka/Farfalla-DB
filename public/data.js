@@ -11008,11 +11008,11 @@ const D = {
       [
         [
           1,
-          "Attacks all enemies with {0} Power. If the target has an ailment, inflicts Stun for 1 action."
+          "Attacks all enemies with {0} Power. If the target has an Abnormal Status, inflicts Stun for 1 action."
         ],
         [
           11,
-          "Attacks all enemies with {0} Power. If the target has an ailment, inflicts Stun for 1 action and a debuff that increases damage taken by {1}% once (stackable)."
+          "Attacks all enemies with {0} Power. If the target has an Abnormal Status, inflicts Stun for 1 action and a debuff that increases damage taken by {1}% once (stackable)."
         ]
       ],
       {

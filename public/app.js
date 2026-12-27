@@ -351,7 +351,6 @@ function detail(c) {
     <div>${icon('rarity', c)}</div>
     <div>${esc(tx(c, 'title'))}</div>
     <h1>${esc(tx(c, 'name'))}</h1>
-    <button onclick="navigator.clipboard.writeText(location.origin + location.pathname).then(() => this.textContent = 'Copied!')">Copy share link</button>
     ${skillArc(c)}
   </div>
   <div class="panel">
