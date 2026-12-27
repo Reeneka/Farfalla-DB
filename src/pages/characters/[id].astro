@@ -1,0 +1,11 @@
+---
+import Page from '../../layouts/Page.astro';
+import { D, LABEL } from '../../lib/data.js';
+
+export const getStaticPaths = () => D.c.map(c => ({ params: { id: String(c.id) }, props: { c } }));
+
+const { c } = Astro.props;
+const label = v => LABEL[v] || v;
+const desc = [`*${c.en?.title || c.jp.title}*`, label(c.rarity), label(c.attr), `${label(c.type)} · ${label(c.role)} · ${label(c.pos)}`, c.team, c.school].filter(Boolean).join('\n');
+---
+<Page title={c.en?.name || c.jp.name} desc={desc} path={`/characters/${c.id}`} image={`/wiki/img/units/${c.id}.png`} />
