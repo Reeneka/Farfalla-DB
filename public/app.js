@@ -416,7 +416,7 @@ let mid = 0;
 
 function memories() {
   if (mid) {
-    view.innerHTML = `<p>${toggle()} <a href="/memories">All memories</a></p><div id="mlist"></div>`;
+    view.innerHTML = `<p>${toggle()}</p><div id="mlist"></div>`;
     memList();
     return;
   }
@@ -425,8 +425,7 @@ function memories() {
   ${['', 'Sr', 'Ssr', 'Ur'].map(r => `<button aria-pressed="${mrar === r}" onclick="mrar='${r}';render()">${r ? label(r) : 'All'}</button>`).join('')}
 </div>
 <div class="tabs">
-  <input id="mq" aria-label="Search memories" placeholder="Name or effect" value="${esc(mq)}" onkeydown="if(event.key==='Enter')memFind()">
-  <button onclick="memFind()">Search</button>
+  <input id="mq" aria-label="Search memories" placeholder="Name or effect" value="${esc(mq)}" oninput="memFind()">
 </div>
 <div id="mlist"></div>`;
   memList();
