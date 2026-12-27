@@ -1,0 +1,9 @@
+{
+  "name": "farfalladb",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "astro build && cp -r wiki _headers dist/ && (cp google*.html dist/ 2>/dev/null || true)"
+  },
+  "dependencies": { "astro": "7.4.14" }
+}
