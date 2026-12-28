@@ -5167,7 +5167,7 @@ const D = {
     },
     {
       "id": 146301,
-      "name": "Tatiana Drozdova",
+      "name": "Tatyana Drozdova",
       "title": "理解深き老成の智者",
       "rarity": "Ssr",
       "attr": "Shy",
@@ -5198,7 +5198,7 @@ const D = {
         "fav": "秩序と理性"
       },
       "en": {
-        "name": "Tatiana Drozdova",
+        "name": "Tatyana Drozdova",
         "title": "Old-Soul Sage of Deep Insight",
         "desc": "Krasna's tactical advisor. Valued for her strong strategic planning ability, which is what got her recruited onto the team. At a glance she seems like a purely rational type devoted to analysis and thinking things through, but she's deeply caring and looks out for her comrades. Her old-fashioned way of speaking comes from the influence of a woman who was once her mentor.",
         "hobby": "Collecting all kinds of tea leaves",
@@ -5222,7 +5222,7 @@ const D = {
     },
     {
       "id": 147301,
-      "name": "Nina/Zina Mishina",
+      "name": "Nina/Gina Mishina",
       "title": "双翼のフロントランナー",
       "rarity": "Ssr",
       "attr": "Smart",
@@ -5253,9 +5253,9 @@ const D = {
         "fav": "静かな場所"
       },
       "en": {
-        "name": "Nina/Zina Mishina",
+        "name": "Nina/Gina Mishina",
         "title": "Twin-Winged Front-Runner",
-        "desc": "Main personality: Nina Mishina. A member of Krasna, a girl with two personalities. Nina is gentle and mild-mannered. In daily life Nina is in control, and a sneeze switches personalities, though Zina sometimes comes out on her own.",
+        "desc": "Main personality: Nina Mishina. A member of Krasna, a girl with two personalities. Nina is gentle and mild-mannered. In daily life Nina is in control, and a sneeze switches personalities, though Gina sometimes comes out on her own.",
         "hobby": "Reading, writing poetry",
         "birth": "Ledovka",
         "fav": "Quiet places"
@@ -6238,7 +6238,7 @@ const D = {
       "art": "10022",
       "en": "Come, Let Me Pamper You",
       "tags": [
-        ["Tatiana Drozdova", "Krasna"],
+        ["Tatyana Drozdova", "Krasna"],
         ["タチアナ・ドロズドヴァ", "クラスナ"]
       ]
     },
@@ -6315,7 +6315,7 @@ const D = {
       "art": "10028",
       "en": "A Secret from Gina",
       "tags": [
-        ["Nina/Zina Mishina", "Elena Pastelkova", "Krasna", "Gina"],
+        ["Nina/Gina Mishina", "Elena Pastelkova", "Krasna", "Gina"],
         ["ニーナ／ジーナ・ミーシナ", "エレーナ・パステルコワ", "クラスナ", "Gina"]
       ]
     },
@@ -7470,7 +7470,7 @@ const D = {
     },
     {
       "id": 20075,
-      "src": "Affinity bonus Lv.10 of Tatiana Drozdova (Old-Soul Sage of Deep Insight)",
+      "src": "Affinity bonus Lv.10 of Tatyana Drozdova (Old-Soul Sage of Deep Insight)",
       "srcJp": "【理解深き老成の智者】タチアナ・ドロズドヴァの親愛度ボーナスLv.10",
       "name": "甘えあうのじゃ",
       "rarity": "Ssr",
@@ -7478,7 +7478,7 @@ const D = {
       "art": "146301",
       "en": "Let Us Pamper Each Other",
       "tags": [
-        ["Tatiana Drozdova", "Krasna"],
+        ["Tatyana Drozdova", "Krasna"],
         ["タチアナ・ドロズドヴァ", "クラスナ"]
       ]
     },
@@ -7695,7 +7695,7 @@ const D = {
     },
     {
       "id": 20091,
-      "src": "Affinity bonus Lv.10 of Nina/Zina Mishina (Twin-Winged Front-Runner)",
+      "src": "Affinity bonus Lv.10 of Nina/Gina Mishina (Twin-Winged Front-Runner)",
       "srcJp": "【双翼のフロントランナー】ニーナ／ジーナ・ミーシナの親愛度ボーナスLv.10",
       "name": "今、この瞬間が全て",
       "rarity": "Ssr",
@@ -7703,7 +7703,7 @@ const D = {
       "art": "147301",
       "en": "This Moment Is Everything",
       "tags": [
-        ["Nina/Zina Mishina", "Krasna"],
+        ["Nina/Gina Mishina", "Krasna"],
         ["ニーナ／ジーナ・ミーシナ", "クラスナ"]
       ]
     },
@@ -8748,8 +8748,8 @@ const D = {
           "Olga Volkova",
           "Nadja Volkova",
           "Elena Pastelkova",
-          "Tatiana Drozdova",
-          "Nina/Zina Mishina",
+          "Tatyana Drozdova",
+          "Nina/Gina Mishina",
           "Krasna"
         ],
         ["オルガ・ヴォルコワ", "ナージャ・ヴォルコワ", "エレーナ・パステルコワ", "タチアナ・ドロズドヴァ", "ニーナ／ジーナ・ミーシナ", "クラスナ"]
@@ -8952,8 +8952,8 @@ const D = {
           "Olga Volkova",
           "Nadja Volkova",
           "Elena Pastelkova",
-          "Tatiana Drozdova",
-          "Nina/Zina Mishina",
+          "Tatyana Drozdova",
+          "Nina/Gina Mishina",
           "Krasna"
         ],
         ["オルガ・ヴォルコワ", "ナージャ・ヴォルコワ", "エレーナ・パステルコワ", "タチアナ・ドロズドヴァ", "ニーナ／ジーナ・ミーシナ", "クラスナ"]
@@ -9104,8 +9104,8 @@ const D = {
           "Olga Volkova",
           "Nadja Volkova",
           "Elena Pastelkova",
-          "Tatiana Drozdova",
-          "Nina/Zina Mishina",
+          "Tatyana Drozdova",
+          "Nina/Gina Mishina",
           "Flute Melville",
           "Evi Leenhardt",
           "Sienna Clark",
@@ -9269,8 +9269,8 @@ const D = {
           "Olga Volkova",
           "Nadja Volkova",
           "Elena Pastelkova",
-          "Tatiana Drozdova",
-          "Nina/Zina Mishina",
+          "Tatyana Drozdova",
+          "Nina/Gina Mishina",
           "Krasna"
         ],
         ["オルガ・ヴォルコワ", "ナージャ・ヴォルコワ", "エレーナ・パステルコワ", "タチアナ・ドロズドヴァ", "ニーナ／ジーナ・ミーシナ", "クラスナ"]
@@ -9406,8 +9406,8 @@ const D = {
           "Olga Volkova",
           "Nadja Volkova",
           "Elena Pastelkova",
-          "Tatiana Drozdova",
-          "Nina/Zina Mishina",
+          "Tatyana Drozdova",
+          "Nina/Gina Mishina",
           "Krasna"
         ],
         ["オルガ・ヴォルコワ", "ナージャ・ヴォルコワ", "エレーナ・パステルコワ", "タチアナ・ドロズドヴァ", "ニーナ／ジーナ・ミーシナ", "クラスナ"]
@@ -44984,13 +44984,13 @@ const D = {
       "wiki"
     ],
     "400208": [
-      "ATK Up [Tatiana]",
+      "ATK Up [Tatyana]",
       "Passive",
       0,
       [
         [
           1,
-          "Activates at the start of battle. Raises Tatiana Drozdova's ATK by 1000."
+          "Activates at the start of battle. Raises Tatyana Drozdova's ATK by 1000."
         ]
       ],
       {},
@@ -45709,13 +45709,13 @@ const D = {
       "wiki"
     ],
     "400250": [
-      "ATK Up [Nina/Zina]",
+      "ATK Up [Nina/Gina]",
       "Passive",
       0,
       [
         [
           1,
-          "Activates at the start of battle. Raises Nina/Zina Mishina's ATK by {0}."
+          "Activates at the start of battle. Raises Nina/Gina Mishina's ATK by {0}."
         ]
       ],
       {
