@@ -5167,7 +5167,7 @@ const D = {
     },
     {
       "id": 146301,
-      "name": "Tatiana Drozdova",
+      "name": "Tatyana Drozdova",
       "title": "理解深き老成の智者",
       "rarity": "Ssr",
       "attr": "Shy",
@@ -5198,7 +5198,7 @@ const D = {
         "fav": "秩序と理性"
       },
       "en": {
-        "name": "Tatiana Drozdova",
+        "name": "Tatyana Drozdova",
         "title": "Old-Soul Sage of Deep Insight",
         "desc": "Krasna's tactical advisor. Valued for her strong strategic planning ability, which is what got her recruited onto the team. At a glance she seems like a purely rational type devoted to analysis and thinking things through, but she's deeply caring and looks out for her comrades. Her old-fashioned way of speaking comes from the influence of a woman who was once her mentor.",
         "hobby": "Collecting all kinds of tea leaves",
@@ -5222,7 +5222,7 @@ const D = {
     },
     {
       "id": 147301,
-      "name": "Nina/Zina Mishina",
+      "name": "Nina/Gina Mishina",
       "title": "双翼のフロントランナー",
       "rarity": "Ssr",
       "attr": "Smart",
@@ -5253,9 +5253,9 @@ const D = {
         "fav": "静かな場所"
       },
       "en": {
-        "name": "Nina/Zina Mishina",
+        "name": "Nina/Gina Mishina",
         "title": "Twin-Winged Front-Runner",
-        "desc": "Main personality: Nina Mishina. A member of Krasna, a girl with two personalities. Nina is gentle and mild-mannered. In daily life Nina is in control, and a sneeze switches personalities, though Zina sometimes comes out on her own.",
+        "desc": "Main personality: Nina Mishina. A member of Krasna, a girl with two personalities. Nina is gentle and mild-mannered. In daily life Nina is in control, and a sneeze switches personalities, though Gina sometimes comes out on her own.",
         "hobby": "Reading, writing poetry",
         "birth": "Ledovka",
         "fav": "Quiet places"
@@ -5884,6 +5884,8 @@ const D = {
   "m": [
     {
       "id": 10001,
+      "src": "Clear Chapter 1, Section 1 (up to 1-25)",
+      "srcJp": "1章1節(1-25)までクリアする",
       "name": "3人と買い物",
       "rarity": "Sr",
       "skills": [400046],
@@ -5903,6 +5905,8 @@ const D = {
     },
     {
       "id": 10002,
+      "src": "Event 1 reward: The Stars That Were Missing Something",
+      "srcJp": "イベント01_どこか欠けた星たちと報酬",
       "name": "集合写真の思い出",
       "rarity": "Sr",
       "skills": [400047],
@@ -5922,6 +5926,8 @@ const D = {
     },
     {
       "id": 10003,
+      "src": "Event 2 reward: New Light and Creeping Darkness",
+      "srcJp": "イベント02_新たなる光と忍び寄る闇報酬",
       "name": "猛特訓を止めるには？",
       "rarity": "Sr",
       "skills": [400048],
@@ -5934,6 +5940,8 @@ const D = {
     },
     {
       "id": 10004,
+      "src": "Event 3 reward: LET'S GO FOR IT!!",
+      "srcJp": "イベント03_LET'S GO FOR IT!!報酬",
       "name": "プレ・クラス－Ａの絆",
       "rarity": "Sr",
       "skills": [400060],
@@ -5953,6 +5961,8 @@ const D = {
     },
     {
       "id": 10005,
+      "src": "Event 4 reward: Halloween Carnival",
+      "srcJp": "イベント04_Halloween Carnival報酬",
       "name": "勘違いの行方",
       "rarity": "Sr",
       "skills": [400072],
@@ -5965,6 +5975,8 @@ const D = {
     },
     {
       "id": 10006,
+      "src": "Event 5 reward: STRANGERS I",
+      "srcJp": "イベント05_STRANGERS I報酬",
       "name": "二人でお料理女子トーク",
       "rarity": "Sr",
       "skills": [400077],
@@ -5977,6 +5989,8 @@ const D = {
     },
     {
       "id": 10007,
+      "src": "Event 6 reward: ブランディング・オーバードライブ",
+      "srcJp": "イベント06_ブランディング・オーバードライブ報酬",
       "name": "おたすけさんぽ",
       "rarity": "Sr",
       "skills": [400091],
@@ -5989,6 +6003,8 @@ const D = {
     },
     {
       "id": 10008,
+      "src": "Event 7 reward: Amatsu Chaos Hot Spring Story",
+      "srcJp": "イベント07_アマツ混沌温泉物語報酬",
       "name": "翠蘭はユリアの……",
       "rarity": "Sr",
       "skills": [400095, 400096],
@@ -6001,6 +6017,8 @@ const D = {
     },
     {
       "id": 10009,
+      "src": "Event 8 reward: Show in the Snow",
+      "srcJp": "イベント08_Show in the Snow報酬",
       "name": "年の瀬に想う",
       "rarity": "Sr",
       "skills": [400046],
@@ -6020,6 +6038,9 @@ const D = {
     },
     {
       "id": 10010,
+      "src": "Serial code (until 2025-12-31)",
+      "srcJp": "シリアルコード入力2025年12/31 23:59まで",
+      "until": "2025-12-31T23:59+09:00",
       "name": "クリスマスのサプライズ♪",
       "rarity": "Sr",
       "skills": [400105],
@@ -6032,6 +6053,8 @@ const D = {
     },
     {
       "id": 10011,
+      "src": "Event 9 reward: Paradigm of Chaos",
+      "srcJp": "イベント09_混沌のパラディグマ報酬",
       "name": "混沌へと至る過去",
       "rarity": "Sr",
       "skills": [400106],
@@ -6044,6 +6067,8 @@ const D = {
     },
     {
       "id": 10012,
+      "src": "Event 10 reward: A Soleil Rising in the First Dream",
+      "srcJp": "イベント10_初夢に昇るソレイユ報酬",
       "name": "知らない君の景色を巡って",
       "rarity": "Sr",
       "skills": [400114],
@@ -6063,6 +6088,8 @@ const D = {
     },
     {
       "id": 10013,
+      "src": "Event 11 reward: Whiteout Escape",
+      "srcJp": "イベント11_ホワイトアウト・エスケープ報酬",
       "name": "雪山のもうひとつの噂",
       "rarity": "Sr",
       "skills": [400118],
@@ -6082,6 +6109,8 @@ const D = {
     },
     {
       "id": 10014,
+      "src": "Event 12 reward: Under the Moon Blooms the White Lily Banner",
+      "srcJp": "イベント12_月下に咲くは白百合の旗報酬",
       "name": "努力の証明",
       "rarity": "Sr",
       "skills": [400124],
@@ -6094,6 +6123,8 @@ const D = {
     },
     {
       "id": 10015,
+      "src": "Event 13 reward: STRANGERS II",
+      "srcJp": "イベント13_STRANGERS II報酬",
       "name": "記憶に引っかかるもの",
       "rarity": "Sr",
       "skills": [400046],
@@ -6106,6 +6137,8 @@ const D = {
     },
     {
       "id": 10016,
+      "src": "Event 14 reward: Engraved Anamnesis",
+      "srcJp": "イベント14_刻まれしアナムネーシス報酬",
       "name": "ポンコツいいんちょ",
       "rarity": "Sr",
       "skills": [400142],
@@ -6118,6 +6151,8 @@ const D = {
     },
     {
       "id": 10017,
+      "src": "Event 15 reward: Daybreak Frontier",
+      "srcJp": "イベント15_Daybreak Frontier報酬",
       "name": "ライブモード",
       "rarity": "Sr",
       "skills": [400149],
@@ -6146,6 +6181,9 @@ const D = {
     },
     {
       "id": 10018,
+      "src": "Serial code (until 2026-04-08)",
+      "srcJp": "シリアルコード入力2026年4/08 23:59まで",
+      "until": "2026-04-08T23:59+09:00",
       "name": "感度3000倍ぬるぬる相撲",
       "rarity": "Sr",
       "skills": [400156],
@@ -6158,6 +6196,8 @@ const D = {
     },
     {
       "id": 10019,
+      "src": "Event 16 reward: A Fine Day for Patrol",
+      "srcJp": "イベント16_巡回日和報酬",
       "name": "メイド探偵団、学園の謎を追う",
       "rarity": "Sr",
       "skills": [400158],
@@ -6176,6 +6216,8 @@ const D = {
     },
     {
       "id": 10020,
+      "src": "Event 17 reward: Chaos in Casino",
+      "srcJp": "イベント17_Chaos in Casino報酬",
       "name": "寂しさに嘘を重ねても",
       "rarity": "Sr",
       "skills": [400165],
@@ -6188,18 +6230,22 @@ const D = {
     },
     {
       "id": 10021,
+      "src": "Event 18 reward: Memories of a Deceived Star",
+      "srcJp": "イベント18_欺かれし星の記憶報酬",
       "name": "甘えるのじゃ",
       "rarity": "Sr",
       "skills": [400171],
       "art": "10022",
       "en": "Come, Let Me Pamper You",
       "tags": [
-        ["Tatiana Drozdova", "Krasna"],
+        ["Tatyana Drozdova", "Krasna"],
         ["タチアナ・ドロズドヴァ", "クラスナ"]
       ]
     },
     {
       "id": 10022,
+      "src": "Event 19 reward: Sparkling☆Cosplayers Fes",
+      "srcJp": "イベント19_きらりん☆レイヤーズフェス報酬",
       "name": "あなたと分かち合うのなら",
       "rarity": "Sr",
       "skills": [400178],
@@ -6212,6 +6258,8 @@ const D = {
     },
     {
       "id": 10023,
+      "src": "Event 20 reward: The Manor's Favor",
+      "srcJp": "イベント20_The Manor's Favor報酬",
       "name": "学園対抗麻雀大会",
       "rarity": "Sr",
       "skills": [400187],
@@ -6231,6 +6279,8 @@ const D = {
     },
     {
       "id": 10024,
+      "src": "Event 32 reward: Crossworld Encounter: First Contact",
+      "srcJp": "イベント32_渡界邂逅 ファースト・コンタクト報酬",
       "name": "何故上手くいかないのだ！",
       "rarity": "Sr",
       "skills": [400289],
@@ -6243,6 +6293,8 @@ const D = {
     },
     {
       "id": 10025,
+      "src": "Event 21 reward: Bouquets and Divertimento",
+      "srcJp": "イベント21_花束と喜遊曲報酬",
       "name": "知らない世界の知らない彼女",
       "rarity": "Sr",
       "skills": [400199],
@@ -6255,18 +6307,22 @@ const D = {
     },
     {
       "id": 10026,
+      "src": "Event 22 reward: Heavenly Chain Sealing Rite",
+      "srcJp": "イベント22_天鎖封祀報酬",
       "name": "ジーナには内緒で",
       "rarity": "Sr",
       "skills": [400207],
       "art": "10028",
       "en": "A Secret from Gina",
       "tags": [
-        ["Nina/Zina Mishina", "Elena Pastelkova", "Krasna", "Gina"],
+        ["Nina/Gina Mishina", "Elena Pastelkova", "Krasna", "Gina"],
         ["ニーナ／ジーナ・ミーシナ", "エレーナ・パステルコワ", "クラスナ", "Gina"]
       ]
     },
     {
       "id": 10027,
+      "src": "Event 23 reward: Morals in Disarray Reputation",
+      "srcJp": "イベント23_風紀紊乱れぴゅてーしょん報酬",
       "name": "誰かのためのダイエット",
       "rarity": "Sr",
       "skills": [400213],
@@ -6279,6 +6335,8 @@ const D = {
     },
     {
       "id": 10028,
+      "src": "Event 24 reward: Oops! Water Sports Tournament",
+      "srcJp": "イベント24_ポロリ！水上スポーツ大会報酬",
       "name": "海水浴場でデートしてみた♪",
       "rarity": "Sr",
       "skills": [400221],
@@ -6291,6 +6349,8 @@ const D = {
     },
     {
       "id": 10029,
+      "src": "Event 26 reward: WORKING!!!!",
+      "srcJp": "イベント26_WORKING!!!!報酬",
       "name": "かつて子どもだった私から",
       "rarity": "Sr",
       "skills": [400230],
@@ -6303,6 +6363,8 @@ const D = {
     },
     {
       "id": 10030,
+      "src": "Event 28 reward: If I Could Walk Beside You",
+      "srcJp": "イベント28_あなたの隣を歩けたら報酬",
       "name": "コトハの居場所",
       "rarity": "Sr",
       "skills": [400257],
@@ -6315,6 +6377,8 @@ const D = {
     },
     {
       "id": 10031,
+      "src": "Event 29 reward: New World, New Dawn",
+      "srcJp": "イベント29_New World, New Dawn」報酬",
       "name": "ふしぎないろ",
       "rarity": "Sr",
       "skills": [400264],
@@ -6327,6 +6391,8 @@ const D = {
     },
     {
       "id": 10032,
+      "src": "Event 30 reward: Mashup Wars!! Joint Ball Tournament",
+      "srcJp": "イベント30_MashupWars!!校舎合同球技大会報酬",
       "name": "マジカル・ラブパワー！",
       "rarity": "Sr",
       "skills": [400277],
@@ -6339,6 +6405,8 @@ const D = {
     },
     {
       "id": 10033,
+      "src": "Event 31 reward: Heart-Dancing! Steamy Hot Spring♨",
+      "srcJp": "イベント31_ココロオドル！湯けむり温泉♨報酬",
       "name": "ナージャの椅子",
       "rarity": "Sr",
       "skills": [400283],
@@ -6351,6 +6419,8 @@ const D = {
     },
     {
       "id": 10034,
+      "src": "Event 33 reward: Operation Cheer Up the Christmas Loner☆彡",
+      "srcJp": "イベント33_クリぼっ■応援大作戦☆彡報酬",
       "name": "この歌はただひとりのために",
       "rarity": "Sr",
       "skills": [400300],
@@ -6363,6 +6433,8 @@ const D = {
     },
     {
       "id": 20001,
+      "src": "Affinity bonus Lv.10 of Meru Momozono (Sirius Sugar's Ace)",
+      "srcJp": "【シリウスシュガーのエース】桃園めるの親愛度ボーナスLv.10",
       "name": "ふたりきりの勉強会",
       "rarity": "Ssr",
       "skills": [400000, 400023],
@@ -6375,6 +6447,8 @@ const D = {
     },
     {
       "id": 20002,
+      "src": "Affinity bonus Lv.10 of Nanairo Narutaki (Versatile Leader)",
+      "srcJp": "【オールラウンダーな統率者】鳴滝七彩の親愛度ボーナスLv.10",
       "name": "まだ知らない世界",
       "rarity": "Ssr",
       "skills": [400001, 400024],
@@ -6387,6 +6461,8 @@ const D = {
     },
     {
       "id": 20003,
+      "src": "Affinity bonus Lv.10 of Chiyuru Tsukigase (Erudite Maze Explorer)",
+      "srcJp": "【博識なメイズの探求者】月ヶ瀬ちゆるの親愛度ボーナスLv.10",
       "name": "変わらない君で",
       "rarity": "Ssr",
       "skills": [400002, 400025],
@@ -6399,6 +6475,8 @@ const D = {
     },
     {
       "id": 20004,
+      "src": "Affinity bonus Lv.10 of Rami Kuchiba (Indomitable Competitor)",
+      "srcJp": "【負けず嫌いな不屈少女】朽葉ラミの親愛度ボーナスLv.10",
       "name": "金儲けと罰",
       "rarity": "Ssr",
       "skills": [400003, 400026],
@@ -6411,6 +6489,8 @@ const D = {
     },
     {
       "id": 20005,
+      "src": "Affinity bonus Lv.10 of Shirona Ichijo (Pure-White Lucky Girl)",
+      "srcJp": "【純白のラッキーガール】一条白奈の親愛度ボーナスLv.10",
       "name": "知って欲しい、わたし",
       "rarity": "Ssr",
       "skills": [400004, 400027],
@@ -6423,6 +6503,8 @@ const D = {
     },
     {
       "id": 20006,
+      "src": "Affinity bonus Lv.10 of Aoi Ikoma (Stern Guardian of Discipline)",
+      "srcJp": "【厳格な規律の守護者】生駒葵の親愛度ボーナスLv.10",
       "name": "厳しさと優しさ",
       "rarity": "Ssr",
       "skills": [400005, 400028],
@@ -6435,6 +6517,8 @@ const D = {
     },
     {
       "id": 20007,
+      "src": "Affinity bonus Lv.10 of Uruu Namise (Timid Praise-Seeker)",
+      "srcJp": "【臆病な褒められたがり少女】波瀬うるうの親愛度ボーナスLv.10",
       "name": "褒められたい系女子",
       "rarity": "Ssr",
       "skills": [400006, 400029],
@@ -6447,6 +6531,8 @@ const D = {
     },
     {
       "id": 20008,
+      "src": "Affinity bonus Lv.10 of Senka Himekawa (Self-Proclaimed Scheming Mastermind)",
+      "srcJp": "【自称腹黒の深謀策士】姫川泉花の親愛度ボーナスLv.10",
       "name": "感謝は計画的に",
       "rarity": "Ssr",
       "skills": [400007, 400030],
@@ -6459,6 +6545,8 @@ const D = {
     },
     {
       "id": 20009,
+      "src": "Affinity bonus Lv.10 of Kurara Kira (Fair-and-Square Miss Tsundere)",
+      "srcJp": "【正々堂々なミス・ツンデレ】綺羅クララの親愛度ボーナスLv.10",
       "name": "見せたい最高の私",
       "rarity": "Ssr",
       "skills": [400008, 400031],
@@ -6471,6 +6559,8 @@ const D = {
     },
     {
       "id": 20010,
+      "src": "Affinity bonus Lv.10 of Maia Yunagi (Gentle, Earnest Slacker)",
+      "srcJp": "【温厚篤実な面倒くさがり】夕凪舞亜の親愛度ボーナスLv.10",
       "name": "私なりのデートを",
       "rarity": "Ssr",
       "skills": [400009, 400032],
@@ -6483,6 +6573,8 @@ const D = {
     },
     {
       "id": 20011,
+      "src": "Affinity bonus Lv.10 of Julia Barnes (Hedonistic Wild Card)",
+      "srcJp": "【享楽のワイルドカード】ユリア・バーンズの親愛度ボーナスLv.10",
       "name": "デンジャラスな君の気持ち",
       "rarity": "Ssr",
       "skills": [400010, 400033],
@@ -6495,6 +6587,8 @@ const D = {
     },
     {
       "id": 20012,
+      "src": "Affinity bonus Lv.10 of Liu Cuilan (Architect of Chaos)",
+      "srcJp": "【混沌の立役者】劉翠蘭の親愛度ボーナスLv.10",
       "name": "カオスメイデンの支柱",
       "rarity": "Ssr",
       "skills": [400011, 400034],
@@ -6507,6 +6601,8 @@ const D = {
     },
     {
       "id": 20013,
+      "src": "Affinity bonus Lv.10 of Saya Shiun (Lady of Secret Longing)",
+      "srcJp": "【渇望秘めし淑女】紫雲沙耶の親愛度ボーナスLv.10",
       "name": "向き合う私の本性",
       "rarity": "Ssr",
       "skills": [400012, 400035],
@@ -6519,6 +6615,8 @@ const D = {
     },
     {
       "id": 20014,
+      "src": "Affinity bonus Lv.10 of Fee Drese (Empty Actress)",
+      "srcJp": "【空っぽのアクター】フィー・ドレーゼの親愛度ボーナスLv.10",
       "name": "感情はどこにある？",
       "rarity": "Ssr",
       "skills": [400013, 400036],
@@ -6531,6 +6629,8 @@ const D = {
     },
     {
       "id": 20015,
+      "src": "Affinity bonus Lv.10 of Anis Bennett (Love-Seeking Troublemaker)",
+      "srcJp": "【愛を求めるトラブルメーカー】アニス・ベネットの親愛度ボーナスLv.10",
       "name": "困らせたがりにはお灸を",
       "rarity": "Ssr",
       "skills": [400014, 400037],
@@ -6543,6 +6643,8 @@ const D = {
     },
     {
       "id": 20016,
+      "src": "Affinity bonus Lv.10 of Hiiro Sakakino (Scarlet Lone Wolf)",
+      "srcJp": "【緋色の一匹狼】榊野ヒイロの親愛度ボーナスLv.10",
       "name": "限界を超えて",
       "rarity": "Ssr",
       "skills": [400015, 400038],
@@ -6555,6 +6657,8 @@ const D = {
     },
     {
       "id": 20017,
+      "src": "Affinity bonus Lv.10 of Flute Melville (Gyaru Influencer)",
+      "srcJp": "【ギャルインフルエンサー】フルート・メルヴィルの親愛度ボーナスLv.10",
       "name": "Ｆｌ∞ｔｙの『ぽよ』",
       "rarity": "Ssr",
       "skills": [400016, 400039],
@@ -6567,6 +6671,8 @@ const D = {
     },
     {
       "id": 20018,
+      "src": "Affinity bonus Lv.10 of Evi Leenhardt (Energy-Saving Genius Hacker)",
+      "srcJp": "【省エネ主義の天才ハッカー】エヴィ・レーナルトの親愛度ボーナスLv.10",
       "name": "省エネコスパ主義",
       "rarity": "Ssr",
       "skills": [400017, 400040],
@@ -6579,6 +6685,8 @@ const D = {
     },
     {
       "id": 20019,
+      "src": "Affinity bonus Lv.10 of Sienna Clark (Diva Who Left the Stage)",
+      "srcJp": "【舞台を降りた元歌姫】シエナ・クラークの親愛度ボーナスLv.10",
       "name": "本当にやりたいこと",
       "rarity": "Ssr",
       "skills": [400018, 400041],
@@ -6591,6 +6699,8 @@ const D = {
     },
     {
       "id": 20020,
+      "src": "Affinity bonus Lv.10 of Layla Jenkins (Go-Getter Entrepreneur)",
+      "srcJp": "【戦うアントレプレナー】レイラ・ジェンキンスの親愛度ボーナスLv.10",
       "name": "知りたいキミの秘密",
       "rarity": "Ssr",
       "skills": [400019, 400042],
@@ -6603,6 +6713,8 @@ const D = {
     },
     {
       "id": 20021,
+      "src": "Affinity bonus Lv.10 of Rosie Hughes (Fantasy Sculptor)",
+      "srcJp": "【空想造形アーティスト】ロージー・ヒューズの親愛度ボーナスLv.10",
       "name": "空想造形師ロージー",
       "rarity": "Ssr",
       "skills": [400020, 400043],
@@ -6615,6 +6727,8 @@ const D = {
     },
     {
       "id": 20022,
+      "src": "Affinity bonus Lv.10 of Dorothea Kirkland (Noble Grace)",
+      "srcJp": "【ノーブル・グレイス】ドロテア・カークランドの親愛度ボーナスLv.10",
       "name": "ノブレス・オブリージュ",
       "rarity": "Ssr",
       "skills": [400021, 400044],
@@ -6627,6 +6741,8 @@ const D = {
     },
     {
       "id": 20023,
+      "src": "Affinity bonus Lv.10 of Lucie Moorcroft (Loyal Mad-Dog Maid)",
+      "srcJp": "【忠義の狂犬メイド】リュシー・ムーアクロフトの親愛度ボーナスLv.10",
       "name": "あるべきメイドの姿",
       "rarity": "Ssr",
       "skills": [400022, 400045],
@@ -6639,6 +6755,8 @@ const D = {
     },
     {
       "id": 20024,
+      "src": "Affinity bonus Lv.10 of Lilly Lavoix (Hero of Justice)",
+      "srcJp": "【正義のヒーロー】リリー・ラヴォアの親愛度ボーナスLv.10",
       "name": "ヒーローに必要なもの！",
       "rarity": "Ssr",
       "skills": [400061, 400027],
@@ -6651,6 +6769,8 @@ const D = {
     },
     {
       "id": 20025,
+      "src": "Affinity bonus Lv.10 of Jiang Xiaohua (Disciplinary Committee Schemer)",
+      "srcJp": "【風紀委員会の策謀家】姜小花の親愛度ボーナスLv.10",
       "name": "あるべき自分、ありたい自分",
       "rarity": "Ssr",
       "skills": [400062, 400063],
@@ -6663,6 +6783,8 @@ const D = {
     },
     {
       "id": 20026,
+      "src": "Affinity bonus Lv.10 of Noelle Arouet (Sports Festival Wild Child)",
+      "srcJp": "【体育祭の暴れん坊】ノエル・アルエの親愛度ボーナスLv.10",
       "name": "みんなの為なら",
       "rarity": "Ssr",
       "skills": [400064, 400065],
@@ -6675,6 +6797,8 @@ const D = {
     },
     {
       "id": 20027,
+      "src": "Affinity bonus Lv.10 of Shinka Himukai (Sports Festival Supporter)",
+      "srcJp": "【体育祭のサポート役】樋向心香の親愛度ボーナスLv.10",
       "name": "今の自分",
       "rarity": "Ssr",
       "skills": [400066, 400067],
@@ -6687,6 +6811,8 @@ const D = {
     },
     {
       "id": 20028,
+      "src": "Welcome login bonus",
+      "srcJp": "ウェルカムログインボーナス",
       "name": "ありがとうの気持ち",
       "rarity": "Ssr",
       "skills": [400068, 400060],
@@ -6699,6 +6825,8 @@ const D = {
     },
     {
       "id": 20029,
+      "src": "Affinity bonus Lv.10 of Flute Melville (#SuperCuteVampireStreamer♪)",
+      "srcJp": "【＃激カワ吸血鬼配信者♪】フルート・メルヴィルの親愛度ボーナスLv.10",
       "name": "『ぽよ』満載♥吸血鬼ギャル",
       "rarity": "Ssr",
       "skills": [400071, 400073],
@@ -6711,6 +6839,8 @@ const D = {
     },
     {
       "id": 20030,
+      "src": "Affinity bonus Lv.10 of Evi Leenhardt (Jiangshi Hacker)",
+      "srcJp": "【キョンシーハッカー】エヴィ・レーナルトの親愛度ボーナスLv.10",
       "name": "キョンシー少女は動かない",
       "rarity": "Ssr",
       "skills": [400074, 400045],
@@ -6723,6 +6853,8 @@ const D = {
     },
     {
       "id": 20031,
+      "src": "Affinity bonus Lv.10 of Sumika Kagami (One-and-Only Childhood Friend)",
+      "srcJp": "【唯一無二の幼なじみ】鑑純夏の親愛度ボーナスLv.10",
       "name": "ふたりの日記",
       "rarity": "Ssr",
       "skills": [400078, 400079],
@@ -6735,6 +6867,8 @@ const D = {
     },
     {
       "id": 20032,
+      "src": "Affinity bonus Lv.10 of Meiya Mitsurugi (Heaven-Sent Sword Maiden)",
+      "srcJp": "【天命を受けし剣術乙女】御剣冥夜の親愛度ボーナスLv.10",
       "name": "共に探す思い出",
       "rarity": "Ssr",
       "skills": [400083, 400086],
@@ -6747,6 +6881,8 @@ const D = {
     },
     {
       "id": 20033,
+      "src": "Affinity bonus Lv.10 of Miki Tamase (Once-in-a-Generation Sniper)",
+      "srcJp": "【稀代の狙撃手】珠瀬壬姫の親愛度ボーナスLv.10",
       "name": "一緒にできること",
       "rarity": "Ssr",
       "skills": [400084, 400085],
@@ -6759,6 +6895,8 @@ const D = {
     },
     {
       "id": 20034,
+      "src": "Affinity bonus Lv.10 of Reivel Brightleaf (Noble Runway Model)",
+      "srcJp": "【気高きランウェイモデル】レイヴェル・ブライトリーフの親愛度ボーナスLv.10",
       "name": "レイヴェルの臨時マネージャー",
       "rarity": "Ssr",
       "skills": [400087, 400089],
@@ -6771,6 +6909,8 @@ const D = {
     },
     {
       "id": 20035,
+      "src": "Affinity bonus Lv.10 of Luna Mellow (Nerdy Hungry Girl)",
+      "srcJp": "【博識なハングリーガール】ルナ・メロウの親愛度ボーナスLv.10",
       "name": "ふたりのダイエット大作戦！",
       "rarity": "Ssr",
       "skills": [400088, 400090],
@@ -6783,6 +6923,8 @@ const D = {
     },
     {
       "id": 20036,
+      "src": "Affinity bonus Lv.10 of Fee Drese (White Steam of a Wavering Self)",
+      "srcJp": "【自己に揺れる白湯気】フィー・ドレーゼの親愛度ボーナスLv.10",
       "name": "特別な感情",
       "rarity": "Ssr",
       "skills": [400013, 400094],
@@ -6795,6 +6937,8 @@ const D = {
     },
     {
       "id": 20037,
+      "src": "Affinity bonus Lv.10 of Julia Barnes (Rascal in a Loose Yukata)",
+      "srcJp": "【はだけるわんぱく浴衣】ユリア・バーンズの親愛度ボーナスLv.10",
       "name": "まだ枕投げしてない！",
       "rarity": "Ssr",
       "skills": [400099, 400086],
@@ -6807,6 +6951,8 @@ const D = {
     },
     {
       "id": 20038,
+      "src": "Affinity bonus Lv.10 of Senka Himekawa (Strategist in Christmas Attire)",
+      "srcJp": "【クリスマスコーデの参謀】姫川泉花の親愛度ボーナスLv.10",
       "name": "雪灯りの夜を分け合って",
       "rarity": "Ssr",
       "skills": [400007, 400100],
@@ -6819,6 +6965,8 @@ const D = {
     },
     {
       "id": 20039,
+      "src": "Affinity bonus Lv.10 of Kurara Kira (Holy Night Santa Singer)",
+      "srcJp": "【聖夜のサンタシンガー】綺羅クララの親愛度ボーナスLv.10",
       "name": "揺れる灯火のように",
       "rarity": "Ssr",
       "skills": [400008, 400101],
@@ -6831,6 +6979,8 @@ const D = {
     },
     {
       "id": 20040,
+      "src": "100 days since release login bonus",
+      "srcJp": "リリース100日記念ログインボーナス",
       "name": "ひねくれの感謝",
       "rarity": "Ssr",
       "skills": [400056, 400104],
@@ -6843,6 +6993,8 @@ const D = {
     },
     {
       "id": 20041,
+      "src": "Affinity bonus Lv.10 of Lydia Eldridge (Guileless Genius)",
+      "srcJp": "【純真無垢なるジーニアス】リディア・エルドリッジの親愛度ボーナスLv.10",
       "name": "『こい』",
       "rarity": "Ssr",
       "skills": [400107, 400108],
@@ -6855,6 +7007,8 @@ const D = {
     },
     {
       "id": 20042,
+      "src": "Affinity bonus Lv.10 of Rami Kuchiba (Great-Fortune Happy New Year)",
+      "srcJp": "【大吉ハッピーニューイヤー】朽葉ラミの親愛度ボーナスLv.10",
       "name": "ラミ弟妹の学園訪問",
       "rarity": "Ssr",
       "skills": [400110, 400111],
@@ -6867,6 +7021,8 @@ const D = {
     },
     {
       "id": 20043,
+      "src": "Affinity bonus Lv.10 of Chiyuru Tsukigase (New Year Maze Researcher)",
+      "srcJp": "【新春のメイズ研究者】月ヶ瀬ちゆるの親愛度ボーナスLv.10",
       "name": "お正月っぽいこと→餅パしよう♪",
       "rarity": "Ssr",
       "skills": [400112, 400113],
@@ -6879,6 +7035,8 @@ const D = {
     },
     {
       "id": 20044,
+      "src": "Affinity bonus Lv.10 of Julie Stacy (Fluffy Snow-Mountain Girl)",
+      "srcJp": "【雪山もこもこ少女】ジュリー・ステイシーの親愛度ボーナスLv.10",
       "name": "雪山で大満喫！",
       "rarity": "Ssr",
       "skills": [400119, 400120],
@@ -6891,6 +7049,8 @@ const D = {
     },
     {
       "id": 20045,
+      "src": "Affinity bonus Lv.10 of Laura Kuromori (Mountain Girl Watching Over Everyone)",
+      "srcJp": "【みんなを見守る山ガール】黒森ラウラの親愛度ボーナスLv.10",
       "name": "熱と湿度と介抱と",
       "rarity": "Ssr",
       "skills": [400121, 400096],
@@ -6903,6 +7063,8 @@ const D = {
     },
     {
       "id": 20046,
+      "src": "Affinity bonus Lv.10 of Dorothea Kirkland (Guide to a New Era)",
+      "srcJp": "【新たなる時代の導き手】ドロテア・カークランドの親愛度ボーナスLv.10",
       "name": "束の間の息抜き",
       "rarity": "Ssr",
       "skills": [400021, 400125],
@@ -6915,6 +7077,8 @@ const D = {
     },
     {
       "id": 20047,
+      "src": "Affinity bonus Lv.10 of Lucie Moorcroft (Companion at Her Side)",
+      "srcJp": "【連れ添い歩む傍らの友】リュシー・ムーアクロフトの親愛度ボーナスLv.10",
       "name": "リュシーの着地",
       "rarity": "Ssr",
       "skills": [400126, 400127],
@@ -6927,6 +7091,8 @@ const D = {
     },
     {
       "id": 20048,
+      "src": "Affinity bonus Lv.10 of Chizuru Sakaki (Domestic Leader)",
+      "srcJp": "【ドメスティックなリーダー】榊千鶴の親愛度ボーナスLv.10",
       "name": "追憶のストライド",
       "rarity": "Ssr",
       "skills": [400130, 400133],
@@ -6939,6 +7105,8 @@ const D = {
     },
     {
       "id": 20049,
+      "src": "Affinity bonus Lv.10 of Mikoto Yoroi (Natural-Born Survivor)",
+      "srcJp": "【ナチュラルボーンサバイバー】鎧衣美琴の親愛度ボーナスLv.10",
       "name": "コンティニューは二人で",
       "rarity": "Ssr",
       "skills": [400131, 400134],
@@ -6951,6 +7119,8 @@ const D = {
     },
     {
       "id": 20050,
+      "src": "Affinity bonus Lv.10 of Kei Ayamine (Innocent Jackknife)",
+      "srcJp": "【無邪気なジャックナイフ】彩峰慧の親愛度ボーナスLv.10",
       "name": "焼きそばパン狂想曲",
       "rarity": "Ssr",
       "skills": [400132, 400135],
@@ -6963,6 +7133,8 @@ const D = {
     },
     {
       "id": 20051,
+      "src": "Affinity bonus Lv.10 of Meru Momozono (Flat Spin Through the Azure Sky)",
+      "srcJp": "【蒼き穹舞うフラットスピン】桃園めるの親愛度ボーナスLv.10",
       "name": "ふたりの共同作業",
       "rarity": "Ssr",
       "skills": [400145, 400138],
@@ -6975,6 +7147,8 @@ const D = {
     },
     {
       "id": 20052,
+      "src": "Affinity bonus Lv.10 of Shirona Ichijo (Radiant Sky That Lives Up to Hopes)",
+      "srcJp": "【期待応える輝きの穹】一条白奈の親愛度ボーナスLv.10",
       "name": "もう大丈夫",
       "rarity": "Ssr",
       "skills": [400139, 400086],
@@ -6987,6 +7161,8 @@ const D = {
     },
     {
       "id": 20053,
+      "src": "Affinity bonus Lv.10 of Kotoha (Rebel Against the World)",
+      "srcJp": "【世界への反逆者】コトハの親愛度ボーナスLv.10",
       "name": "不器用な優しさ",
       "rarity": "Ssr",
       "skills": [400140, 400141],
@@ -6999,6 +7175,8 @@ const D = {
     },
     {
       "id": 20054,
+      "src": "Affinity bonus Lv.10 of Sienna Clark (Serene Diva Weaving Melodies)",
+      "srcJp": "【旋律を紡ぐ静謐のディーヴァ】シエナ・クラークの親愛度ボーナスLv.10",
       "name": "初めてのワガママを",
       "rarity": "Ssr",
       "skills": [400150, 400151],
@@ -7011,6 +7189,8 @@ const D = {
     },
     {
       "id": 20055,
+      "src": "Affinity bonus Lv.10 of Lilly Lavoix (Hero Singer with a Resounding Heart)",
+      "srcJp": "【想い響かせるヒーローシンガー】リリー・ラヴォアの親愛度ボーナスLv.10",
       "name": "挑戦のハードル",
       "rarity": "Ssr",
       "skills": [400152, 400153],
@@ -7023,6 +7203,9 @@ const D = {
     },
     {
       "id": 20056,
+      "src": "Serial code (until 2026-04-08)",
+      "srcJp": "シリアルコード入力2026年4/08 23:59まで",
+      "until": "2026-04-08T23:59+09:00",
       "name": "風紀違反のイラスト",
       "rarity": "Ssr",
       "skills": [400154, 400060],
@@ -7035,6 +7218,9 @@ const D = {
     },
     {
       "id": 20057,
+      "src": "Serial code (until 2026-04-09)",
+      "srcJp": "シリアルコード入力2026年4/09 23:59まで",
+      "until": "2026-04-09T23:59+09:00",
       "name": "ピコが清書しました！",
       "rarity": "Ssr",
       "skills": [400155, 400157],
@@ -7047,6 +7233,8 @@ const D = {
     },
     {
       "id": 20058,
+      "src": "Affinity bonus Lv.10 of Carina Gentile (Down Gyaru Vice President)",
+      "srcJp": "【ダウナーギャルな副委員長】カリナ・ジェンティーレの親愛度ボーナスLv.10",
       "name": "副委員長の、ホントの姿？",
       "rarity": "Ssr",
       "skills": [400159, 400027],
@@ -7059,6 +7247,8 @@ const D = {
     },
     {
       "id": 20059,
+      "src": "Affinity bonus Lv.10 of Mao Taiga (Klutzy Committee President)",
+      "srcJp": "【ポンコツいいんちょ】大賀真桜の親愛度ボーナスLv.10",
       "name": "忘れていたキッカケの言葉",
       "rarity": "Ssr",
       "skills": [400160, 400161],
@@ -7071,6 +7261,8 @@ const D = {
     },
     {
       "id": 20060,
+      "src": "Affinity bonus Lv.10 of Liu Cuilan (Bashful Casino Bunny)",
+      "srcJp": "【恥じらうカジノラビット】劉翠蘭の親愛度ボーナスLv.10",
       "name": "想いを賭けて",
       "rarity": "Ssr",
       "skills": [400166, 400133],
@@ -7083,6 +7275,8 @@ const D = {
     },
     {
       "id": 20061,
+      "src": "Affinity bonus Lv.10 of Saya Shiun (Bunny in Heat)",
+      "srcJp": "【発情バニー】紫雲沙耶の親愛度ボーナスLv.10",
       "name": "迷子のウサギちゃん",
       "rarity": "Ssr",
       "skills": [400167, 400065],
@@ -7095,6 +7289,8 @@ const D = {
     },
     {
       "id": 20062,
+      "src": "Affinity bonus Lv.10 of Nadja Volkova (Shining Daughter of Tomorrow)",
+      "srcJp": "【輝ける次代の娘】ナージャ・ヴォルコワの親愛度ボーナスLv.10",
       "name": "お父様と……",
       "rarity": "Ssr",
       "skills": [400172, 400173],
@@ -7107,6 +7303,8 @@ const D = {
     },
     {
       "id": 20063,
+      "src": "Affinity bonus Lv.10 of Olga Volkova (Battle-Hardened Iron Mother)",
+      "srcJp": "【歴戦の鉄母】オルガ・ヴォルコワの親愛度ボーナスLv.10",
       "name": "熊耳の母と愛娘",
       "rarity": "Ssr",
       "skills": [400174, 400175],
@@ -7119,6 +7317,8 @@ const D = {
     },
     {
       "id": 20064,
+      "src": "Affinity bonus Lv.10 of Harriet Mills (Snarky Great Sage)",
+      "srcJp": "【憎まれ口の大賢者】ハリエット・ミルズの親愛度ボーナスLv.10",
       "name": "緊張のパフォーマンス",
       "rarity": "Ssr",
       "skills": [400179, 400180],
@@ -7131,6 +7331,8 @@ const D = {
     },
     {
       "id": 20065,
+      "src": "Affinity bonus Lv.10 of Miriam Hayward (Ever-Cheerful Archmage)",
+      "srcJp": "【元気印の大魔導士】ミリアム・ヘイワードの親愛度ボーナスLv.10",
       "name": "後悔なんてしたくないから",
       "rarity": "Ssr",
       "skills": [400181, 400182],
@@ -7143,6 +7345,8 @@ const D = {
     },
     {
       "id": 20066,
+      "src": "Affinity bonus Lv.10 of Kate Fournier (Shy Paladin)",
+      "srcJp": "【人見知りの聖騎士】ケイト・フルニエの親愛度ボーナスLv.10",
       "name": "いつか、あなたの剣に",
       "rarity": "Ssr",
       "skills": [400183, 400184],
@@ -7155,6 +7359,8 @@ const D = {
     },
     {
       "id": 20067,
+      "src": "Affinity bonus Lv.10 of Yui Takamura (Heir of the Hereditary Takamura House)",
+      "srcJp": "【譜代武家・篁家次期当主】篁唯依の親愛度ボーナスLv.10",
       "name": "思い出と重ねて",
       "rarity": "Ssr",
       "skills": [400188, 400094],
@@ -7167,6 +7373,8 @@ const D = {
     },
     {
       "id": 20068,
+      "src": "Affinity bonus Lv.10 of Tallisa Manandal (Carefree Troublemaker)",
+      "srcJp": "【天真爛漫トラブルメーカー】タリサ・マナンダルの親愛度ボーナスLv.10",
       "name": "一日お嬢様体験記",
       "rarity": "Ssr",
       "skills": [400189, 400190],
@@ -7179,6 +7387,8 @@ const D = {
     },
     {
       "id": 20069,
+      "src": "Affinity bonus Lv.10 of Stella Bremer (Statuesque Beauty)",
+      "srcJp": "【スタチュービューティー】ステラ・ブレーメルの親愛度ボーナスLv.10",
       "name": "夢のような結末を",
       "rarity": "Ssr",
       "skills": [400191, 400192],
@@ -7191,6 +7401,9 @@ const D = {
     },
     {
       "id": 20070,
+      "src": "Serial code (until 2026-08-18)",
+      "srcJp": "シリアルコード入力2026年8/18 23:59まで",
+      "until": "2026-08-18T23:59+09:00",
       "name": "違反者の自撮り",
       "rarity": "Ssr",
       "skills": [400056, 400154],
@@ -7199,6 +7412,9 @@ const D = {
     },
     {
       "id": 20071,
+      "src": "Serial code (until 2026-10-06)",
+      "srcJp": "シリアルコード入力2026年10/06 23:59まで",
+      "until": "2026-10-06T23:59+09:00",
       "name": "がんばるいいんちょ",
       "rarity": "Ssr",
       "skills": [400086, 400198],
@@ -7211,6 +7427,9 @@ const D = {
     },
     {
       "id": 20072,
+      "src": "Serial code (until 2026-10-06)",
+      "srcJp": "シリアルコード入力2026年10/06 23:59まで",
+      "until": "2026-10-06T23:59+09:00",
       "name": "暴力は突然に。",
       "rarity": "Ssr",
       "skills": [400182, 400027],
@@ -7223,6 +7442,8 @@ const D = {
     },
     {
       "id": 20073,
+      "src": "Affinity bonus Lv.10 of Aoi Ikoma (Graceful Flower of Discipline)",
+      "srcJp": "【優雅なる規律の花】生駒葵の親愛度ボーナスLv.10",
       "name": "知らない姿に目を奪われて",
       "rarity": "Ssr",
       "skills": [400200, 400149],
@@ -7235,6 +7456,8 @@ const D = {
     },
     {
       "id": 20074,
+      "src": "Affinity bonus Lv.10 of Maia Yunagi (Slumbering Socialite)",
+      "srcJp": "【眠れる社交界の淑女】夕凪舞亜の親愛度ボーナスLv.10",
       "name": "隣で踊る貴方となら",
       "rarity": "Ssr",
       "skills": [400201, 400202],
@@ -7247,18 +7470,22 @@ const D = {
     },
     {
       "id": 20075,
+      "src": "Affinity bonus Lv.10 of Tatyana Drozdova (Old-Soul Sage of Deep Insight)",
+      "srcJp": "【理解深き老成の智者】タチアナ・ドロズドヴァの親愛度ボーナスLv.10",
       "name": "甘えあうのじゃ",
       "rarity": "Ssr",
       "skills": [400208, 400209],
       "art": "146301",
       "en": "Let Us Pamper Each Other",
       "tags": [
-        ["Tatiana Drozdova", "Krasna"],
+        ["Tatyana Drozdova", "Krasna"],
         ["タチアナ・ドロズドヴァ", "クラスナ"]
       ]
     },
     {
       "id": 20076,
+      "src": "Affinity bonus Lv.10 of Elena Pastelkova (Heart-Reading Mood-Maker)",
+      "srcJp": "【心色見つめるムードメーカー】エレーナ・パステルコワの親愛度ボーナスLv.10",
       "name": "私を見てくれるキミ",
       "rarity": "Ssr",
       "skills": [400210, 400151],
@@ -7271,6 +7498,8 @@ const D = {
     },
     {
       "id": 20077,
+      "src": "Affinity bonus Lv.10 of Mao Taiga (Midsummer Discipline President)",
+      "srcJp": "【真夏の風紀委員長】大賀真桜の親愛度ボーナスLv.10",
       "name": "優しさを目に映しながら",
       "rarity": "Ssr",
       "skills": [400214, 400215],
@@ -7283,6 +7512,8 @@ const D = {
     },
     {
       "id": 20078,
+      "src": "Affinity bonus Lv.10 of Jiang Xiaohua (Beachside Schemer)",
+      "srcJp": "【砂浜の策謀家】姜小花の親愛度ボーナスLv.10",
       "name": "眩しさに手を伸ばして",
       "rarity": "Ssr",
       "skills": [400216, 400026],
@@ -7295,6 +7526,8 @@ const D = {
     },
     {
       "id": 20079,
+      "src": "Midsummer 7-day missions",
+      "srcJp": "真夏の7DAYSミッション",
       "name": "夢を見るのは自由",
       "rarity": "Ssr",
       "skills": [400219, 400220],
@@ -7307,6 +7540,8 @@ const D = {
     },
     {
       "id": 20080,
+      "src": "Affinity bonus Lv.10 of Anis Bennett (Seaside Sweet Devil)",
+      "srcJp": "【渚のスイートデビル】アニス・ベネットの親愛度ボーナスLv.10",
       "name": "あたしの１番大切なもの",
       "rarity": "Ssr",
       "skills": [400222, 400223],
@@ -7319,6 +7554,8 @@ const D = {
     },
     {
       "id": 20081,
+      "src": "Affinity bonus Lv.10 of Uruu Namise (Summer-Hued Shy Girl)",
+      "srcJp": "【夏色シャイガール】波瀬うるうの親愛度ボーナスLv.10",
       "name": "トラブル続きの一日でも",
       "rarity": "Ssr",
       "skills": [400224, 400225],
@@ -7331,6 +7568,8 @@ const D = {
     },
     {
       "id": 20082,
+      "src": "Affinity bonus Lv.10 of Lydia Eldridge (Helpful Stroll in Summer)",
+      "srcJp": "【おたすけさんぽ・イン・サマー】リディア・エルドリッジの親愛度ボーナスLv.10",
       "name": "おたすけさんぽと夏のおたから",
       "rarity": "Ssr",
       "skills": [400228, 400229],
@@ -7343,6 +7582,8 @@ const D = {
     },
     {
       "id": 20083,
+      "src": "Affinity bonus Lv.10 of Rosie Hughes (Bewitching Promo Girl)",
+      "srcJp": "【蠱惑のキャンペーンガール】ロージー・ヒューズの親愛度ボーナスLv.10",
       "name": "コーヒーと、思い出と……",
       "rarity": "Ssr",
       "skills": [400231, 400232],
@@ -7355,6 +7596,8 @@ const D = {
     },
     {
       "id": 20084,
+      "src": "Affinity bonus Lv.10 of Layla Jenkins (Business-Savvy Angel Nurse)",
+      "srcJp": "【商売上手のエンジェルナース】レイラ・ジェンキンスの親愛度ボーナスLv.10",
       "name": "私の望むビジネスの輪",
       "rarity": "Ssr",
       "skills": [400233, 400234],
@@ -7367,6 +7610,8 @@ const D = {
     },
     {
       "id": 20085,
+      "src": "Affinity bonus Lv.10 of Nanairo Narutaki (Rainbow Command Ruling the Sky)",
+      "srcJp": "【穹を統べる虹色の号令】鳴滝七彩の親愛度ボーナスLv.10",
       "name": "皆で勝つために",
       "rarity": "Ssr",
       "skills": [400237, 400238],
@@ -7379,6 +7624,8 @@ const D = {
     },
     {
       "id": 20086,
+      "src": "Affinity bonus Lv.10 of Julia Barnes (Freely Sparkling Joker Card)",
+      "srcJp": "【自由に煌めくジョーカーカード】ユリア・バーンズの親愛度ボーナスLv.10",
       "name": "はじめてのきもち",
       "rarity": "Ssr",
       "skills": [400239, 400240],
@@ -7391,6 +7638,8 @@ const D = {
     },
     {
       "id": 20087,
+      "src": "Affinity bonus Lv.10 of Chiyuru Tsukigase (Seeker's Insight Flashing Across the Sky)",
+      "srcJp": "【穹に閃く探求の学識】月ヶ瀬ちゆるの親愛度ボーナスLv.10",
       "name": "未来の光景",
       "rarity": "Ssr",
       "skills": [400241, 400242],
@@ -7403,6 +7652,9 @@ const D = {
     },
     {
       "id": 20088,
+      "src": "Serial code (until 2026-10-25)",
+      "srcJp": "シリアルコード入力2026年10/25 23:59まで",
+      "until": "2026-10-25T23:59+09:00",
       "name": "マブガルコラボカフェ開催記念！",
       "rarity": "Ssr",
       "skills": [400243, 400244],
@@ -7415,6 +7667,8 @@ const D = {
     },
     {
       "id": 20089,
+      "src": "Affinity bonus Lv.10 of Hiiro Sakakino (Free-Running Lone Wolf)",
+      "srcJp": "【疾走する自由の孤狼】榊野ヒイロの親愛度ボーナスLv.10",
       "name": "父さんの、そして私の願い",
       "rarity": "Ssr",
       "skills": [400246, 400247],
@@ -7427,6 +7681,8 @@ const D = {
     },
     {
       "id": 20090,
+      "src": "Affinity bonus Lv.10 of Rami Kuchiba (Indomitable Wings Across the Sky)",
+      "srcJp": "【穹を駆ける不屈の翼】朽葉ラミの親愛度ボーナスLv.10",
       "name": "お守り",
       "rarity": "Ssr",
       "skills": [400248, 400249],
@@ -7439,18 +7695,22 @@ const D = {
     },
     {
       "id": 20091,
+      "src": "Affinity bonus Lv.10 of Nina/Gina Mishina (Twin-Winged Front-Runner)",
+      "srcJp": "【双翼のフロントランナー】ニーナ／ジーナ・ミーシナの親愛度ボーナスLv.10",
       "name": "今、この瞬間が全て",
       "rarity": "Ssr",
       "skills": [400250, 400251],
       "art": "147301",
       "en": "This Moment Is Everything",
       "tags": [
-        ["Nina/Zina Mishina", "Krasna"],
+        ["Nina/Gina Mishina", "Krasna"],
         ["ニーナ／ジーナ・ミーシナ", "クラスナ"]
       ]
     },
     {
       "id": 20092,
+      "src": "Affinity bonus Lv.10 of Olga & Nadja (Bond Between Mother and Daughter)",
+      "srcJp": "【繋がり合う母娘の絆】オルガ＆ナージャの親愛度ボーナスLv.10",
       "name": "新たなる力",
       "rarity": "Ssr",
       "skills": [400255, 400256],
@@ -7463,6 +7723,8 @@ const D = {
     },
     {
       "id": 20093,
+      "src": "Affinity bonus Lv.10 of Meru Momozono (Thoughts Walking Beside Me)",
+      "srcJp": "【隣歩む想い】桃園めるの親愛度ボーナスLv.10",
       "name": "夜空に想いを馳せて",
       "rarity": "Ssr",
       "skills": [400000, 400036],
@@ -7475,6 +7737,8 @@ const D = {
     },
     {
       "id": 20094,
+      "src": "Affinity bonus Lv.10 of Kotoha (A New Daily Life Ahead of You)",
+      "srcJp": "【歩む先に新たな日常を】コトハの親愛度ボーナスLv.10",
       "name": "ありがとう",
       "rarity": "Ssr",
       "skills": [400140, 400261],
@@ -7487,6 +7751,8 @@ const D = {
     },
     {
       "id": 20095,
+      "src": "Affinity bonus Lv.10 of Inia & Kriska (Scarlet Twin)",
+      "srcJp": "【スカーレット・ツイン】イーニァ＆クリスカの親愛度ボーナスLv.10",
       "name": "このひと時を、３人で",
       "rarity": "Ssr",
       "skills": [400265, 400266],
@@ -7499,6 +7765,8 @@ const D = {
     },
     {
       "id": 20096,
+      "src": "Affinity 10 reward of Yifei Cui (Storm Platoon Leader)",
+      "srcJp": "【暴風小隊長】崔亦菲の親愛度10報酬",
       "name": "鈍感男への意趣返し",
       "rarity": "Ssr",
       "skills": [400267, 400268],
@@ -7511,6 +7779,8 @@ const D = {
     },
     {
       "id": 20097,
+      "src": "Affinity 10 reward of Fikatsia Latrova (The Ice Witch)",
+      "srcJp": "【氷の魔女】フィカーツィア・ラトロワの親愛度10報酬",
       "name": "静かな夜に、グラスを交わす",
       "rarity": "Ssr",
       "skills": [400269, 400270],
@@ -7523,6 +7793,8 @@ const D = {
     },
     {
       "id": 20098,
+      "src": "Affinity 10 reward of Fee Drese (Enthusiastic Sport-Fest Committee Member)",
+      "srcJp": "【心弾む運営委員】フィー・ドレーゼの親愛度10報酬",
       "name": "わたしのしたいこと",
       "rarity": "Ssr",
       "skills": [400278, 400279],
@@ -7535,6 +7807,8 @@ const D = {
     },
     {
       "id": 20099,
+      "src": "Affinity 10 reward of Evi Leenhardt (Ideal-Seeking Sport-Fest Committee Member)",
+      "srcJp": "【理想求める運営委員】エヴィ・レーナルトの親愛度10報酬",
       "name": "ふたりきりになるコスト",
       "rarity": "Ssr",
       "skills": [400074, 400280],
@@ -7547,6 +7821,8 @@ const D = {
     },
     {
       "id": 20100,
+      "src": "Affinity 10 reward of Olga Volkova (Steamy Mother)",
+      "srcJp": "【湯けむりの慈母】オルガ・ヴォルコワの親愛度10報酬",
       "name": "いつもより綺麗ですね",
       "rarity": "Ssr",
       "skills": [400174, 400284],
@@ -7559,6 +7835,8 @@ const D = {
     },
     {
       "id": 20101,
+      "src": "Affinity 10 reward of Elena Pastelkova (The Refreshed Hard Worker)",
+      "srcJp": "【ととのう頑張り屋】エレーナ・パステルコワの親愛度10報酬",
       "name": "頑張り屋へのご褒美",
       "rarity": "Ssr",
       "skills": [400285, 400286],
@@ -7571,6 +7849,8 @@ const D = {
     },
     {
       "id": 20102,
+      "src": "Affinity 10 reward of Liliya Oriens (Saint of the Holy Kingdom)",
+      "srcJp": "【聖導神国の聖女】リーリヤ・オリエンスの親愛度10報酬",
       "name": "聖女のお仕事",
       "rarity": "Ssr",
       "skills": [400290, 400291],
@@ -7583,6 +7863,8 @@ const D = {
     },
     {
       "id": 20103,
+      "src": "Affinity 10 reward of Aya Monove (Warrior of the Frontier Military Nation)",
+      "srcJp": "【辺境軍国の武人】アヤ・モノヴェの親愛度10報酬",
       "name": "アヤの完璧な計画",
       "rarity": "Ssr",
       "skills": [400292, 400293],
@@ -7595,6 +7877,8 @@ const D = {
     },
     {
       "id": 20104,
+      "src": "Affinity 10 reward of Flute Melville (#AgePoyo Santa Gal on Holy Night)",
+      "srcJp": "【＃聖夜のアゲぽよサンタギャル】フルート・メルヴィルの親愛度10報酬",
       "name": "心をほどいて",
       "rarity": "Ssr",
       "skills": [400296, 400297],
@@ -7607,6 +7891,8 @@ const D = {
     },
     {
       "id": 20105,
+      "src": "Affinity 10 reward of Carina Gentile (Downer-Type Santa Gal)",
+      "srcJp": "【ダウナー系サンタギャル】カリナ・ジェンティーレの親愛度10報酬",
       "name": "クリスマス攻防戦？",
       "rarity": "Ssr",
       "skills": [400298, 400299],
@@ -7619,6 +7905,9 @@ const D = {
     },
     {
       "id": 20106,
+      "src": "Serial code given out on the official Discord (2026-12-25 to 2027-01-01)",
+      "srcJp": "公式Discordで配布されたシリアルコードを入力期間限定 2026/12/25 ～ 01/01",
+      "until": "2027-01-01T23:59+09:00",
       "name": "プレゼントは……？",
       "rarity": "Ssr",
       "skills": [400301, 400302],
@@ -7631,6 +7920,8 @@ const D = {
     },
     {
       "id": 30001,
+      "src": "Affinity: raise Sirius Sugar students’ affinity by 45 in total",
+      "srcJp": "シリウスシュガー生徒たちの親愛度を合計で45上げる",
       "name": "Sirius Sugar",
       "rarity": "Ur",
       "skills": [400049, 400055],
@@ -7665,6 +7956,8 @@ const D = {
     },
     {
       "id": 30002,
+      "src": "Affinity: raise Colorful Bouquet students’ affinity by 45 in total",
+      "srcJp": "カラフルブーケ生徒たちの親愛度を合計で45上げる",
       "name": "Colorful Bouquet",
       "rarity": "Ur",
       "skills": [400050, 400056],
@@ -7699,6 +7992,8 @@ const D = {
     },
     {
       "id": 30003,
+      "src": "Affinity: raise Chaos Maiden students’ affinity by 45 in total",
+      "srcJp": "カオスメイデン生徒たちの親愛度を合計で45上げる",
       "name": "Chaos Maiden",
       "rarity": "Ur",
       "skills": [400051, 400057],
@@ -7726,6 +8021,8 @@ const D = {
     },
     {
       "id": 30004,
+      "src": "Affinity: raise Pyxis Ma Soeur students’ affinity by 45 in total",
+      "srcJp": "ピクシス・マス―ル生徒たちの親愛度を合計で45上げる",
       "name": "Pyxis Ma Soeur",
       "rarity": "Ur",
       "skills": [400052, 400058],
@@ -7760,6 +8057,8 @@ const D = {
     },
     {
       "id": 30005,
+      "src": "Affinity: raise Treble Quintet students’ affinity by 45 in total",
+      "srcJp": "トレブルクインテット生徒たちの親愛度を合計で45上げる",
       "name": "Treble Quintet",
       "rarity": "Ur",
       "skills": [400053, 400059],
@@ -7794,6 +8093,8 @@ const D = {
     },
     {
       "id": 30006,
+      "src": "Release celebration login bonus",
+      "srcJp": "リリース記念！ログインボーナス",
       "name": "少女たちとの邂逅",
       "rarity": "Ur",
       "skills": [400054, 400059],
@@ -7828,6 +8129,8 @@ const D = {
     },
     {
       "id": 30007,
+      "src": "Limited-time sale for 5,000 paid gems",
+      "srcJp": "期間限定販売有償5000ジェム",
       "name": "ハードな準備運動……？",
       "rarity": "Ur",
       "skills": [400069, 400070],
@@ -7855,6 +8158,8 @@ const D = {
     },
     {
       "id": 30008,
+      "src": "Limited-time sale for 5,000 paid gems",
+      "srcJp": "期間限定販売有償5000ジェム",
       "name": "お忍びシスターの冒険",
       "rarity": "Ur",
       "skills": [400075, 400076],
@@ -7882,6 +8187,8 @@ const D = {
     },
     {
       "id": 30009,
+      "src": "Limited-time sale for 5,000 paid gems",
+      "srcJp": "期間限定販売有償5000ジェム",
       "name": "気になる装備",
       "rarity": "Ur",
       "skills": [400080, 400081],
@@ -7909,6 +8216,8 @@ const D = {
     },
     {
       "id": 30010,
+      "src": "Muv-Luv Alternative collab login bonus",
+      "srcJp": "マブラヴALTERNATIVEコラボ記念ログインボーナス",
       "name": "STRANGERS",
       "rarity": "Ur",
       "skills": [400082, 400059],
@@ -7945,6 +8254,8 @@ const D = {
     },
     {
       "id": 30011,
+      "src": "Limited-time sale for 5,000 paid gems",
+      "srcJp": "期間限定販売有償5000ジェム",
       "name": "エッ〇な罰ゲームやってみた",
       "rarity": "Ur",
       "skills": [400092, 400093],
@@ -7972,6 +8283,8 @@ const D = {
     },
     {
       "id": 30012,
+      "src": "Limited-time sale for 5,000 paid gems",
+      "srcJp": "期間限定販売有償5000ジェム",
       "name": "駆け落ちフルスロットル！",
       "rarity": "Ur",
       "skills": [400097, 400098],
@@ -7999,6 +8312,8 @@ const D = {
     },
     {
       "id": 30013,
+      "src": "Limited-time sale for 5,000 paid gems",
+      "srcJp": "期間限定販売有償5000ジェム",
       "name": "臆病トナカイの聖夜",
       "rarity": "Ur",
       "skills": [400102, 400103],
@@ -8033,6 +8348,8 @@ const D = {
     },
     {
       "id": 30014,
+      "src": "Affinity: raise Trinity Jewel students’ affinity by 27 in total",
+      "srcJp": "トリニティ・ジュエル生徒たちの親愛度を合計で27上げる",
       "name": "Trinity Jewel",
       "rarity": "Ur",
       "skills": [400109, 400057],
@@ -8060,6 +8377,8 @@ const D = {
     },
     {
       "id": 30015,
+      "src": "Limited-time sale for 5,000 paid gems",
+      "srcJp": "期間限定販売有償5000ジェム",
       "name": "桃園家のお正月",
       "rarity": "Ur",
       "skills": [400115, 400116],
@@ -8087,6 +8406,8 @@ const D = {
     },
     {
       "id": 30016,
+      "src": "New Year 7-day missions",
+      "srcJp": "謹賀新年7DAYSミッション",
       "name": "新年のご挨拶",
       "rarity": "Ur",
       "skills": [400117, 400056],
@@ -8114,6 +8435,8 @@ const D = {
     },
     {
       "id": 30017,
+      "src": "Limited-time sale for 5,000 paid gems",
+      "srcJp": "期間限定販売有償5000ジェム",
       "name": "密着！？テントの中の珍騒動",
       "rarity": "Ur",
       "skills": [400122, 400123],
@@ -8141,6 +8464,8 @@ const D = {
     },
     {
       "id": 30018,
+      "src": "Limited-time sale for 5,000 paid gems",
+      "srcJp": "期間限定販売有償5000ジェム",
       "name": "メイド３人のおもてなし？",
       "rarity": "Ur",
       "skills": [400128, 400129],
@@ -8168,6 +8493,8 @@ const D = {
     },
     {
       "id": 30019,
+      "src": "Limited-time sale for 5,000 paid gems",
+      "srcJp": "期間限定販売有償5000ジェム",
       "name": "腐れ縁で犬猿の仲？",
       "rarity": "Ur",
       "skills": [400136, 400137],
@@ -8195,6 +8522,8 @@ const D = {
     },
     {
       "id": 30020,
+      "src": "Limited-time sale for 5,000 paid gems",
+      "srcJp": "期間限定販売有償5000ジェム",
       "name": "不満と不安",
       "rarity": "Ur",
       "skills": [400143, 400144],
@@ -8222,6 +8551,8 @@ const D = {
     },
     {
       "id": 30021,
+      "src": "200th day since release login bonus",
+      "srcJp": "リリース200日記念ログインボーナス",
       "name": "これからも共に歩むあなたへ",
       "rarity": "Ur",
       "skills": [400146, 400059],
@@ -8249,6 +8580,8 @@ const D = {
     },
     {
       "id": 30022,
+      "src": "Limited-time sale for 5,000 paid gems",
+      "srcJp": "期間限定販売有償5000ジェム",
       "name": "忙しい時のまどろみ",
       "rarity": "Ur",
       "skills": [400148, 400147],
@@ -8276,6 +8609,8 @@ const D = {
     },
     {
       "id": 30023,
+      "src": "Limited-time sale for 5,000 paid gems",
+      "srcJp": "期間限定販売有償5000ジェム",
       "name": "１日ユーロ・タワー体験",
       "rarity": "Ur",
       "skills": [400162, 400163],
@@ -8303,6 +8638,8 @@ const D = {
     },
     {
       "id": 30024,
+      "src": "Affinity: raise Disciplinary Committee students’ affinity by 36 in total",
+      "srcJp": "風紀委員会生徒たちの親愛度を合計で36上げる",
       "name": "風紀委員会",
       "rarity": "Ur",
       "skills": [400164, 400058],
@@ -8330,6 +8667,8 @@ const D = {
     },
     {
       "id": 30025,
+      "src": "Limited-time sale for 5,000 paid gems",
+      "srcJp": "期間限定販売有償5000ジェム",
       "name": "絶対命令行使権！",
       "rarity": "Ur",
       "skills": [400168, 400169],
@@ -8357,6 +8696,8 @@ const D = {
     },
     {
       "id": 30026,
+      "src": "1st art contest login bonus",
+      "srcJp": "第一回マブガルアートコンテストログインボーナス",
       "name": "カオスメイデンツインテ祭り♡",
       "rarity": "Ur",
       "skills": [400170, 400055],
@@ -8380,6 +8721,8 @@ const D = {
     },
     {
       "id": 30027,
+      "src": "Limited-time sale for 5,000 paid gems",
+      "srcJp": "期間限定販売有償5000ジェム",
       "name": "家族のかたちを象りながら",
       "rarity": "Ur",
       "skills": [400176, 400177],
@@ -8405,8 +8748,8 @@ const D = {
           "Olga Volkova",
           "Nadja Volkova",
           "Elena Pastelkova",
-          "Tatiana Drozdova",
-          "Nina/Zina Mishina",
+          "Tatyana Drozdova",
+          "Nina/Gina Mishina",
           "Krasna"
         ],
         ["オルガ・ヴォルコワ", "ナージャ・ヴォルコワ", "エレーナ・パステルコワ", "タチアナ・ドロズドヴァ", "ニーナ／ジーナ・ミーシナ", "クラスナ"]
@@ -8414,6 +8757,8 @@ const D = {
     },
     {
       "id": 30028,
+      "src": "Limited-time sale for 5,000 paid gems",
+      "srcJp": "期間限定販売有償5000ジェム",
       "name": "おパンツ咥えたドラネコ",
       "rarity": "Ur",
       "skills": [400186, 400185],
@@ -8457,6 +8802,8 @@ const D = {
     },
     {
       "id": 30029,
+      "src": "Limited-time sale for 5,000 paid gems",
+      "srcJp": "期間限定販売有償5000ジェム",
       "name": "心の色",
       "rarity": "Ur",
       "skills": [400193, 400194],
@@ -8484,6 +8831,8 @@ const D = {
     },
     {
       "id": 30030,
+      "src": "Limited-time sale for 5,000 paid gems",
+      "srcJp": "期間限定販売有償5000ジェム",
       "name": "取り返した学園生活",
       "rarity": "Ur",
       "skills": [400262, 400263],
@@ -8518,6 +8867,8 @@ const D = {
     },
     {
       "id": 30031,
+      "src": "Limited-time sale for 5,000 paid gems",
+      "srcJp": "期間限定販売有償5000ジェム",
       "name": "お嬢様直伝マナー講座",
       "rarity": "Ur",
       "skills": [400203, 400204],
@@ -8545,6 +8896,8 @@ const D = {
     },
     {
       "id": 30032,
+      "src": "300 days since release login bonus",
+      "srcJp": "リリース300日記念ログインボーナス",
       "name": "お傍にいるのはいつでもピコですよ♪",
       "rarity": "Ur",
       "skills": [400205, 400206],
@@ -8572,6 +8925,8 @@ const D = {
     },
     {
       "id": 30033,
+      "src": "Limited-time sale for 5,000 paid gems",
+      "srcJp": "期間限定販売有償5000ジェム",
       "name": "安心する香り",
       "rarity": "Ur",
       "skills": [400211, 400212],
@@ -8597,8 +8952,8 @@ const D = {
           "Olga Volkova",
           "Nadja Volkova",
           "Elena Pastelkova",
-          "Tatiana Drozdova",
-          "Nina/Zina Mishina",
+          "Tatyana Drozdova",
+          "Nina/Gina Mishina",
           "Krasna"
         ],
         ["オルガ・ヴォルコワ", "ナージャ・ヴォルコワ", "エレーナ・パステルコワ", "タチアナ・ドロズドヴァ", "ニーナ／ジーナ・ミーシナ", "クラスナ"]
@@ -8606,6 +8961,8 @@ const D = {
     },
     {
       "id": 30034,
+      "src": "Limited-time sale for 5,000 paid gems",
+      "srcJp": "期間限定販売有償5000ジェム",
       "name": "浮かれた事情",
       "rarity": "Ur",
       "skills": [400217, 400218],
@@ -8633,6 +8990,8 @@ const D = {
     },
     {
       "id": 30035,
+      "src": "Limited-time sale for 5,000 paid gems",
+      "srcJp": "期間限定販売有償5000ジェム",
       "name": "友達みたいなこと",
       "rarity": "Ur",
       "skills": [400226, 400227],
@@ -8660,6 +9019,8 @@ const D = {
     },
     {
       "id": 30036,
+      "src": "Limited-time sale for 5,000 paid gems",
+      "srcJp": "期間限定販売有償5000ジェム",
       "name": "世界は今、新たな道を描いて",
       "rarity": "Ur",
       "skills": [400235, 400236],
@@ -8687,6 +9048,8 @@ const D = {
     },
     {
       "id": 30037,
+      "src": "1st anniversary 7-day missions",
+      "srcJp": "1st ANNIV.7DAYSミッション",
       "name": "未来を勝ち取るために",
       "rarity": "Ur",
       "skills": [400245, 400117],
@@ -8741,8 +9104,8 @@ const D = {
           "Olga Volkova",
           "Nadja Volkova",
           "Elena Pastelkova",
-          "Tatiana Drozdova",
-          "Nina/Zina Mishina",
+          "Tatyana Drozdova",
+          "Nina/Gina Mishina",
           "Flute Melville",
           "Evi Leenhardt",
           "Sienna Clark",
@@ -8814,6 +9177,8 @@ const D = {
     },
     {
       "id": 30038,
+      "src": "Limited-time sale for 5,000 paid gems",
+      "srcJp": "期間限定販売有償5000ジェム",
       "name": "最大の幸運は",
       "rarity": "Ur",
       "skills": [400253, 400254],
@@ -8848,6 +9213,8 @@ const D = {
     },
     {
       "id": 30039,
+      "src": "Limited-time sale for 5,000 paid gems",
+      "srcJp": "期間限定販売有償5000ジェム",
       "name": "私らしく",
       "rarity": "Ur",
       "skills": [400271, 400272],
@@ -8875,6 +9242,8 @@ const D = {
     },
     {
       "id": 30040,
+      "src": "Affinity: raise Krasna students’ affinity by 45 in total",
+      "srcJp": "クラスナ生徒たちの親愛度を合計で45上げる",
       "name": "Красна",
       "rarity": "Ur",
       "skills": [400252, 400057],
@@ -8900,8 +9269,8 @@ const D = {
           "Olga Volkova",
           "Nadja Volkova",
           "Elena Pastelkova",
-          "Tatiana Drozdova",
-          "Nina/Zina Mishina",
+          "Tatyana Drozdova",
+          "Nina/Gina Mishina",
           "Krasna"
         ],
         ["オルガ・ヴォルコワ", "ナージャ・ヴォルコワ", "エレーナ・パステルコワ", "タチアナ・ドロズドヴァ", "ニーナ／ジーナ・ミーシナ", "クラスナ"]
@@ -8909,6 +9278,8 @@ const D = {
     },
     {
       "id": 30041,
+      "src": "Serial code bonus from the novelization (print edition only)",
+      "srcJp": "ノベライズ特典シリアルコード入力※紙書籍版限定",
       "name": "サプライズ大作戦！？",
       "rarity": "Ur",
       "skills": [400273, 400275],
@@ -8943,6 +9314,8 @@ const D = {
     },
     {
       "id": 30042,
+      "src": "Episode guide login bonus",
+      "srcJp": "エピソードガイドログインボーナス",
       "name": "小さくて、大きくて、大切な約束",
       "rarity": "Ur",
       "skills": [400258, 400259],
@@ -8970,6 +9343,8 @@ const D = {
     },
     {
       "id": 30043,
+      "src": "Limited-time sale for 5,000 paid gems",
+      "srcJp": "期間限定販売有償5000ジェム",
       "name": "紡いだ絆のカタチ",
       "rarity": "Ur",
       "skills": [400281, 400282],
@@ -9004,6 +9379,8 @@ const D = {
     },
     {
       "id": 30044,
+      "src": "Limited-time sale for 5,000 paid gems",
+      "srcJp": "期間限定販売有償5000ジェム",
       "name": "参謀はいつも一枚上手",
       "rarity": "Ur",
       "skills": [400287, 400288],
@@ -9029,8 +9406,8 @@ const D = {
           "Olga Volkova",
           "Nadja Volkova",
           "Elena Pastelkova",
-          "Tatiana Drozdova",
-          "Nina/Zina Mishina",
+          "Tatyana Drozdova",
+          "Nina/Gina Mishina",
           "Krasna"
         ],
         ["オルガ・ヴォルコワ", "ナージャ・ヴォルコワ", "エレーナ・パステルコワ", "タチアナ・ドロズドヴァ", "ニーナ／ジーナ・ミーシナ", "クラスナ"]
@@ -9038,6 +9415,8 @@ const D = {
     },
     {
       "id": 30045,
+      "src": "Serial code bonus from “Muv-Luv Girls Garden Mellow Days”",
+      "srcJp": "「マブラヴ ガールズガーデン Mellow Days」特典シリアルコード入力",
       "name": "穏やかな日々",
       "rarity": "Ur",
       "skills": [400274, 400276],
@@ -9065,6 +9444,8 @@ const D = {
     },
     {
       "id": 30046,
+      "src": "400 days since release login bonus",
+      "srcJp": "リリース400日記念ログインボーナス",
       "name": "足跡に感謝を、旅路に祝福を",
       "rarity": "Ur",
       "skills": [400260, 400059],
@@ -9092,6 +9473,8 @@ const D = {
     },
     {
       "id": 30047,
+      "src": "Limited-time sale for 5,000 paid gems",
+      "srcJp": "期間限定販売有償5000ジェム",
       "name": "あたしを焦がさないで",
       "rarity": "Ur",
       "skills": [400294, 400295],
@@ -9119,6 +9502,8 @@ const D = {
     },
     {
       "id": 30048,
+      "src": "Limited-time sale for 5,000 paid gems",
+      "srcJp": "期間限定販売有償5000ジェム",
       "name": "聖夜にきらめく汗粒",
       "rarity": "Ur",
       "skills": [400303, 400304],
@@ -44599,13 +44984,13 @@ const D = {
       "wiki"
     ],
     "400208": [
-      "ATK Up [Tatiana]",
+      "ATK Up [Tatyana]",
       "Passive",
       0,
       [
         [
           1,
-          "Activates at the start of battle. Raises Tatiana Drozdova's ATK by 1000."
+          "Activates at the start of battle. Raises Tatyana Drozdova's ATK by 1000."
         ]
       ],
       {},
@@ -45324,13 +45709,13 @@ const D = {
       "wiki"
     ],
     "400250": [
-      "ATK Up [Nina/Zina]",
+      "ATK Up [Nina/Gina]",
       "Passive",
       0,
       [
         [
           1,
-          "Activates at the start of battle. Raises Nina/Zina Mishina's ATK by {0}."
+          "Activates at the start of battle. Raises Nina/Gina Mishina's ATK by {0}."
         ]
       ],
       {
