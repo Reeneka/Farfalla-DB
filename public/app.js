@@ -378,6 +378,13 @@ function relic(r) {
   return `<article class="relic"><div class="rhead">${img(`relics/${asset}.png`, 32)}<div><h3>${esc(name)}</h3><small>${heading}, Relic ID ${id}</small></div></div>${lines}</article>`;
 }
 
+// where to get the memory
+function source(m) {
+  if (!m.src) return '';
+  const expired = m.until && Date.now() > new Date(m.until) ? (tl === 'jp' ? '（終了）' : ' (expired)') : '';
+  return `<article><h3>${tl === 'jp' ? '入手方法' : 'Source'}</h3>${esc(tl === 'jp' ? m.srcJp : m.src)}${expired}</article>`;
+}
+
 function memList() {
   const q = mq.trim().toLowerCase();
   const found = mid ? D.m.filter(m => m.id === mid) : D.m.filter(m =>
@@ -400,7 +407,7 @@ function memList() {
   ${tags}
   <div class="mrow">
     <div class="mpic"><img loading="lazy" decoding="async" src="/wiki/img/memoria/small/${m.art}.png" width="200" loading="lazy" alt="" onerror="this.onerror=()=>this.remove();this.src='/wiki/img/units/${m.art}.png'"></div>
-    <div class="mskills">${m.skills.map(i => skill(i)).join('')}${(m.relics || []).map(relic).join('')}</div>
+    <div class="mskills">${m.skills.map(i => skill(i)).join('')}${(m.relics || []).map(relic).join('')}${source(m)}</div>
   </div>
 </section>`;
   }).join('');
