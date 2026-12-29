@@ -94,7 +94,7 @@ const ARC_ORDER = { Extra: 0, Active: 1, Passive: 2 };
 // skill level priority badge under each arc icon (see priority.js)
 function rankBadge(id, n) {
   const r = (PRIO[id] || [])[n];
-  return r ? `<em class="rank rank-${r.toLowerCase()}">${r}</em>` : '';
+  return r ? `<em class="rank rank-${r.toLowerCase().replace('+', '-plus')}">${r}</em>` : '';
 }
 
 function skillArc(c) {
@@ -358,6 +358,7 @@ function detail(c) {
     <div>${esc(tx(c, 'title'))}</div>
     <h1>${esc(tx(c, 'name'))}</h1>
     ${skillArc(c)}
+    <p class="rank-note">${esc(PRIO_ALL)}</p>${PRIO_NOTE[c.id] ? `<p class="rank-note">Note: ${esc(PRIO_NOTE[c.id])}</p>` : ''}
   </div>
   <div class="panel">
     <div class="tabs">
