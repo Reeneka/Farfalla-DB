@@ -9933,7 +9933,7 @@ const D = {
       "rarity": "Ssr",
       "skills": [400306, 400307],
       "art": "121303",
-      "en": "If the Road Is Unfamiliar, Then With You"
+      "en": "If the path is unknown, then let it be just the two of us."
     },
     {
       "id": 20108,

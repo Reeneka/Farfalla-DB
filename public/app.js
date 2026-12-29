@@ -122,7 +122,7 @@ function skillList(c) {
 
 const LIMITS = {
   ExecutedOncePerBattle: 'Once per battle',
-  HasExecutionRestriction: 'Has an activation condition',
+  HasExecutionRestriction: 'Simultaneous activation limit',
   SureHit: 'Sure hit',
   PreemptiveAttack: 'Preemptive',
   RequiresCharging: 'Needs charging',
