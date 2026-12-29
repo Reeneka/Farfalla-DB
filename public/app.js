@@ -120,6 +120,29 @@ function skillList(c) {
   return `<div class="sk-list">${items}</div>`;
 }
 
+const LIMITS = {
+  ExecutedOncePerBattle: 'Once per battle',
+  HasExecutionRestriction: 'Simultaneous activation limit',
+  SureHit: 'Sure hit',
+  PreemptiveAttack: 'Preemptive',
+  RequiresCharging: 'Needs charging',
+  PenetratesDefense: 'Ignores DEF'
+};
+
+function skillExtra(id) {
+  const [cd, timing, limits] = SKILL_INFO[id] || [0, null, []];
+  const unit = timing === 'TurnEnd' ? 'turn' : 'action';
+  return [
+    cd && `<span>Cooldown<b>${cd} ${unit}${cd > 1 ? 's' : ''}</b></span>`,
+    ...limits.map(f => `<span><b>${esc(LIMITS[f] || f)}</b></span>`)
+  ];
+}
+
+const birthday = id => {
+  const [m, d] = PROFILE[id] || [];
+  return m && d ? new Date(2000, m - 1, d).toLocaleDateString('en-US', { month: 'long', day: 'numeric' }) : '?';
+};
+
 function skillDetailCard(id) {
   const s = D.s[id];
   if (!s) return '';
@@ -127,7 +150,8 @@ function skillDetailCard(id) {
   const power = skillPower(s);
   const nums = [
     power && `<span>Power<b>${esc(power)}</b></span>`,
-    cost != null && `<span>${COST_LABEL[type] || 'Cost'}<b>${esc(cost)}</b></span>`
+    cost != null && `<span>${COST_LABEL[type] || 'Cost'}<b>${esc(cost)}</b></span>`,
+    ...skillExtra(id)
   ].filter(Boolean).join('');
 
   return `<div id="sk-detail" data-s="${id}">
@@ -345,6 +369,8 @@ function detail(c) {
 <article>${esc(tx(c, 'desc').replace(/\\n/g, '\n'))}</article>
 <dl>
   ${[['hobby', 'Hobby'], ['birth', 'Birthplace'], ['fav', 'Likes']].map(([k, l]) => `<dt>${l}<dd>${esc(tx(c, k))}`).join('')}
+  <dt>Birthday<dd>${esc(birthday(c.id))}
+  <dt>Height<dd>${PROFILE[c.id]?.[2] ? esc(PROFILE[c.id][2]) + ' cm' : '?'}
   <dt>Released<dd>${esc(c.date || '?')}
   <dt>Team<dd>${icon('team', c)}
   <dt>School<dd>${icon('school', c)}
