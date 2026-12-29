@@ -6068,7 +6068,7 @@ const D = {
     },
     {
       "id": 165301,
-      "name": "クラウディア・ヴァーグナー",
+      "name": "Claudia Wagner",
       "title": "年越す融和の架け橋",
       "rarity": "Ssr",
       "attr": "Cute",
@@ -6076,10 +6076,10 @@ const D = {
       "type": "Physical",
       "pos": "FrontBack",
       "role": "PhysicalAttacker",
-      "team": null,
-      "school": null,
-      "teamId": null,
-      "schoolId": null,
+      "team": "Unity Edge",
+      "school": "Euro Tower",
+      "teamId": 302,
+      "schoolId": 3,
       "crit": 0.15,
       "grade": {
         "Hp": "A",
@@ -6120,7 +6120,7 @@ const D = {
         "fav": "焼きたてのパン・焼き菓子・努力・仲間と過ごす時間"
       },
       "en": {
-        "name": "クラウディア・ヴァーグナー",
+        "name": "Claudia Wagner",
         "title": "年越す融和の架け橋",
         "desc": "ユニティエッジのリーダー。ノヴァセレス地区出身の平民の少女。平民で構成されたチームを率いて高い成績を収めており、ユーロ・タワーの平民側を代表するパイロットと目されている。ドロテアのことは『先輩』と呼び慕っている。",
         "hobby": "ジョギング",
