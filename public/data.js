@@ -5883,7 +5883,7 @@ const D = {
     {
       "id": 121303,
       "name": "Dorothea Kirkland",
-      "title": "正月遊びのご令嬢",
+      "title": "The Heiress at New Year's Play",
       "rarity": "Ssr",
       "attr": "Shy",
       "attr2": "Smart",
@@ -5935,7 +5935,7 @@ const D = {
       },
       "en": {
         "name": "Dorothea Kirkland",
-        "title": "正月遊びのご令嬢",
+        "title": "The Heiress at New Year's Play",
         "desc": "Leader of Pyxis Ma Soeur. The only daughter of the prestigious Kirkland ducal family. A true noble who values her duty as someone meant to stand above others, and carries herself so as to earn everyone's respect. She and her maid Lucie have been close friends since childhood, and she thinks of Lucie like an older sister.",
         "hobby": "Watching sports",
         "birth": "Nova Ceres",
@@ -6069,7 +6069,7 @@ const D = {
     {
       "id": 165301,
       "name": "Claudia Wagner",
-      "title": "年越す融和の架け橋",
+      "title": "A Bridge of Harmony into the New Year",
       "rarity": "Ssr",
       "attr": "Cute",
       "attr2": null,
@@ -6121,11 +6121,11 @@ const D = {
       },
       "en": {
         "name": "Claudia Wagner",
-        "title": "年越す融和の架け橋",
-        "desc": "ユニティエッジのリーダー。ノヴァセレス地区出身の平民の少女。平民で構成されたチームを率いて高い成績を収めており、ユーロ・タワーの平民側を代表するパイロットと目されている。ドロテアのことは『先輩』と呼び慕っている。",
-        "hobby": "ジョギング",
-        "birth": "ノヴァセレス",
-        "fav": "焼きたてのパン・焼き菓子・努力・仲間と過ごす時間"
+        "title": "A Bridge of Harmony into the New Year",
+        "desc": "Leader of Unity Edge. A commoner girl from the Nova Ceres district. She leads a team made up of commoners to strong results, and is seen as the pilot who represents the commoner side of Euro Tower. She fondly calls Dorothea \"senpai\".",
+        "hobby": "Jogging",
+        "birth": "Nova Ceres",
+        "fav": "Freshly baked bread and pastries, hard work, time spent with friends"
       },
       "date": null,
       "ja": "クラウディア・ヴァーグナー 年越す融和の架け橋",
@@ -9925,7 +9925,7 @@ const D = {
       "rarity": "Sr",
       "skills": [400305],
       "art": "10040",
-      "en": "等身大の寄り添い"
+      "en": "Close Just As We Are"
     },
     {
       "id": 20107,
@@ -9933,7 +9933,7 @@ const D = {
       "rarity": "Ssr",
       "skills": [400306, 400307],
       "art": "121303",
-      "en": "見知らぬ道ならあなたとふたりで"
+      "en": "If the Road Is Unfamiliar, Then With You"
     },
     {
       "id": 20108,
@@ -9941,7 +9941,7 @@ const D = {
       "rarity": "Ssr",
       "skills": [400308, 400309],
       "art": "165301",
-      "en": "ニューイヤー・ニュープレイ"
+      "en": "New Year, New Play"
     },
     {
       "id": 30049,
@@ -9949,7 +9949,7 @@ const D = {
       "rarity": "Ur",
       "skills": [],
       "art": "30048",
-      "en": "この極悪人は、私が引き受けます！"
+      "en": "Leave This Villain to Me!"
     },
     {
       "id": 30050,
@@ -9957,7 +9957,7 @@ const D = {
       "rarity": "Ur",
       "skills": [400311, 400312],
       "art": "30057",
-      "en": "新年のご挨拶【2027】"
+      "en": "New Year's Greetings [2027]"
     }
   ],
   "s": {
@@ -48904,17 +48904,17 @@ const D = {
       "yours"
     ],
     "110097": [
-      "エレガント・ニューイヤー",
+      "Elegant New Year",
       "Extra",
       7,
       [
         [
           1,
-          "防御力が高い順に敵2体に威力{威力}で攻撃し、「大厄」を付与する。さらに対象と自身の間にリンクを付与し、自身が2回行動を終えるまでの間自身が受けたダメージの50%を対象に送り込む状態にする。ダメージリンクで一度に送り込めるダメージは自身の攻撃力×{max}%となる。\n「大厄」は解除不可だが、ダメージリンクとともに消滅する。ダメージリンクは自身が倒れると消滅する"
+          "Attacks 2 enemies in order of highest DEF with {威力} Power and applies \"Great Misfortune\". Also links itself to the targets: until self has finished 2 actions, 50% of the damage self receives is sent to the targets. The damage sent through the link at one time is capped at {max}% of own ATK.\n\"Great Misfortune\" cannot be removed, but disappears together with the Damage Link. The Damage Link disappears if self is defeated"
         ],
         [
           11,
-          "防御力が高い順に敵2体に威力{威力}で攻撃し、「大厄」を付与する。さらに対象と自身の間にリンクを付与し、自身が2回行動を終えるまでの間自身が受けたダメージの50%を対象に送り込む状態にする。ダメージリンクで一度に送り込めるダメージは自身の攻撃力×{max}%となる。\n「大厄」は解除不可だが、ダメージリンクとともに消滅する。ダメージリンクは自身が倒れると消滅する。\nさらに自身を除く味方全体に対し、自身が2回行動を終えるまでの間、「大厄」状態の敵からのダメージのみ{dmg}%減少させる効果を付与する。被ダメージ減少効果は自身が倒れると消滅する"
+          "Attacks 2 enemies in order of highest DEF with {威力} Power and applies \"Great Misfortune\". Also links itself to the targets: until self has finished 2 actions, 50% of the damage self receives is sent to the targets. The damage sent through the link at one time is capped at {max}% of own ATK.\n\"Great Misfortune\" cannot be removed, but disappears together with the Damage Link. The Damage Link disappears if self is defeated.\nAlso gives all allies except self an effect that, until self has finished 2 actions, reduces damage taken only from enemies with \"Great Misfortune\" by {dmg}%. This damage reduction disappears if self is defeated"
         ]
       ],
       {
@@ -48996,17 +48996,17 @@ const D = {
       "masterdata"
     ],
     "120205": [
-      "セレブレーション・ストライク",
+      "Celebration Strike",
       "Active",
       1,
       [
         [
           1,
-          "敵単体に威力{威力}で攻撃する"
+          "Attacks 1 enemy with {威力} Power"
         ],
         [
           11,
-          "敵単体に威力{威力}で攻撃する。さらに対象と自身の間にリンクを付与し、自身が1回行動を終えるまでの間自身が受けたダメージの{dmg}%を対象に送り込む状態にする。ダメージリンクで一度に送り込めるダメージは自身の攻撃力×{max}%となる"
+          "Attacks 1 enemy with {威力} Power. Also links itself to the target: until self has finished 1 action, {dmg}% of the damage self receives is sent to the target. The damage sent through the link at one time is capped at {max}% of own ATK"
         ]
       ],
       {
@@ -49088,17 +49088,17 @@ const D = {
       "masterdata"
     ],
     "130214": [
-      "新年の作法",
+      "New Year Etiquette",
       "Passive",
       1,
       [
         [
           1,
-          "自身が敵から攻撃を受けた直後に発動。\n「御守り」状態の場合、攻撃してきた敵のタイプを参照し、自身に対し3スキルまで被ダメージを{dmg}%減少させる効果を付与する（重複可）。攻撃してきた敵が物理または敏捷タイプの場合は物理ダメージ、ENタイプの場合はENダメージを減少させる。\n「御守り」状態ではない場合、攻撃してきた敵単体の防御力を1行動の間25%低下させる。さらに自身が対象に対して有利属性だった場合、1行動の間、攻撃力×30%の炎上を付与する"
+          "Activates right after self is attacked by an enemy.\nIf self has \"Lucky Charm\": based on the attacking enemy's type, gives self an effect that reduces damage taken by {dmg}% for up to 3 skills (stackable). Physical damage is reduced if the attacker is Physical or Agility type, EN damage if it is EN type.\nIf self does not have \"Lucky Charm\": lowers the attacking enemy's DEF by 25% for 1 action. If self also has the attribute advantage over the target, inflicts Burn equal to 30% of ATK for 1 action"
         ],
         [
           11,
-          "自身が敵から攻撃を受けた直後に発動。攻撃してきた敵と自身の間にリンクを付与し、次の攻撃で自身が受けたダメージの{link}%を対象に送り込む状態にする。ダメージリンクで一度に送り込めるダメージは自身の攻撃力×{max}%となる。\n「御守り」状態の場合、攻撃してきた敵のタイプを参照し、自身に対し3スキルまで被ダメージを{dmg}%減少させる効果を付与する（重複可）。攻撃してきた敵が物理または敏捷タイプの場合は物理ダメージ、ENタイプの場合はENダメージを減少させる。\n「御守り」状態ではない場合、攻撃してきた敵単体の防御力を1行動の間25%低下させる。さらに自身が対象に対して有利属性だった場合、1行動の間、攻撃力×30%の炎上を付与する"
+          "Activates right after self is attacked by an enemy. Links the attacking enemy to self, so that on the next attack {link}% of the damage self receives is sent to the target. The damage sent through the link at one time is capped at {max}% of own ATK.\nIf self has \"Lucky Charm\": based on the attacking enemy's type, gives self an effect that reduces damage taken by {dmg}% for up to 3 skills (stackable). Physical damage is reduced if the attacker is Physical or Agility type, EN damage if it is EN type.\nIf self does not have \"Lucky Charm\": lowers the attacking enemy's DEF by 25% for 1 action. If self also has the attribute advantage over the target, inflicts Burn equal to 30% of ATK for 1 action"
         ]
       ],
       {
@@ -49180,13 +49180,13 @@ const D = {
       "masterdata"
     ],
     "130215": [
-      "ノーブル・ビギニング",
+      "Noble Beginning",
       "Passive",
       2,
       [
         [
           1,
-          "ターン開始時に発動。自身に対し、致死ダメージを1度だけ耐えてHPを最大HP×{hp}%回復する食いしばり効果を付与する。\nさらに自身の最大HPを30%低下させて、攻撃力を30%、防御力を10%上昇させ、「御守り」を付与する。食いしばりを除く各効果は解除不可だが、食いしばり効果と同時に消滅する。\nこのスキルは戦闘中に一度しか発動しない"
+          "Activates at turn start. Gives self a one-time Endure effect that survives lethal damage and restores HP equal to {hp}% of max HP.\nAlso lowers own max HP by 30%, raises ATK by 30% and DEF by 10%, and grants \"Lucky Charm\". The effects other than Endure cannot be removed, but disappear at the same time as the Endure effect.\nThis skill activates only once per battle"
         ]
       ],
       {
@@ -49238,13 +49238,13 @@ const D = {
       "masterdata"
     ],
     "130217": [
-      "架け橋の誓い",
+      "Vow of the Bridge",
       "Passive",
       2,
       [
         [
           1,
-          "ターン開始時に発動。最大HP×35%分のHPを消費し、自身に対し気絶・凍結を無効にする効果と、戦闘終了まで被ダメージを20%減少させる効果を付与する。\nさらに1スキルまで被ダメージを{dmg}%、2スキルまで被ダメージを{dmg}%減少させる効果を付与する（重複可）。\nこのスキルは戦闘中に一度しか発動しない"
+          "Activates at turn start. Consumes HP equal to 35% of max HP, and gives self immunity to Stun and Freeze and an effect that reduces damage taken by 20% until the end of battle.\nAlso gives self effects that reduce damage taken by {dmg}% for up to 1 skill and by {dmg}% for up to 2 skills (stackable).\nThis skill activates only once per battle"
         ]
       ],
       {
@@ -49296,13 +49296,13 @@ const D = {
       "masterdata"
     ],
     "110098": [
-      "特性おせちです♪",
+      "My Special Osechi♪",
       "Extra",
       8,
       [
         [
           1,
-          "敵全体に威力{威力}で攻撃し、「おせち」状態ではない敵に対して「おせち」を1つ付与する。\n攻撃時に対象が「おせち」状態だった場合、この攻撃のダメージは「おせち」1つにつき15%増加する"
+          "Attacks all enemies with {威力} Power and gives 1 \"Osechi\" to each enemy that does not have \"Osechi\".\nIf the target had \"Osechi\" at the time of the attack, this attack's damage increases by 15% for each \"Osechi\""
         ]
       ],
       {
@@ -49354,17 +49354,17 @@ const D = {
       "masterdata"
     ],
     "120204": [
-      "華麗なる屋台荒らし",
+      "Splendid Stall Raid",
       "Active",
       1,
       [
         [
           1,
-          "敵2体に威力{威力}で攻撃し、自身に対し1行動の間、最大HP×10%のシールドを付与する。\nさらに自身が対象に対して有利属性だった場合、対象のPPを1削る"
+          "Attacks 2 enemies with {威力} Power and gives self a shield equal to 10% of max HP for 1 action.\nIf self also has the attribute advantage over a target, removes 1 PP from that target"
         ],
         [
           11,
-          "敵2体に威力{威力}で攻撃して与えたダメージの{cure}%分自身のHPを回復し、自身に対し1行動の間、最大HP×10%のシールドを付与する。\nさらに自身が対象に対して有利属性だった場合、対象のPPを1削り、与ダメージを{dmg}%減少させるデバフを付与する（重複可）"
+          "Attacks 2 enemies with {威力} Power, restores own HP by {cure}% of the damage dealt, and gives self a shield equal to 10% of max HP for 1 action.\nIf self also has the attribute advantage over a target, removes 1 PP from that target and applies a debuff that lowers its damage dealt by {dmg}% (stackable)"
         ]
       ],
       {
@@ -49458,13 +49458,13 @@ const D = {
       "masterdata"
     ],
     "120206": [
-      "はしゃぎすぎてはいけません！",
+      "Don't Get Too Carried Away!",
       "Active",
       1,
       [
         [
           1,
-          "「おせち」が最も多い敵単体に威力{威力}で攻撃する。\n対象が「おせち」を2つ以上所持していた場合対象から「おせち」を全て解除して、対象および対象に隣接する2体に威力{威力2}で追加攻撃し、自身が1回行動を終えるまでの間拘束を付与する。拘束はパッシブスキルの使用を封じる。拘束は自身が倒れると解除される。\n「おせち」状態の敵がいない場合、このスキルは発動しない"
+          "Attacks the enemy with the most \"Osechi\" with {威力} Power.\nIf the target had 2 or more \"Osechi\", removes all \"Osechi\" from it, makes a follow-up attack on the target and 2 adjacent enemies with {威力2} Power, and applies Bind until self has finished 1 action. Bind prevents the use of Passive Skills. Bind is removed if self is defeated.\nThis skill does not activate if no enemy has \"Osechi\""
         ]
       ],
       {
@@ -49553,17 +49553,17 @@ const D = {
       "masterdata"
     ],
     "120207": [
-      "迎春一閃",
+      "New Spring Flash",
       "Active",
       1,
       [
         [
           1,
-          "「おせち」が最も少ない敵単体に威力{威力}で攻撃し、「おせち」を1つ付与する。\nさらに対象を含む敵横一列の攻撃力を1行動の間20%低下させる"
+          "Attacks the enemy with the fewest \"Osechi\" with {威力} Power and gives it 1 \"Osechi\".\nAlso lowers the ATK of the enemy row that includes the target by 20% for 1 action"
         ],
         [
           11,
-          "「おせち」が最も少ない敵単体に威力{威力}で攻撃し、「おせち」を1つ付与する。\nさらに対象を含む敵横一列の攻撃力を1行動の間20%低下させる。\nまた自身に対し、1行動の間1つまで向けられる状態異常を無効にする効果を付与し、次の攻撃での与ダメージを{dmg}%上昇させる"
+          "Attacks the enemy with the fewest \"Osechi\" with {威力} Power and gives it 1 \"Osechi\".\nAlso lowers the ATK of the enemy row that includes the target by 20% for 1 action.\nAlso gives self an effect that nullifies up to 1 Abnormal Status aimed at self for 1 action, and raises damage dealt on the next attack by {dmg}%"
         ]
       ],
       {
@@ -49636,17 +49636,17 @@ const D = {
       "masterdata"
     ],
     "130216": [
-      "皆で新年を迎えましょう！",
+      "Let's All Welcome the New Year!",
       "Passive",
       1,
       [
         [
           1,
-          "自身に隣接する他の味方が敵からの攻撃1ヒットで、最大HP×20%以上のダメージを負った際に発動。攻撃してきた敵単体に「おせち」を1つ付与し、自身が1回行動を終えるまでの間拘束を付与する。拘束はパッシブスキルの使用を封じる。拘束は自身が倒れると消滅する。\nさらに対象の敵単体と隣接する敵2体に対し、威力{威力}で攻撃する"
+          "Activates when another ally adjacent to self takes damage equal to 20% or more of max HP from a single enemy attack hit. Gives the attacking enemy 1 \"Osechi\" and applies Bind until self has finished 1 action. Bind prevents the use of Passive Skills. Bind disappears if self is defeated.\nAlso attacks that enemy and 2 adjacent enemies with {威力} Power"
         ],
         [
           11,
-          "自身に隣接する他の味方が敵からの攻撃1ヒットで、最大HP×20%以上のダメージを負った際に発動。攻撃してきた敵単体に「おせち」を1つ付与し、自身が1回行動を終えるまでの間拘束を付与する。拘束はパッシブスキルの使用を封じる。拘束は自身が倒れると消滅する。\nさらに対象の敵単体と隣接する敵2体に対し、威力{威力}で攻撃する。\n加えて攻撃を受けた味方単体の防御力を1行動の間{def}%上昇させ、「おせち」状態の敵から受けるダメージのみ1スキルまで{dmg}%減少させる効果を付与する（重複可）"
+          "Activates when another ally adjacent to self takes damage equal to 20% or more of max HP from a single enemy attack hit. Gives the attacking enemy 1 \"Osechi\" and applies Bind until self has finished 1 action. Bind prevents the use of Passive Skills. Bind disappears if self is defeated.\nAlso attacks that enemy and 2 adjacent enemies with {威力} Power.\nIn addition, raises the DEF of the ally that was attacked by {def}% for 1 action, and gives it an effect that reduces damage taken only from enemies with \"Osechi\" by {dmg}% for up to 1 skill (stackable)"
         ]
       ],
       {
@@ -49740,13 +49740,13 @@ const D = {
       "masterdata"
     ],
     "400305": [
-      "HP上昇【コントロール】",
+      "HP Up [Control]",
       "Passive",
       0,
       [
         [
           1,
-          "戦闘開始時に発動。コントロールのHPを{hp}上昇させる"
+          "Activates at the start of battle. Raises Control units' HP by {hp}"
         ]
       ],
       {
@@ -49770,13 +49770,13 @@ const D = {
       "masterdata"
     ],
     "400306": [
-      "HP上昇【ドロテア】",
+      "HP Up [Dorothea]",
       "Passive",
       0,
       [
         [
           1,
-          "戦闘開始時に発動。ドロテア・カークランドのHPを{hp}上昇させる"
+          "Activates at the start of battle. Raises Dorothea Kirkland's HP by {hp}"
         ]
       ],
       {
@@ -49800,13 +49800,13 @@ const D = {
       "masterdata"
     ],
     "400307": [
-      "攻撃上昇【シャイ・スマート】",
+      "ATK Up [Shy & Smart]",
       "Passive",
       0,
       [
         [
           1,
-          "戦闘開始時に発動。シャイ属性・スマート属性の味方全員の攻撃力を{atk}上昇させる"
+          "Activates at the start of battle. Raises the ATK of all Shy and Smart attribute allies by {atk}"
         ]
       ],
       {
@@ -49830,13 +49830,13 @@ const D = {
       "masterdata"
     ],
     "400308": [
-      "攻撃上昇【クラウディア】",
+      "ATK Up [Claudia]",
       "Passive",
       0,
       [
         [
           1,
-          "戦闘開始時に発動。クラウディア・ヴァーグナーの攻撃力を{atk}上昇させる。"
+          "Activates at the start of battle. Raises Claudia Wagner's ATK by {atk}."
         ]
       ],
       {
@@ -49860,13 +49860,13 @@ const D = {
       "masterdata"
     ],
     "400309": [
-      "速度上昇【キュート】",
+      "SPD Up [Cute]",
       "Passive",
       0,
       [
         [
           1,
-          "戦闘開始時に発動。キュート属性の味方全員の行動速度を{spd}上昇させる"
+          "Activates at the start of battle. Raises the SPD of all Cute attribute allies by {spd}"
         ]
       ],
       {
@@ -49890,13 +49890,13 @@ const D = {
       "masterdata"
     ],
     "400311": [
-      "攻撃1行動上昇【最低攻撃】",
+      "1-Action ATK Up [Lowest ATK]",
       "Passive",
       0,
       [
         [
           1,
-          "戦闘開始時に発動。最も攻撃力の低い味方の攻撃力を1行動の間{atk}上昇させる"
+          "Activates at the start of battle. Raises the ATK of the ally with the lowest ATK by {atk} for 1 action"
         ]
       ],
       {
@@ -49920,13 +49920,13 @@ const D = {
       "masterdata"
     ],
     "400312": [
-      "ダメージ1回上昇【ALL】",
+      "One-Time Damage Up [ALL]",
       "Passive",
       0,
       [
         [
           1,
-          "戦闘開始時に発動。味方全体に対し、次の攻撃で与えるダメージを{dmg}%上昇させる"
+          "Activates at the start of battle. Raises the damage all allies deal on their next attack by {dmg}%"
         ]
       ],
       {
