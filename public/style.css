@@ -512,5 +512,5 @@
 .rank-ss-plus { background: #ffa94d; }
 .rank-s-plus { background: #b4adf0; }
 .rank-c { background: #a8a8a8; }
-.rank-note { max-width: 420px; margin: 8px auto 0; font-size: 12px; line-height: 1.5; opacity: .8; }
+.rank-note { max-width: 420px; margin: 8px auto 0; font-size: 12px; line-height: 1.5; opacity: .8; white-space: pre-line; }
 .arc + .rank-note { margin-top: 36px; }

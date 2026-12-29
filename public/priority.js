@@ -39,7 +39,7 @@ const PRIO = {
 };
 
 // shown under the skill icons on every character page
-const PRIO_ALL = 'These Skill Values are decided based on SSR value. Some Skills will move to a higher tier when the LR upgrade is on the table.';
+const PRIO_ALL = 'These Skill Values are decided based on SSR value.\nSome Skills will move to a higher tier when the LR upgrade is on the table.\nPress Ctrl+F5 if a skill tier is missing.\nCurrently added 24 characters, from Noelle (R) to Aoi (SSR Cute).';
 
 // extra note for one character
 const PRIO_NOTE = {
