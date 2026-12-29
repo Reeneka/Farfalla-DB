@@ -9533,6 +9533,19 @@ const D = {
         ["Mao Taiga", "Disciplinary Committee"],
         ["大賀真桜", "風紀委員会"]
       ]
+    },
+    {
+      "id": 20112,
+      "name": "今年最後のお祭りです！",
+      "rarity": "Ssr",
+      "skills": [
+        400310,
+        400056
+      ],
+      "art": "20086",
+      "en": "The Last Festival of the Year!",
+      "src": "New Year reward",
+      "srcJp": "新年の報酬"
     }
   ],
   "s": {

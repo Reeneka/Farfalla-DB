@@ -503,3 +503,14 @@
       position: absolute; top: -7px; left: 50%; transform: translateX(-50%); z-index: 1;
       font-size: 10px; line-height: 14px; padding: 0 5px; border-radius: 7px; background: #fff; color: #222;
     }
+
+.arc .rank { position: absolute; top: calc(100% + 5px); left: 50%; transform: translateX(-50%); padding: 0 7px; border-radius: 4px; font: 700 12px/18px sans-serif; color: #222; }
+.rank-ss { background: #fac775; }
+.rank-s { background: #cecbf6; }
+.rank-a { background: #9fe1cb; }
+.rank-b { background: #d1d1d1; }
+.rank-ss-plus { background: #ffa94d; }
+.rank-s-plus { background: #b4adf0; }
+.rank-c { background: #a8a8a8; }
+.rank-note { max-width: 420px; margin: 8px auto 0; font-size: 12px; line-height: 1.5; opacity: .8; white-space: pre-line; }
+.arc + .rank-note { margin-top: 36px; }

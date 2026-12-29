@@ -91,6 +91,12 @@ const skillIcon = s => `<img loading="lazy" decoding="async" class="sk-ico" src=
 const ARC_DEPTH = 40;
 const ARC_ORDER = { Extra: 0, Active: 1, Passive: 2 };
 
+// skill level priority badge under each arc icon (see priority.js)
+function rankBadge(id, n) {
+  const r = (PRIO[id] || [])[n];
+  return r ? `<em class="rank rank-${r.toLowerCase().replace('+', '-plus')}">${r}</em>` : '';
+}
+
 function skillArc(c) {
   const list = c.skills.filter(id => D.s[id]).map((id, i) => ({ id, i, s: D.s[id] }))
     .sort((a, b) => ARC_ORDER[a.s[1]] - ARC_ORDER[b.s[1]]);
@@ -98,7 +104,7 @@ function skillArc(c) {
     const t = list.length > 1 ? n / (list.length - 1) * 2 - 1 : 0;
     const name = esc(tl === 'jp' ? s[5] : s[0]);
     return `<button type="button" class="type-${s[1].toLowerCase()}" data-i="${i}" style="--y:${Math.round((1 - t * t) * ARC_DEPTH)}px" title="${name}" aria-label="${name}" aria-pressed="${tab === 'skills' && i === selectedSkill}" onclick="tab='skills';selectedSkill=${i};render()">
-      <b>${{ Extra: 'EX', Active: 'A', Passive: 'P' }[s[1]] || ''}</b>${skillIcon(s)}<img loading="lazy" decoding="async" src="/wiki/img/skills/${id}.png" alt="" onerror="this.remove()">
+      <b>${{ Extra: 'EX', Active: 'A', Passive: 'P' }[s[1]] || ''}</b>${skillIcon(s)}<img loading="lazy" decoding="async" src="/wiki/img/skills/${id}.png" alt="" onerror="this.remove()">${rankBadge(c.id, n)}
     </button>`;
   }).join('');
   return `<div class="arc">${buttons}</div>`;
@@ -352,6 +358,7 @@ function detail(c) {
     <div>${esc(tx(c, 'title'))}</div>
     <h1>${esc(tx(c, 'name'))}</h1>
     ${skillArc(c)}
+    <p class="rank-note">${esc(PRIO_ALL)}</p>${PRIO_NOTE[c.id] ? `<p class="rank-note">Note: ${esc(PRIO_NOTE[c.id])}</p>` : ''}
   </div>
   <div class="panel">
     <div class="tabs">
