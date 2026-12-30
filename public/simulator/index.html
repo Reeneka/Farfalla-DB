@@ -250,6 +250,18 @@ async function scoreAll(teams, memories, enemy, runs, seed, label) {
   return scores;
 }
 
+// one quick run for every option, then the normal 3 runs only for the best few
+async function shortlist(teams, memories, enemy, label) {
+  const sets = Array.isArray(memories[0]);
+  const quick = await scoreAll(teams, memories, enemy, 1, 0, `${label}, quick pass`);
+  const top = quick.map((score, i) => [score, i]).sort((a, b) => b[0] - a[0])
+    .slice(0, Math.max(8, Math.ceil(teams.length * 0.15))).map(x => x[1]);
+  const full = await scoreAll(top.map(i => teams[i]), sets ? top.map(i => memories[i]) : memories, enemy, 3, 0, `${label}, final pass`);
+  const scores = teams.map(() => -1);
+  top.forEach((i, n) => { scores[i] = full[n]; });
+  return scores;
+}
+
 const describe = team => ['Front left', 'Front middle', 'Front right', 'Back left', 'Back middle', 'Back right']
   .map((place, i) => `${place}: ${byId[team[i]] ? byId[team[i]].en.name + ' (' + byId[team[i]].en.title + ')' : '(empty)'}`).join('<br>');
 
@@ -283,7 +295,7 @@ async function search() {
       } else {
         for (let a = 0; a < 6; a++) for (let b = a + 1; b < 6; b++) tries.push(team.with(a, team[b]).with(b, team[a]));
       }
-      const scores = await scoreAll(tries, memories, enemy, 3, 0, `Round ${round}, step ${slot + 1} of 7`);
+      const scores = await shortlist(tries, memories, enemy, `Round ${round}, step ${slot + 1} of 7`);
       const top = scores.indexOf(Math.max(...scores));
       if (scores[top] > best * 1.005) {
         best = scores[top];
@@ -303,7 +315,7 @@ async function search() {
     const free = cards.filter(id => !used.includes(id));
     if (!free.length) break;
     const sets = free.map(id => [...used, id]);
-    const scores = await scoreAll(sets.map(() => team), sets, enemy, 3, 0, `Memory ${i + 1} of ${boxes.length}`);
+    const scores = await shortlist(sets.map(() => team), sets, enemy, `Memory ${i + 1} of ${boxes.length}`);
     if (stopped) break;
     boxes[i].value = free[scores.indexOf(Math.max(...scores))];
     paint();
@@ -319,7 +331,7 @@ $('find').onclick = async () => {
   stopped = false;
   $('find').disabled = $('go').disabled = $('file').disabled = true;
   $('stop').hidden = false;
-  const size = Math.max(1, Math.min(4, (navigator.hardwareConcurrency || 2) - 1));
+  const size = Math.max(1, Math.min(6, (navigator.hardwareConcurrency || 2) - 1));
   while (pool.length < size) pool.push(engine());
   $('status').textContent = `Starting ${size} engines…`;
   try {
