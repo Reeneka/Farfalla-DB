@@ -59,7 +59,7 @@ Also check the code on GitHub so you know what it is actually trying to do <a hr
  <div class="card"><h2>Exercise Boss</h2><div class="slot"><img class="pic" id="enemyPic" alt=""><select id="enemy"></select><div id="boss"></div></div></div>
  <div class="card"><h2>Team</h2><div class="grid3" id="slots"></div></div>
  <div class="card"><h2>Memories</h2><div class="grid3" id="mems"></div></div>
- <div class="card"><label>Runs <input type="number" id="runs" value="20" min="1" max="500"></label><button id="go">Simulate</button><button id="find">Find a strong team</button><button id="up" hidden>Which upgrades help?</button><button id="stop" hidden>Stop</button>
+ <div class="card"><label>Runs <input type="number" id="runs" value="20" min="1" max="500"></label><button id="go">Simulate</button><button id="find">Find Characters</button> <button id="findm">Find Memories</button><button id="up" hidden>Which upgrades help?</button><button id="stop" hidden>Stop</button>
   <label class="engines">Engines for team search and upgrades (more is faster but uses more RAM)<select id="engines"><option>1</option><option>2</option><option>3</option><option>4</option><option>6</option></select></label>
   <p class="note">With 6 engines, 51 characters and 55 memories, finding a team for an Evi (Cute) fight took about 17 minutes, and working out which upgrades raise the score took about 6 minutes.</p>
   <p id="time"></p><p id="out"></p><div id="ups"></div></div>
@@ -121,17 +121,20 @@ function slot(host) {
   const d = document.createElement('div'); d.className = 'slot';
   d.innerHTML = '<img class="pic" alt=""><select></select>';
   d.lastChild.onchange = paint;
+  d.firstChild.draggable = true;
+  d.firstChild.ondragstart = e => e.dataTransfer.setData('text/plain', `${host}:${d.lastChild.value}`);
   d.ondragover = e => e.preventDefault();
   d.ondrop = e => {
     e.preventDefault();
     const [to, id] = e.dataTransfer.getData('text/plain').split(':');
-    if (to !== host) return;
+    if (to !== host || !Number(id)) return;
     for (const other of picks(host)) if (other.value === id) other.value = d.lastChild.value;
     d.lastChild.value = id; paint();
   }; show(d.firstChild); $(host).append(d);
 }
 for (let i = 0; i < 6; i++) { slot('slots'); slot('mems'); }
 function paint() {
+  remember();
   for (const s of picks('slots')) show(s.previousSibling, byId[s.value] && unit(s.value));
   for (const s of picks('mems')) show(s.previousSibling, cardById[s.value] && art(cardById[s.value]));
   const e = enemies.find(x => x.id == $('enemy').value);
@@ -146,12 +149,27 @@ function tile(host, img, text, cls, icons, click, hover = '', drag = '') {
   d.lastChild.textContent = text; d.title = hover; d.onclick = click;
   if (drag) { d.draggable = true; d.ondragstart = e => e.dataTransfer.setData('text/plain', drag); } $(host).append(d);
 }
+let last = {};
+try { last = JSON.parse(localStorage.getItem('sim-result')) || {}; } catch {}
+const restored = new Set();
+function remember() {
+  for (const host of ['slots', 'mems']) if (restored.has(host)) last[host] = picks(host).map(s => s.value);
+  if (restored.has('slots')) last.enemy = $('enemy').value;
+  last.out = $('out').innerHTML;
+  last.ups = $('ups').innerHTML;
+  try { localStorage.setItem('sim-result', JSON.stringify(last)); } catch {}
+}
+$('out').innerHTML = last.out || '';
+$('ups').innerHTML = last.ups || '';
+for (const id of ['out', 'ups']) new MutationObserver(remember).observe($(id), { childList: true });
 function fill(host, options) {
-  for (const s of picks(host)) {
-    const old = s.value;
+  for (const [n, s] of picks(host).entries()) {
+    const old = Number(s.value) ? s.value : !restored.has(host) && last[host]?.[n];
     s.replaceChildren(new Option('(empty)', 0), ...options.map(o => new Option(...o)));
     s.value = options.some(o => o[1] == old) ? old : 0;
   }
+  // wait for a list that actually holds the saved picks (the capture loads after the page)
+  if (options.length && (last[host] || []).every(v => !Number(v) || options.some(o => o[1] == v))) restored.add(host);
 }
 function roster() {
   const q = $('q').value.toLowerCase(), top = $('roster').scrollTop;
@@ -274,6 +292,8 @@ worker.onmessage = ({ data: { type, result } }) => {
     for (const [t, v] of Object.entries(result.equipment || {})) for (const s in v) $(`gear-${t}${s}`).value = v[s];
     enemies = ROTATION.map(id => result.enemies.find(e => e.id === id)).filter(Boolean);
     $('enemy').replaceChildren(...enemies.map(e => new Option(byId[e.asset] ? label(byId[e.asset]) : e.name, e.id)));
+    if (enemies.some(e => e.id == last.enemy)) $('enemy').value = last.enemy;
+    if (last.out) $('up').hidden = false;
     sync(); refresh();
     $('status').textContent = Object.keys(detail).length ? `${Object.keys(detail).length} characters and ${fileMems.length} memories loaded.` : 'Ready. Load a capture or add characters by hand.';
     restoring = false;
@@ -390,9 +410,10 @@ function counterTeam() {
   return team.some(Boolean) ? team : null;
 }
 
+let mode = 'chars';
 async function findTeam() {
   const boxes = picks('mems'), mine = boxes.map(b => b.value);
-  const second = counterTeam();
+  const second = mode === 'chars' && counterTeam();
   tag = second ? 'Search 1 of 2. ' : '';
   let result = await search(picks('slots').map(s => Number(s.value) || 0));
   const fill = r => {
@@ -420,13 +441,13 @@ async function search(start) {
   const memories = [...new Set(picks('mems').map(s => Number(s.value)).filter(Boolean))];
   let team = start;
   if (!allowed(team)) team = [0, 0, 0, 0, 0, 0];
-  for (let i = 0; i < 6; i++) {
+  for (let i = 0; i < 6 && mode === 'chars'; i++) {
     if (!team[i]) team[i] = owned.find(id => allowed([...team, id])) || 0;
   }
   let [best] = await scoreAll([team], memories, enemy, 3, 0, 'Starting team');
   const show = () => { $('out').innerHTML = `<b>Best so far: ${Math.round(best).toLocaleString()}</b><br>${describe(team)}`; };
   show();
-  for (let round = 1, changed = true; changed && !stopped && round <= 4; round++) {
+  for (let round = 1, changed = true; changed && !stopped && mode === 'chars' && round <= 4; round++) {
     changed = false;
     for (let slot = 0; slot <= 6 && !stopped; slot++) {
       // slots 0-5 try every bench character; step 6 tries every position swap
@@ -450,18 +471,18 @@ async function search(start) {
     }
   }
   picks('slots').forEach((box, i) => { box.value = team[i]; }); paint();
-  // fill empty memory boxes one at a time with whichever card adds the most; your own picks stay
+  // try every card in each box, keeping the current one unless another scores higher
   const boxes = picks('mems');
   const cards = [...boxes[0].options].map(o => Number(o.value)).filter(Boolean);
-  for (let i = 0; i < boxes.length && !stopped; i++) {
-    if (Number(boxes[i].value)) continue;
-    const used = boxes.map(b => Number(b.value)).filter(Boolean);
-    const free = cards.filter(id => !used.includes(id));
-    if (!free.length) break;
-    const sets = free.map(id => [...used, id]);
+  for (let i = 0; i < boxes.length && !stopped && mode === 'mems'; i++) {
+    const current = Number(boxes[i].value);
+    const others = boxes.filter((b, n) => n !== i).map(b => Number(b.value)).filter(Boolean);
+    const choices = [...new Set([current, ...cards])].filter(id => id && !others.includes(id));
+    if (!choices.length) continue;
+    const sets = choices.map(id => [...others, id]);
     const scores = await shortlist(sets.map(() => team), sets, enemy, `Memory ${i + 1} of ${boxes.length}`);
     if (stopped) break;
-    boxes[i].value = free[scores.indexOf(Math.max(...scores))];
+    boxes[i].value = choices[scores.indexOf(Math.max(...scores))];
     paint();
   }
   memories.splice(0, memories.length, ...new Set(boxes.map(b => Number(b.value)).filter(Boolean)));
@@ -475,12 +496,22 @@ async function search(start) {
 // one upgrade step for a character: [what it is, the upgraded copy]
 const maxRarityOf = c => c.rarity === 'R' ? 5 : c.rarity === 'Sr' ? 7 : 14;
 const current = id => saved.chars[id] || detail[id];
+
+const BASE_RARITY = { R: 1, Sr: 3, Ssr: 5, Ur: 7 };
+const levelCap = r => [0, 120, 130, 140, 150, 160, 170, 180, 190][r] || 200;
+const bondCap = (c, r) => Math.min(40, 10 + 10 * Math.max(0, r - (BASE_RARITY[c.rarity] || 5)));
 function steps(id) {
   const c = byId[id], cur = current(id), list = [];
   const add = (what, from, to, change) => { if (to > from) { const next = structuredClone(cur); change(next, to); list.push([`${what} ${from} → ${to}`, next]); } };
-  add('Level', cur.level, Math.min(999, cur.level + 10), (n, v) => n.level = v);
-  add('Rarity', cur.rarity, Math.min(maxRarityOf(c), cur.rarity + 1), (n, v) => n.rarity = v);
-  add('Bond', cur.bond, Math.min(40, cur.bond + 5), (n, v) => n.bond = v);
+  add('Level', cur.level, Math.min(levelCap(cur.rarity), cur.level + 10), (n, v) => n.level = v);
+  if (cur.rarity < maxRarityOf(c)) {
+    // a maxed level or affinity moves up with the new cap
+    const next = structuredClone(cur), r = ++next.rarity, extra = [];
+    if (cur.level >= levelCap(cur.rarity) && levelCap(r) > cur.level) { next.level = levelCap(r); extra.push(`level ${cur.level} → ${next.level}`); }
+    if (cur.bond >= bondCap(c, cur.rarity) && bondCap(c, r) > cur.bond) { next.bond = bondCap(c, r); extra.push(`affinity ${cur.bond} → ${next.bond}`); }
+    list.push([`Rarity ${cur.rarity} → ${r}${extra.length ? ` (${extra.join(', ')})` : ''}`, next]);
+  }
+  add('Bond', cur.bond, Math.min(bondCap(c, cur.rarity), cur.bond + 5), (n, v) => n.bond = v);
   for (const k of c.skills) { const at = cur.skills[k] ?? 1; add(`Skill ${D.s[k]?.[0] || k}`, at, Math.min(skillCap(k, cur.rarity), at + 1), (n, v) => n.skills[k] = v); }
   ['HP', 'Attack', 'Defense'].forEach((name, g) => {
     add(`${name} module tier`, cur.tiers[g], Math.min(10, cur.tiers[g] + 1), (n, v) => n.tiers[g] = v);
@@ -490,7 +521,7 @@ function steps(id) {
 }
 function maxed(id, level) {
   const c = byId[id], next = structuredClone(current(id));
-  Object.assign(next, { level: Math.max(next.level, level), rarity: maxRarityOf(c), bond: 40, tiers: [10, 10, 10], mods: [55, 55, 55] });
+  Object.assign(next, { level: Math.max(next.level, Math.min(level, levelCap(maxRarityOf(c)))), rarity: maxRarityOf(c), bond: bondCap(c, maxRarityOf(c)), tiers: [10, 10, 10], mods: [55, 55, 55] });
   for (const k of c.skills) next.skills[k] = skillCap(k, next.rarity);
   return next;
 }
@@ -503,10 +534,12 @@ async function trial(jobs, memories, enemy, runs, seed, label) {
   await Promise.all(pool.map(async w => {
     await w.ready;
     while (next < jobs.length && !stopped) {
-      const i = next++, { team, id, char } = jobs[i];
+      const i = next++, { team, id, char, equipment } = jobs[i];
+      if (equipment) await call(w, 'apply', JSON.stringify({ chars: {}, equipment }));
       if (id) await call(w, 'apply', JSON.stringify({ chars: { [id]: char } }));
       scores[i] = (await call(w, 'run', JSON.stringify({ slots: team, memories, enemy, runs, seed }))).avg;
       if (id) await call(w, 'apply', JSON.stringify({ chars: { [id]: current(id) } }));
+      if (equipment) await call(w, 'apply', profile());
       $('status').textContent = `${label}: ${++done} of ${jobs.length}`;
       step.done = done;
     }
@@ -524,6 +557,11 @@ async function upgrades() {
   // single steps for the characters already in the team
   const single = team.filter(Boolean).flatMap(id => steps(id).map(([what, char]) => ({ team, id, char, text: `${label(byId[id])}: ${what}` })));
   const singleScores = await trial(single, memories, enemy, 10, 1000, 'Team upgrades');
+
+  // Maze level +10 is a flat +324 attack for every type
+  const maze = JSON.parse(profile()).equipment;
+  for (const type of Object.values(maze)) type.attack += 324;
+  const [mazeScore] = await trial([{ team, equipment: maze }], memories, enemy, 10, 1000, 'Maze level');
 
   // everyone else: fully maxed, tried once in every position, to see who is worth raising
   const level = Math.max(1, ...owned.map(id => current(id).level));
@@ -551,6 +589,7 @@ async function upgrades() {
   const swaps = rows(short, shortScores, j => `${label(byId[j.id])} fully maxed (level ${j.char.level}), ${j.out ? 'replacing ' + label(byId[j.out]) : 'in the empty spot'}`);
   $('ups').innerHTML = `<p>Compared with ${fmt(base)} average over 10 runs.</p>
     <b>Individual Values</b>${worth}
+    <b>Maze Level</b>${chart([[mazeScore / base - 1, 'Maze level +10 (+324 attack for everyone)']])}
     <b>Upgrades</b>${own || '<p>No single step gained more than 0.5%.</p>'}
     <b>Characters Worth Raising</b>${swaps || '<p>Nobody else beat this team, even maxed.</p>'}`;
   $('status').textContent = 'Done.';
@@ -563,7 +602,7 @@ function engines() {
 }
 async function busy(job) {
   stopped = false;
-  const off = ['find', 'go', 'file', 'up'];
+  const off = ['find', 'findm', 'go', 'file', 'up'];
   off.forEach(id => $(id).disabled = true);
   $('stop').hidden = false;
   startClock();
@@ -582,7 +621,11 @@ async function busy(job) {
 }
 $('up').onclick = () => busy(upgrades);
 
-$('find').onclick = () => { $('ups').innerHTML = ''; return busy(findTeam); };
+$('find').onclick = () => { mode = 'chars'; $('ups').innerHTML = ''; return busy(findTeam); };
+$('findm').onclick = () => {
+  if (!picks('slots').some(s => Number(s.value))) { $('status').textContent = 'Put your characters in the team first.'; return; }
+  mode = 'mems'; $('ups').innerHTML = ''; return busy(findTeam);
+};
 $('stop').onclick = () => { stopped = true; $('status').textContent = 'Stopping…'; };
 </script>
 </body>
