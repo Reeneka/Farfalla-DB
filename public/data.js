@@ -5883,7 +5883,7 @@ const D = {
     {
       "id": 121303,
       "name": "Dorothea Kirkland",
-      "title": "The Heiress at New Year's Play",
+      "title": "正月遊びのご令嬢",
       "rarity": "Ssr",
       "attr": "Shy",
       "attr2": "Smart",
@@ -6069,7 +6069,7 @@ const D = {
     {
       "id": 165301,
       "name": "Claudia Wagner",
-      "title": "A Bridge of Harmony into the New Year",
+      "title": "年越す融和の架け橋",
       "rarity": "Ssr",
       "attr": "Cute",
       "attr2": null,
@@ -9908,14 +9908,14 @@ const D = {
     },
     {
       "id": 20112,
-      "name": "今年最後のお祭りです！",
+      "name": "指揮官さんが何に並んでるのか、私、気になります！",
       "rarity": "Ssr",
       "skills": [
         400310,
         400056
       ],
       "art": "20086",
-      "en": "The Last Festival of the Year!",
+      "en": "Commander, I'm So Curious What You're Lining Up For!",
       "src": "New Year reward",
       "srcJp": "新年の報酬"
     },
