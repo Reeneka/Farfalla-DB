@@ -22,20 +22,22 @@ input,select{padding:6px;border-radius:8px;width:100%;min-width:0;box-sizing:bor
 .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .slot{display:flex;flex-direction:column;gap:6px;align-items:center}
 button{padding:8px 16px;border-radius:999px;cursor:pointer;margin:4px 4px 0 0}
-#attrs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;margin-bottom:12px}
+#attrs{margin-top:10px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;margin-bottom:12px}
 #attrs button{margin:0;padding:2px;border-radius:50%;line-height:0}
 #attrs button[data-a="0"]{padding:6px 14px;border-radius:18px;line-height:normal}
 #attrs .ic{width:32px;height:32px}
 #go,#find{background:#d6589a;color:#fff;border:0}
 </style></head><body><main>
 <p><a href="/characters">← Back to FarfallaDB</a></p><h1>Exercise Simulator</h1>
-<p>Battle engine: <a href="https://github.com/senjyou/Izanami-Lab">Izanami Lab</a> (MIT). Your capture file stays in your browser.<br>
-<code>iwr -useb https://farfalladb.pages.dev/capture.ps1 | iex</code></p>
+<p>Battle engine: <a href="https://github.com/senjyou/Izanami-Lab">Izanami Lab</a> (MIT).<br>
+<code>iwr -useb https://farfalladb.pages.dev/capture.ps1 | iex</code><br>
+<b>ONLY DO THIS IF YOU KNOW WHAT MITMPROXY IS</b><br>
+Also check the code on GitHub so you know what it is actually trying to do <a href="https://github.com/Reeneka/Farfalla-DB/blob/simulation/public/capture.ps1">HERE</a></p>
 <div class="card"><label>roster_capture.json (optional) <input type="file" id="file" accept=".json" disabled></label><button id="forget" hidden>Forget saved file</button><div id="status">Loading the engine…</div></div>
 <div id="form" class="cols" hidden>
 <section>
- <div class="card"><h2>Characters</h2><div id="attrs"></div><input id="q" placeholder="Search"><div class="list" id="roster"></div></div>
- <div class="card" id="editor" hidden></div>
+ <details class="card" open><summary>Characters</summary><div id="attrs"></div><input id="q" placeholder="Search"><div class="list" id="roster"></div></details>
+ <details class="card" id="editor" open hidden></details>
  <details class="card"><summary>Memories (tap to own or exclude)</summary><input id="mq" placeholder="Search memories"><div class="list" id="cards"></div></details>
  <details class="card"><summary>Academy levels and maze type gear</summary><div class="row" id="school"></div><div class="row" id="gear"></div></details>
 </section>
@@ -175,11 +177,11 @@ function edit(id) {
     return `<select class="fx" data-g="${g}"><option value="">(no line)</option>${opts.join('')}${odd}</select>`;
   }).join('');
   $('editor').hidden = false;
-  $('editor').innerHTML = `<h2></h2><div class="row">${num('e-level','Level',cur.level,1,999)}${num('e-rarity',`Rarity ${ico('rarity', cur.rarity)}`,cur.rarity,1,maxRarity)}${num('e-bond','Bond',cur.bond,1,40)}</div>
+  $('editor').innerHTML = `<summary></summary><div class="row">${num('e-level','Level',cur.level,1,999)}${num('e-rarity',`Rarity ${ico('rarity', cur.rarity)}`,cur.rarity,1,maxRarity)}${num('e-bond','Bond',cur.bond,1,40)}</div>
     <div class="row">${c.skills.map(s => num(`e-s${s}`, `${D.s[s]?.[1] || ''}: ${D.s[s]?.[0] || s}`, cur.skills[s] ?? 1, 1, skillMax(s))).join('')}</div>
     <div class="grid3">${['HP','Attack','Defense'].map((n, g) => `<div><b>${n} module</b><div class="row">${num(`e-t${g}`,'Tier',cur.tiers[g],1,10)}${num(`e-m${g}`,'Level',cur.mods[g],1,55)}</div>${lines(g)}</div>`).join('')}</div>
     <button id="save">Save character</button>${have(id) ? `<button id="ex">${off.has(id) ? 'Include' : 'Exclude'}</button>` : ''}`;
-  $('editor').querySelector('h2').textContent = label(c);
+  $('editor').querySelector('summary').textContent = label(c);
   $('save').onclick = () => {
     saved.chars[id] = { level: clamp($('e-level')), rarity: clamp($('e-rarity')), bond: clamp($('e-bond')),
       skills: Object.fromEntries(c.skills.map(s => [s, clamp($(`e-s${s}`))])),
