@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exercise Simulator | FarfallaDB</title>
+<link rel="icon" href="/favicon.png">
+<link rel="stylesheet" href="/style.css">
+<style>
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  select, input { max-width: 100%; min-width: 0; }
+  p { line-height: 2; }
+</style>
+</head>
+<body>
+<main>
+  <p><a href="/characters">← Back to FarfallaDB</a></p>
+  <h1>Exercise Simulator</h1>
+  <p>Battle engine: <a href="https://github.com/senjyou/Izanami-Lab">Izanami Lab</a> (MIT).
+  Your capture file stays in your browser.</p>
+  <p>Capture your account in PowerShell:<br><code>iwr -useb https://farfalladb.pages.dev/capture.ps1 | iex</code></p>
+  <p><label>roster_capture.json <input type="file" id="file" accept=".json" disabled></label></p>
+  <p id="status">Loading the engine…</p>
+  <div id="form" hidden>
+    <p>Front row, then back row (left to right):</p>
+    <div class="grid" id="slots"></div>
+    <p><label>Enemy <select id="enemy"></select></label></p>
+    <p>Memories (optional):</p>
+    <div class="grid" id="mems"></div>
+    <p><label>Runs <input type="number" id="runs" value="20" min="1" max="500"></label></p>
+    <p><button id="go">Simulate</button></p>
+  </div>
+  <p id="out"></p>
+</main>
+<script src="/data.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const worker = new Worker('/sim/worker.js');
+const squash = s => (s || '').replace(/\s/g, '');
+const english = Object.fromEntries(D.c.map(c => [squash(c.jp.name), c.en.name]));
+const byId = Object.fromEntries(D.c.map(c => [c.id, c]));
+
+worker.postMessage({ type: 'options', payload: '' });
+worker.onerror = () => { $('status').textContent = 'The engine failed to load. Reload the page to try again.'; };
+worker.onmessage = ({ data: { type, result } }) => {
+  $('go').disabled = false;
+  if (type === 'error') { $('status').textContent = 'Error: ' + result.trim().split('\n').pop(); return; }
+  if (type === 'options') {
+    $('file').disabled = false;
+    $('status').textContent = 'Engine ready. Choose your roster_capture.json.';
+    if (!result.chars.length) return;
+    const chars = result.chars.map(id => [byId[id] ? byId[id].en.name + ' (' + byId[id].en.title + ')' : String(id), id]).sort((a, b) => a[0].localeCompare(b[0]));
+    for (const box of $('slots').children) box.replaceChildren(new Option('(empty)', 0), ...chars.map(c => new Option(...c)));
+    worker.postMessage({ type: 'known_memories', payload: JSON.stringify(D.m.map(m => m.id)) });
+    $('enemy').replaceChildren(...result.enemies.map(e => {
+      const [name, ...rest] = e.name.split(' - ');
+      return new Option(`${english[squash(name)] || name} - ${rest.join(' - ')}`, e.id);
+    }));
+    $('form').hidden = false;
+    const school = result.school ? ' Academy levels, gear and modules read from the capture.' : ' No academy levels found in the capture.';
+    $('status').textContent = `${chars.length} characters loaded.${school}`;
+  } else if (type === 'known_memories') {
+    const known = new Set(result);
+    const cards = D.m.filter(m => known.has(m.id)).map(m => [`${m.en || m.name} (${m.rarity.toUpperCase()})`, m.id]);
+    for (const box of $('mems').children) box.replaceChildren(new Option('(none)', 0), ...cards.map(c => new Option(...c)));
+  } else {
+    const n = x => Math.round(x).toLocaleString();
+    $('status').textContent = 'Done.';
+    $('out').innerHTML = `<b>Average score ${n(result.avg)}</b><br>Lowest ${n(result.min)}, highest ${n(result.max)}<br>Average stages cleared ${result.stage.toFixed(2)}, best ${result.best}<br>${result.runs} runs`;
+  }
+};
+
+for (const id of ['slots', 'mems']) for (let i = 0; i < 6; i++) $(id).append(document.createElement('select'));
+
+$('file').onchange = async e => {
+  if (!e.target.files[0]) return;
+  worker.postMessage({ type: 'options', payload: (await e.target.files[0].text()).replace(/^\uFEFF/, '') });
+};
+
+$('go').onclick = () => {
+  const slots = [...$('slots').children].map(s => Number(s.value) || 0);
+  const team = slots.filter(Boolean);
+  if (!team.length || new Set(team).size !== team.length) {
+    $('status').textContent = 'Pick at least one character, each only once.';
+    return;
+  }
+  const memories = [...new Set([...$('mems').children].map(s => Number(s.value)).filter(Boolean))];
+  const clamp = (id, max) => Math.min(max, Math.max(1, Math.round(Number($(id).value) || 1)));
+  $('go').disabled = true;
+  $('status').textContent = 'Simulating…';
+  worker.postMessage({ type: 'run', payload: JSON.stringify({ slots, memories, enemy: $('enemy').value, runs: clamp('runs', 500) }) });
+};
+</script>
+</body>
+</html>

@@ -533,7 +533,7 @@ if (old) {
 
 // switch pages without reloading
 addEventListener('click', e => {
-  const a = e.target.closest('a[href^="/"]');
+  const a = e.target.closest('a[href^="/"]:not([data-full])');
   if (!a || e.button || e.ctrlKey || e.metaKey || e.shiftKey) return;
   e.preventDefault();
   if (a.getAttribute('href') === location.pathname) return;
