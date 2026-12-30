@@ -536,11 +536,6 @@ function parts(id) {
   const cap = levelCap(cur.rarity), bond = bondCap(c, cur.rarity);
   add(`Level to ${cap}`, n => n.level = Math.max(n.level, cap));
   add(`Affinity to ${bond}`, n => n.bond = Math.max(n.bond, bond));
-  add('Rarity to max, with its level and affinity caps', n => {
-    const top = maxRarityOf(c);
-    if (n.rarity >= top) return;
-    Object.assign(n, { rarity: top, level: Math.max(n.level, levelCap(top)), bond: Math.max(n.bond, bondCap(c, top)) });
-  });
   for (const k of c.skills) {
     const to = skillCap(k, cur.rarity);
     add(`Skill ${D.s[k]?.[0] || k} to ${to}`, n => n.skills[k] = Math.max(n.skills[k] ?? 1, to));
@@ -552,11 +547,20 @@ function parts(id) {
   });
   return list;
 }
+function maxedNow(id) {
+  const next = structuredClone(current(id));
+  for (const [, part] of parts(id)) for (const key of ['level', 'bond']) next[key] = Math.max(next[key], part[key]);
+  Object.assign(next, { tiers: [10, 10, 10], mods: [55, 55, 55], gear: [0, 1, 2].flatMap(g => bestLines(next.gear, g)) });
+  for (const k of byId[id].skills) next.skills[k] = Math.max(next.skills[k] ?? 1, skillCap(k, next.rarity));
+  return next;
+}
+// maxed after one more rarity step, never further
 function maxed(id, level) {
-  const c = byId[id], next = structuredClone(current(id));
-  Object.assign(next, { level: Math.max(next.level, Math.min(level, levelCap(maxRarityOf(c)))), rarity: maxRarityOf(c), bond: bondCap(c, maxRarityOf(c)), tiers: [10, 10, 10], mods: [55, 55, 55] });
-  for (const k of c.skills) next.skills[k] = skillCap(k, next.rarity);
-  next.gear = [0, 1, 2].flatMap(g => bestLines(next.gear, g));
+  const c = byId[id], next = maxedNow(id);
+  next.rarity = Math.max(next.rarity, Math.min(maxRarityOf(c), next.rarity + 1));
+  next.level = Math.max(next.level, Math.min(level, levelCap(next.rarity)));
+  next.bond = Math.max(next.bond, bondCap(c, next.rarity));
+  for (const k of c.skills) next.skills[k] = Math.max(next.skills[k], skillCap(k, next.rarity));
   return next;
 }
 
@@ -608,7 +612,8 @@ async function upgrades() {
   // what each member is worth: the team without them, and with only them fully maxed
   const members = team.map((id, i) => ({ id, i })).filter(x => x.id);
   const without = await trial(members.map(x => ({ team: team.with(x.i, 0) })), memories, enemy, 10, 1000, 'Checking who matters');
-  const full = await trial(members.map(x => ({ team, id: x.id, char: maxed(x.id, level) })), memories, enemy, 10, 1000, 'Checking each member maxed');
+  const full = await trial(members.map(x => ({ team, id: x.id, char: maxedNow(x.id) })), memories, enemy, 10, 1000, 'Checking each member maxed');
+  const raised = await trial(members.map(x => ({ team, id: x.id, char: maxed(x.id, Infinity) })), memories, enemy, 10, 1000, 'Checking one more rarity');
   const pieces = members.flatMap(x => parts(x.id).map(([text, char]) => ({ team, id: x.id, char, text })));
   const pieceScores = await trial(pieces, memories, enemy, 10, 1000, 'Breaking down each member');
   if (stopped) { $('status').textContent = 'Stopped.'; return; }
@@ -622,12 +627,13 @@ async function upgrades() {
       .map(([gain, j]) => `<div>${j.text}: <b>${signed(gain)}</b></div>`).join('');
     return chart([
       ...(members.length > 1 ? [[without[n] / base - 1, `${label(byId[x.id])}, team without her`]] : []),
-      [full[n] / base - 1, `${label(byId[x.id])}, fully maxed`]]) + `<div class="parts">${lines || 'No single part gains 0.5% or more.'}</div>`;
+      [full[n] / base - 1, `${label(byId[x.id])}, maxed at current rarity`],
+      ...(current(x.id).rarity < maxRarityOf(byId[x.id]) ? [[raised[n] / base - 1, `${label(byId[x.id])}, maxed at +1 rarity`]] : [])]) + `<div class="parts">${lines || 'No single part gains 0.5% or more.'}</div>`;
   }).join('');
   const rows = (jobs, scores, text) => chart(jobs.map((j, i) => [scores[i] / base - 1, text(j)])
     .filter(x => x[0] > 0.005).sort((a, b) => b[0] - a[0]).slice(0, 10));
   const own = rows(single, singleScores, j => j.text);
-  const swaps = rows(short, shortScores, j => `${label(byId[j.id])} fully maxed (level ${j.char.level}), ${j.out ? 'replacing ' + label(byId[j.out]) : 'in the empty spot'}`);
+  const swaps = rows(short, shortScores, j => `${label(byId[j.id])} maxed at +1 rarity (level ${j.char.level}), ${j.out ? 'replacing ' + label(byId[j.out]) : 'in the empty spot'}`);
   $('ups').innerHTML = `<p>Compared with ${fmt(base)} average over 10 runs.</p>
     <b>Individual Values</b>${worth}
     <b>Maze Level</b>${chart([[mazeScore / base - 1, 'Maze level +10 (+324 attack for everyone)']])}
