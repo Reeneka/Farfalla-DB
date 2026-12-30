@@ -26,10 +26,13 @@ button{padding:8px 16px;border-radius:999px;cursor:pointer;margin:4px 4px 0 0}
 #attrs button{margin:0;padding:2px;border-radius:50%;line-height:0}
 #attrs button[data-a="0"]{padding:6px 14px;border-radius:18px;line-height:normal}
 #attrs .ic{width:32px;height:32px}
+.engines{display:block;margin-top:12px}.engines select{display:block;margin-top:4px}.note{font-size:.8rem;opacity:.75}
+.bar{margin:8px 0;font-size:.8rem}.bar i{display:block;height:10px;margin-top:3px;border-radius:5px;background:#d6589a;min-width:2px}.bar.down i{background:#888}
 #go,#find{background:#d6589a;color:#fff;border:0}
 </style></head><body><main>
 <p><a href="/characters">← Back to FarfallaDB</a></p><h1>Exercise Simulator</h1>
 <p>Battle engine: <a href="https://github.com/senjyou/Izanami-Lab">Izanami Lab</a> (MIT).</p>
+<p>The searching logic is still in the works and may not be perfect, so take the result of <b>Find a strong team</b> with a grain of salt.</p>
 <details class="card"><summary>How to get your roster_capture.json (Windows, PC version of the game)</summary>
 <p><b>ONLY DO THIS IF YOU KNOW WHAT MITMPROXY IS</b><br>
 Also check the code on GitHub so you know what it is actually trying to do <a href="https://github.com/Reeneka/Farfalla-DB/blob/simulation/public/capture.ps1">HERE</a></p>
@@ -49,15 +52,16 @@ Also check the code on GitHub so you know what it is actually trying to do <a hr
 <section>
  <details class="card" open><summary>Characters</summary><div id="attrs"></div><input id="q" placeholder="Search"><div class="list" id="roster"></div></details>
  <details class="card" id="editor" open hidden></details>
- <details class="card"><summary>Memories (tap to own or exclude)</summary><input id="mq" placeholder="Search memories"><div class="list" id="cards"></div></details>
- <details class="card"><summary>Academy levels and maze type gear</summary><div class="row" id="school"></div><div class="row" id="gear"></div></details>
+ <details class="card"><summary>Memories (Tap to Include or Exclude)</summary><input id="mq" placeholder="Search memories"><div class="list" id="cards"></div></details>
+ <details class="card"><summary>Academy Levels and Maze Type Gear Stats</summary><div class="row" id="school"></div><div class="row" id="gear"></div></details>
 </section>
 <section>
- <div class="card"><h2>Exercise boss</h2><div class="slot"><img class="pic" id="enemyPic" alt=""><select id="enemy"></select><div id="boss"></div></div></div>
- <div class="card"><h2>Team (up to 5: front row, then back row)</h2><div class="grid3" id="slots"></div></div>
+ <div class="card"><h2>Exercise Boss</h2><div class="slot"><img class="pic" id="enemyPic" alt=""><select id="enemy"></select><div id="boss"></div></div></div>
+ <div class="card"><h2>Team</h2><div class="grid3" id="slots"></div></div>
  <div class="card"><h2>Memories</h2><div class="grid3" id="mems"></div></div>
  <div class="card"><label>Runs <input type="number" id="runs" value="20" min="1" max="500"></label><button id="go">Simulate</button><button id="find">Find a strong team</button><button id="up" hidden>Which upgrades help?</button><button id="stop" hidden>Stop</button>
-  <label>Engines for team search and upgrades (more is faster but uses more RAM)<select id="engines"><option>1</option><option>2</option><option>3</option><option>4</option><option>6</option></select></label>
+  <label class="engines">Engines for team search and upgrades (more is faster but uses more RAM)<select id="engines"><option>1</option><option>2</option><option>3</option><option>4</option><option>6</option></select></label>
+  <p class="note">With 6 engines, 51 characters and 55 memories, finding a team for an Evi (Cute) fight took about 17 minutes, and working out which upgrades raise the score took about 6 minutes.</p>
   <p id="time"></p><p id="out"></p><div id="ups"></div></div>
 </section></div></main>
 <script src="/data.js"></script>
@@ -116,7 +120,15 @@ $('gear').innerHTML = ['Phys','EN','Agile'].map((name, n) => `<div class="gearna
 function slot(host) {
   const d = document.createElement('div'); d.className = 'slot';
   d.innerHTML = '<img class="pic" alt=""><select></select>';
-  d.lastChild.onchange = paint; show(d.firstChild); $(host).append(d);
+  d.lastChild.onchange = paint;
+  d.ondragover = e => e.preventDefault();
+  d.ondrop = e => {
+    e.preventDefault();
+    const [to, id] = e.dataTransfer.getData('text/plain').split(':');
+    if (to !== host) return;
+    for (const other of picks(host)) if (other.value === id) other.value = d.lastChild.value;
+    d.lastChild.value = id; paint();
+  }; show(d.firstChild); $(host).append(d);
 }
 for (let i = 0; i < 6; i++) { slot('slots'); slot('mems'); }
 function paint() {
@@ -128,10 +140,11 @@ function paint() {
   const [hp, atk, def, spd, crit] = e.stats;
   $('boss').innerHTML = `${ico('attribute', e.attr)} HP ${hp.toLocaleString()} · ATK ${atk.toLocaleString()} · DEF ${def.toLocaleString()} · SPD ${spd} · Crit ${Math.round(crit * 100)}%`;
 }
-function tile(host, img, text, cls, icons, click, hover = '') {
+function tile(host, img, text, cls, icons, click, hover = '', drag = '') {
   const d = document.createElement('div'); d.className = 'tile ' + cls;
   d.innerHTML = `<img class="pic" loading="lazy" src="${img}" alt="">${icons}<div></div>`;
-  d.lastChild.textContent = text; d.title = hover; d.onclick = click; $(host).append(d);
+  d.lastChild.textContent = text; d.title = hover; d.onclick = click;
+  if (drag) { d.draggable = true; d.ondragstart = e => e.dataTransfer.setData('text/plain', drag); } $(host).append(d);
 }
 function fill(host, options) {
   for (const s of picks(host)) {
@@ -144,7 +157,7 @@ function roster() {
   const q = $('q').value.toLowerCase(), top = $('roster').scrollTop;
   $('roster').replaceChildren();
   for (const c of D.c.filter(c => (!attr || ATTR[c.attr] === attr) && label(c).toLowerCase().includes(q)).sort((a, b) => !!have(b.id) - !!have(a.id)))
-    tile('roster', unit(c.id), c.en.name, `${have(c.id) && !off.has(c.id) ? '' : 'dim'} ${c.id === editing ? 'sel' : ''}`, ico('attribute', ATTR[c.attr]), () => pick(c.id), c.en.title);
+    tile('roster', unit(c.id), c.en.name, `${have(c.id) && !off.has(c.id) ? '' : 'dim'} ${c.id === editing ? 'sel' : ''}`, ico('attribute', ATTR[c.attr]), () => pick(c.id), c.en.title, have(c.id) && !off.has(c.id) ? `slots:${c.id}` : '');
   $('roster').scrollTop = top;
 }
 // a second click on the same character within 400 ms includes or excludes them
@@ -165,7 +178,7 @@ function memories() {
     if (usable(m.id)) { offMem.add(m.id); saved.memories = saved.memories.filter(x => x !== m.id); }
     else { offMem.delete(m.id); if (!mine.has(m.id)) saved.memories.push(m.id); }
     keep(); memories();
-  });
+  }, '', usable(m.id) ? `mems:${m.id}` : '');
   $('cards').scrollTop = top;
   fill('mems', D.m.filter(m => usable(m.id)).map(m => [memName(m), m.id]));
   paint();
@@ -177,6 +190,8 @@ function refresh() {
   roster(); memories();
 }
 const skillMax = s => Math.max(1, ...Object.values(D.s[s]?.[4] || {}).flatMap(x => x[1].map(v => v[0])));
+
+const skillCap = (k, rarity) => rarity >= 9 ? skillMax(k) : Math.min(10, skillMax(k));
 
 function edit(id) {
   editing = id;
@@ -192,9 +207,10 @@ function edit(id) {
   }).join('');
   $('editor').hidden = false;
   $('editor').innerHTML = `<summary></summary><div class="row">${num('e-level','Level',cur.level,1,999)}${num('e-rarity',`Rarity ${ico('rarity', cur.rarity)}`,cur.rarity,1,maxRarity)}${num('e-bond','Bond',cur.bond,1,40)}</div>
-    <div class="row">${c.skills.map(s => num(`e-s${s}`, `${D.s[s]?.[1] || ''}: ${D.s[s]?.[0] || s}`, cur.skills[s] ?? 1, 1, skillMax(s))).join('')}</div>
+    <div class="row">${c.skills.map(s => num(`e-s${s}`, `${D.s[s]?.[1] || ''}: ${D.s[s]?.[0] || s}`, Math.min(cur.skills[s] ?? 1, skillCap(s, cur.rarity)), 1, skillCap(s, cur.rarity))).join('')}</div>
     <div class="grid3">${['HP','Attack','Defense'].map((n, g) => `<div><b>${n} module</b><div class="row">${num(`e-t${g}`,'Tier',cur.tiers[g],1,10)}${num(`e-m${g}`,'Level',cur.mods[g],1,55)}</div>${lines(g)}</div>`).join('')}</div>
     <button id="save">Save character</button>${have(id) ? `<button id="ex">${off.has(id) ? 'Include' : 'Exclude'}</button>` : ''}`;
+  $('e-rarity').onchange = () => c.skills.forEach(k => { const i = $(`e-s${k}`); i.max = skillCap(k, clamp($('e-rarity'))); i.value = clamp(i); });
   $('editor').querySelector('summary').textContent = label(c);
   $('save').onclick = () => {
     saved.chars[id] = { level: clamp($('e-level')), rarity: clamp($('e-rarity')), bond: clamp($('e-bond')),
@@ -465,7 +481,7 @@ function steps(id) {
   add('Level', cur.level, Math.min(999, cur.level + 10), (n, v) => n.level = v);
   add('Rarity', cur.rarity, Math.min(maxRarityOf(c), cur.rarity + 1), (n, v) => n.rarity = v);
   add('Bond', cur.bond, Math.min(40, cur.bond + 5), (n, v) => n.bond = v);
-  for (const k of c.skills) { const at = cur.skills[k] ?? 1; add(`Skill ${D.s[k]?.[0] || k}`, at, Math.min(skillMax(k), at + 1), (n, v) => n.skills[k] = v); }
+  for (const k of c.skills) { const at = cur.skills[k] ?? 1; add(`Skill ${D.s[k]?.[0] || k}`, at, Math.min(skillCap(k, cur.rarity), at + 1), (n, v) => n.skills[k] = v); }
   ['HP', 'Attack', 'Defense'].forEach((name, g) => {
     add(`${name} module tier`, cur.tiers[g], Math.min(10, cur.tiers[g] + 1), (n, v) => n.tiers[g] = v);
     add(`${name} module level`, cur.mods[g], Math.min(55, cur.mods[g] + 5), (n, v) => n.mods[g] = v);
@@ -475,7 +491,7 @@ function steps(id) {
 function maxed(id, level) {
   const c = byId[id], next = structuredClone(current(id));
   Object.assign(next, { level: Math.max(next.level, level), rarity: maxRarityOf(c), bond: 40, tiers: [10, 10, 10], mods: [55, 55, 55] });
-  for (const k of c.skills) next.skills[k] = skillMax(k);
+  for (const k of c.skills) next.skills[k] = skillCap(k, next.rarity);
   return next;
 }
 
@@ -523,17 +539,20 @@ async function upgrades() {
   const full = await trial(members.map(x => ({ team, id: x.id, char: maxed(x.id, level) })), memories, enemy, 10, 1000, 'Checking each member maxed');
   if (stopped) { $('status').textContent = 'Stopped.'; return; }
   const percent = score => `${score >= base ? '+' : ''}${((score / base - 1) * 100).toFixed(1)}%`;
-  const worth = members.map((x, n) => `<li>${label(byId[x.id])}: ${members.length > 1 ? `without her ${percent(without[n])}, ` : ''}fully maxed ${percent(full[n])}</li>`).join('');
+  const bar = (text, gain, top) => `<div class="bar${gain < 0 ? ' down' : ''}">${text}: <b>${gain >= 0 ? '+' : ''}${(gain * 100).toFixed(1)}%</b><i style="width:${top ? Math.abs(gain) / top * 100 : 0}%"></i></div>`;
+  const chart = list => { const top = Math.max(...list.map(x => Math.abs(x[0]))); return list.map(([gain, text]) => bar(text, gain, top)).join(''); };
+  const worth = chart(members.flatMap((x, n) => [
+    ...(members.length > 1 ? [[without[n] / base - 1, `${label(byId[x.id])}, team without her`]] : []),
+    [full[n] / base - 1, `${label(byId[x.id])}, fully maxed`]]));
 
-  const rows = (jobs, scores, text) => jobs.map((j, i) => [scores[i] / base - 1, text(j)])
-    .filter(x => x[0] > 0.005).sort((a, b) => b[0] - a[0]).slice(0, 10)
-    .map(([gain, what]) => `<li>+${(gain * 100).toFixed(1)}%: ${what}</li>`).join('');
+  const rows = (jobs, scores, text) => chart(jobs.map((j, i) => [scores[i] / base - 1, text(j)])
+    .filter(x => x[0] > 0.005).sort((a, b) => b[0] - a[0]).slice(0, 10));
   const own = rows(single, singleScores, j => j.text);
   const swaps = rows(short, shortScores, j => `${label(byId[j.id])} fully maxed (level ${j.char.level}), ${j.out ? 'replacing ' + label(byId[j.out]) : 'in the empty spot'}`);
   $('ups').innerHTML = `<p>Compared with ${fmt(base)} average over 10 runs.</p>
-    <b>Your team, member by member</b><ul>${worth}</ul>
-    <b>One upgrade step on your team</b>${own ? `<ul>${own}</ul>` : '<p>No single step gained more than 0.5%.</p>'}
-    <b>Characters worth raising</b>${swaps ? `<ul>${swaps}</ul>` : '<p>Nobody else beat this team, even maxed.</p>'}`;
+    <b>Individual Values</b>${worth}
+    <b>Upgrades</b>${own || '<p>No single step gained more than 0.5%.</p>'}
+    <b>Characters Worth Raising</b>${swaps || '<p>Nobody else beat this team, even maxed.</p>'}`;
   $('status').textContent = 'Done.';
 }
 
