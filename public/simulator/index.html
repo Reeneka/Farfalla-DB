@@ -29,6 +29,7 @@ button{padding:8px 16px;border-radius:999px;cursor:pointer;margin:4px 4px 0 0}
 .engines{display:block;margin-top:12px}.engines select{display:block;margin-top:4px}.note{font-size:.8rem;opacity:.75}
 .bar{margin:8px 0;font-size:.8rem}.bar i{display:block;height:10px;margin-top:3px;border-radius:5px;background:#d6589a;min-width:2px}.bar.down i{background:#888}
 #go,#find{background:#d6589a;color:#fff;border:0}
+.parts { font-size: 12px; opacity: .8; margin: 0 0 12px 12px; }
 </style></head><body><main>
 <p><a href="/characters">← Back to FarfallaDB</a></p><h1>Exercise Simulator</h1>
 <p>Battle engine: <a href="https://github.com/senjyou/Izanami-Lab">Izanami Lab</a> (MIT).</p>
@@ -519,10 +520,43 @@ function steps(id) {
   });
   return list;
 }
+const bestLines = (gear, g) => [0, 1, 2].map(n => {
+  const type = gear.filter(e => (e.group || 0) === g)[n]?.effect_type || 2;
+  return { effect_type: type, value: VALUES[type]?.[2][4] ?? gear.filter(e => (e.group || 0) === g)[n].value, group: g };
+});
+
+// one thing at a time taken to its limit at the current rarity
+function parts(id) {
+  const c = byId[id], cur = current(id), list = [];
+  const add = (what, change) => {
+    const next = structuredClone(cur);
+    change(next);
+    if (JSON.stringify(next) !== JSON.stringify(cur)) list.push([what, next]);
+  };
+  const cap = levelCap(cur.rarity), bond = bondCap(c, cur.rarity);
+  add(`Level to ${cap}`, n => n.level = Math.max(n.level, cap));
+  add(`Affinity to ${bond}`, n => n.bond = Math.max(n.bond, bond));
+  add('Rarity to max, with its level and affinity caps', n => {
+    const top = maxRarityOf(c);
+    if (n.rarity >= top) return;
+    Object.assign(n, { rarity: top, level: Math.max(n.level, levelCap(top)), bond: Math.max(n.bond, bondCap(c, top)) });
+  });
+  for (const k of c.skills) {
+    const to = skillCap(k, cur.rarity);
+    add(`Skill ${D.s[k]?.[0] || k} to ${to}`, n => n.skills[k] = Math.max(n.skills[k] ?? 1, to));
+  }
+  ['HP', 'Attack', 'Defense'].forEach((name, g) => {
+    add(`${name} module tier to 10`, n => n.tiers[g] = 10);
+    add(`${name} module level to 55`, n => n.mods[g] = 55);
+    add(`${name} module stat lines to Rainbow S`, n => n.gear = [...n.gear.filter(e => (e.group || 0) !== g), ...bestLines(n.gear, g)]);
+  });
+  return list;
+}
 function maxed(id, level) {
   const c = byId[id], next = structuredClone(current(id));
   Object.assign(next, { level: Math.max(next.level, Math.min(level, levelCap(maxRarityOf(c)))), rarity: maxRarityOf(c), bond: bondCap(c, maxRarityOf(c)), tiers: [10, 10, 10], mods: [55, 55, 55] });
   for (const k of c.skills) next.skills[k] = skillCap(k, next.rarity);
+  next.gear = [0, 1, 2].flatMap(g => bestLines(next.gear, g));
   return next;
 }
 
@@ -575,14 +609,21 @@ async function upgrades() {
   const members = team.map((id, i) => ({ id, i })).filter(x => x.id);
   const without = await trial(members.map(x => ({ team: team.with(x.i, 0) })), memories, enemy, 10, 1000, 'Checking who matters');
   const full = await trial(members.map(x => ({ team, id: x.id, char: maxed(x.id, level) })), memories, enemy, 10, 1000, 'Checking each member maxed');
+  const pieces = members.flatMap(x => parts(x.id).map(([text, char]) => ({ team, id: x.id, char, text })));
+  const pieceScores = await trial(pieces, memories, enemy, 10, 1000, 'Breaking down each member');
   if (stopped) { $('status').textContent = 'Stopped.'; return; }
   const percent = score => `${score >= base ? '+' : ''}${((score / base - 1) * 100).toFixed(1)}%`;
   const bar = (text, gain, top) => `<div class="bar${gain < 0 ? ' down' : ''}">${text}: <b>${gain >= 0 ? '+' : ''}${(gain * 100).toFixed(1)}%</b><i style="width:${top ? Math.abs(gain) / top * 100 : 0}%"></i></div>`;
   const chart = list => { const top = Math.max(...list.map(x => Math.abs(x[0]))); return list.map(([gain, text]) => bar(text, gain, top)).join(''); };
-  const worth = chart(members.flatMap((x, n) => [
-    ...(members.length > 1 ? [[without[n] / base - 1, `${label(byId[x.id])}, team without her`]] : []),
-    [full[n] / base - 1, `${label(byId[x.id])}, fully maxed`]]));
-
+  const signed = gain => `${gain >= 0 ? '+' : ''}${(gain * 100).toFixed(1)}%`;
+  const worth = members.map((x, n) => {
+    const lines = pieces.map((j, i) => [pieceScores[i] / base - 1, j])
+      .filter(([gain, j]) => j.id === x.id && gain >= 0.005).sort((a, b) => b[0] - a[0])
+      .map(([gain, j]) => `<div>${j.text}: <b>${signed(gain)}</b></div>`).join('');
+    return chart([
+      ...(members.length > 1 ? [[without[n] / base - 1, `${label(byId[x.id])}, team without her`]] : []),
+      [full[n] / base - 1, `${label(byId[x.id])}, fully maxed`]]) + `<div class="parts">${lines || 'No single part gains 0.5% or more.'}</div>`;
+  }).join('');
   const rows = (jobs, scores, text) => chart(jobs.map((j, i) => [scores[i] / base - 1, text(j)])
     .filter(x => x[0] > 0.005).sort((a, b) => b[0] - a[0]).slice(0, 10));
   const own = rows(single, singleScores, j => j.text);
