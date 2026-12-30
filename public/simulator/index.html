@@ -28,7 +28,8 @@
     <p>Memories (optional):</p>
     <div class="grid" id="mems"></div>
     <p><label>Runs <input type="number" id="runs" value="20" min="1" max="500"></label></p>
-    <p><button id="go">Simulate</button></p>
+    <p><button id="go">Simulate</button> <button id="find">Find a strong team</button> <button id="stop" hidden>Stop</button></p>
+    <p><small>The search starts from the team above, keeps your memories fixed and tries swaps until nothing improves. It can take several minutes.</small></p>
   </div>
   <p id="out"></p>
 </main>
@@ -38,6 +39,7 @@ const $ = id => document.getElementById(id);
 const worker = new Worker('/sim/worker.js');
 const squash = s => (s || '').replace(/\s/g, '');
 const english = Object.fromEntries(D.c.map(c => [squash(c.jp.name), c.en.name]));
+let capture = '', owned = [];
 const byId = Object.fromEntries(D.c.map(c => [c.id, c]));
 
 worker.postMessage({ type: 'options', payload: '' });
@@ -49,6 +51,7 @@ worker.onmessage = ({ data: { type, result } }) => {
     $('file').disabled = false;
     $('status').textContent = 'Engine ready. Choose your roster_capture.json.';
     if (!result.chars.length) return;
+    owned = result.chars.filter(id => byId[id]);
     const chars = result.chars.map(id => [byId[id] ? byId[id].en.name + ' (' + byId[id].en.title + ')' : String(id), id]).sort((a, b) => a[0].localeCompare(b[0]));
     for (const box of $('slots').children) box.replaceChildren(new Option('(empty)', 0), ...chars.map(c => new Option(...c)));
     worker.postMessage({ type: 'known_memories', payload: JSON.stringify(D.m.map(m => m.id)) });
@@ -74,7 +77,9 @@ for (const id of ['slots', 'mems']) for (let i = 0; i < 6; i++) $(id).append(doc
 
 $('file').onchange = async e => {
   if (!e.target.files[0]) return;
-  worker.postMessage({ type: 'options', payload: (await e.target.files[0].text()).replace(/^\uFEFF/, '') });
+  capture = (await e.target.files[0].text()).replace(/^\uFEFF/, '');
+  pool.splice(0).forEach(w => w.worker.terminate());
+  worker.postMessage({ type: 'options', payload: capture });
 };
 
 $('go').onclick = () => {
@@ -90,6 +95,106 @@ $('go').onclick = () => {
   $('status').textContent = 'Simulating…';
   worker.postMessage({ type: 'run', payload: JSON.stringify({ slots, memories, enemy: $('enemy').value, runs: clamp('runs', 500) }) });
 };
+
+// several engines side by side, each with its own copy of the capture
+const pool = [];
+let stopped = false, jobs = 0;
+const call = (w, type, payload) => new Promise((resolve, reject) => {
+  const id = ++jobs;
+  w.waiting.set(id, { resolve, reject });
+  w.worker.postMessage({ id, type, payload });
+});
+function engine() {
+  const w = { worker: new Worker('/sim/worker.js'), waiting: new Map() };
+  w.worker.onmessage = ({ data }) => {
+    const job = w.waiting.get(data.id);
+    w.waiting.delete(data.id);
+    data.type === 'error' ? job.reject(new Error(data.result)) : job.resolve(data.result);
+  };
+  w.ready = call(w, 'options', capture);
+  return w;
+}
+
+async function scoreAll(teams, memories, enemy, runs, seed, label) {
+  const scores = new Array(teams.length).fill(-1);
+  let next = 0, done = 0;
+  await Promise.all(pool.map(async w => {
+    await w.ready;
+    while (next < teams.length && !stopped) {
+      const i = next++;
+      scores[i] = (await call(w, 'run', JSON.stringify({ slots: teams[i], memories, enemy, runs, seed }))).avg;
+      $('status').textContent = `${label}: ${++done} of ${teams.length}`;
+    }
+  }));
+  return scores;
+}
+
+const describe = team => ['Front left', 'Front middle', 'Front right', 'Back left', 'Back middle', 'Back right']
+  .map((place, i) => `${place}: ${byId[team[i]] ? byId[team[i]].en.name + ' (' + byId[team[i]].en.title + ')' : '(empty)'}`).join('<br>');
+
+// the same character in two outfits counts as one
+const allowed = team => {
+  const names = team.filter(Boolean).map(id => byId[id].en.name);
+  return new Set(names).size === names.length;
+};
+
+async function search() {
+  const enemy = $('enemy').value;
+  const memories = [...new Set([...$('mems').children].map(s => Number(s.value)).filter(Boolean))];
+  let team = [...$('slots').children].map(s => Number(s.value) || 0);
+  if (!allowed(team)) team = [0, 0, 0, 0, 0, 0];
+  for (let i = 0; i < 6; i++) {
+    if (!team[i]) team[i] = owned.find(id => allowed([...team, id])) || 0;
+  }
+  let [best] = await scoreAll([team], memories, enemy, 3, 0, 'Starting team');
+  const show = () => { $('out').innerHTML = `<b>Best so far: ${Math.round(best).toLocaleString()}</b><br>${describe(team)}`; };
+  show();
+  for (let round = 1, changed = true; changed && !stopped && round <= 4; round++) {
+    changed = false;
+    for (let slot = 0; slot <= 6 && !stopped; slot++) {
+      // slots 0-5 try every bench character; step 6 tries every position swap
+      const tries = [];
+      if (slot < 6) {
+        for (const id of owned) {
+          const t = team.with(slot, id);
+          if (!team.includes(id) && allowed(t)) tries.push(t);
+        }
+      } else {
+        for (let a = 0; a < 6; a++) for (let b = a + 1; b < 6; b++) tries.push(team.with(a, team[b]).with(b, team[a]));
+      }
+      const scores = await scoreAll(tries, memories, enemy, 3, 0, `Round ${round}, step ${slot + 1} of 7`);
+      const top = scores.indexOf(Math.max(...scores));
+      if (scores[top] > best * 1.005) {
+        best = scores[top];
+        team = tries[top];
+        changed = true;
+        show();
+      }
+    }
+  }
+  [...$('slots').children].forEach((box, i) => { box.value = team[i]; });
+  if (stopped) { $('status').textContent = 'Stopped. The best team so far is filled in above.'; return; }
+  const [check] = await scoreAll([team], memories, enemy, 30, 1000, 'Checking the result');
+  $('out').innerHTML = `<b>Suggested team, average ${Math.round(check).toLocaleString()} over 30 new runs</b><br>${describe(team)}`;
+  $('status').textContent = 'Done.';
+}
+
+$('find').onclick = async () => {
+  stopped = false;
+  $('find').disabled = $('go').disabled = $('file').disabled = true;
+  $('stop').hidden = false;
+  const size = Math.max(1, Math.min(4, (navigator.hardwareConcurrency || 2) - 1));
+  while (pool.length < size) pool.push(engine());
+  $('status').textContent = `Starting ${size} engines…`;
+  try {
+    await search();
+  } catch (err) {
+    $('status').textContent = 'Error: ' + err.message.trim().split('\n').pop();
+  }
+  $('find').disabled = $('go').disabled = $('file').disabled = false;
+  $('stop').hidden = true;
+};
+$('stop').onclick = () => { stopped = true; $('status').textContent = 'Stopping…'; };
 </script>
 </body>
 </html>

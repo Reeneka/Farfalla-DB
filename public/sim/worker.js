@@ -8,11 +8,11 @@ const ready = (async () => {
   return py.pyimport('bridge');
 })();
 onmessage = async e => {
-  const { type, payload } = e.data;
+  const { id, type, payload } = e.data;
   try {
     const bridge = await ready;
-    postMessage({ type, result: JSON.parse(bridge[type](payload)) });
+    postMessage({ id, type, result: JSON.parse(bridge[type](payload)) });
   } catch (err) {
-    postMessage({ type: 'error', result: String(err.message || err) });
+    postMessage({ id, type: 'error', result: String(err.message || err) });
   }
 };
