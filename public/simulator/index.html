@@ -13,6 +13,10 @@ input,select{padding:6px;border-radius:8px;width:100%;min-width:0;box-sizing:bor
 .tile.sel{border-color:#d6589a}.tile.dim img{opacity:.3;filter:grayscale(1)}
 .pic{width:76px;height:76px;object-fit:cover;border-radius:10px}
 .ic{width:20px;height:20px;vertical-align:middle}
+.ic[src*="/rarity-"]{width:auto}
+#school,#gear{grid-template-columns:repeat(3,minmax(0,1fr))}
+.gearname{grid-column:1/-1;font-weight:700}
+#roster .tile{user-select:none}
 .tile .ic{position:absolute;left:4px;top:4px}
 .row{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin:8px 0;font-size:.8rem}
 .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
@@ -27,7 +31,7 @@ button{padding:8px 16px;border-radius:999px;cursor:pointer;margin:4px 4px 0 0}
 <p><a href="/characters">← Back to FarfallaDB</a></p><h1>Exercise Simulator</h1>
 <p>Battle engine: <a href="https://github.com/senjyou/Izanami-Lab">Izanami Lab</a> (MIT). Your capture file stays in your browser.<br>
 <code>iwr -useb https://farfalladb.pages.dev/capture.ps1 | iex</code></p>
-<div class="card"><label>roster_capture.json (optional) <input type="file" id="file" accept=".json" disabled></label><div id="status">Loading the engine…</div></div>
+<div class="card"><label>roster_capture.json (optional) <input type="file" id="file" accept=".json" disabled></label><button id="forget" hidden>Forget saved file</button><div id="status">Loading the engine…</div></div>
 <div id="form" class="cols" hidden>
 <section>
  <div class="card"><h2>Characters</h2><div id="attrs"></div><input id="q" placeholder="Search"><div class="list" id="roster"></div></div>
@@ -51,6 +55,7 @@ const ROTATION = [333406, 233205, 731305, 712105]; // update when the in-game ro
 const ATTR = { Aggressive: 1, Smart: 2, Shy: 3, Cute: 4, Comical: 5, Clever: 6 };
 const TYPE = { Physical: 1, Energy: 2, Agility: 3 };
 const SCHOOL = ['physical','en','agility','fire','water','wind','earth','light','dark'];
+const SCHOOL_NAME = ['Phys','EN','Agile','Aggressive','Smart','Shy','Cute','Comical','Clever'];
 const FX = { 1: 'HP', 2: 'ATK', 3: 'DEF', 4: 'Speed', 5: 'Crit rate', 6: 'Crit damage', 7: 'Advantage damage' };
 const BASE = [[.5,.79,1.08,1.37,1.66],[.75,1.18,1.62,2.06,2.49],[1,1.58,2.16,2.75,3.33]];
 const VALUES = { 1: BASE, 2: BASE, 3: BASE,
@@ -58,11 +63,26 @@ const VALUES = { 1: BASE, 2: BASE, 3: BASE,
   5: [[1,1.75,2.4,3,3.5],[1.5,2.62,3.59,4.49,5.25],[2,3.5,4.8,6,7]],
   6: [[2.5,4.25,5.75,7,8.25],[3.75,6.37,8.62,10.5,12.37],[5,8.5,11.5,14,16.5]],
   7: [[2.5,3.25,3.63,4,4.25],[3.75,4.87,5.43,6,6.37],[5,6.5,7.25,8,8.5]] };
-let saved = { chars: {}, school: {}, equipment: {}, memories: [] };
+let saved = { chars: {}, school: {}, equipment: {}, memories: [], best: {} };
 try { saved = { ...saved, ...JSON.parse(localStorage.getItem('sim-manual2')) }; } catch {}
-const keep = () => { try { localStorage.setItem('sim-manual2', JSON.stringify(saved)); } catch {} };
+const keep = () => { saved.off = [...off]; saved.offMem = [...offMem]; try { localStorage.setItem('sim-manual2', JSON.stringify(saved)); } catch {} };
 let capture = '', owned = [], detail = {}, fileMems = [], enemies = [], editing = 0, attr = 0;
-const off = new Set(), offMem = new Set();
+const off = new Set(saved.off), offMem = new Set(saved.offMem);
+// the capture can be too big for localStorage, so it lives in IndexedDB
+function store(action, ...args) {
+  return new Promise((resolve, reject) => {
+    const open = indexedDB.open('farfalla-sim', 1);
+    open.onupgradeneeded = () => open.result.createObjectStore('files');
+    open.onerror = () => reject(open.error);
+    open.onsuccess = () => {
+      const tx = open.result.transaction('files', 'readwrite');
+      const req = tx.objectStore('files')[action](...args);
+      tx.oncomplete = () => { open.result.close(); resolve(req.result); };
+      tx.onerror = tx.onabort = () => { open.result.close(); reject(tx.error); };
+    };
+  });
+}
+let restoring = false;
 const unit = id => `/wiki/img/units/${id}.png`;
 const art = m => `/wiki/img/memoria/small/${m.art}.png`;
 const ico = (k, n) => `<img class="ic" src="/wiki/img/icons/${k}-${n}.png" alt="">`;
@@ -74,8 +94,8 @@ const have = id => detail[id] || saved.chars[id];
 const clamp = i => Math.min(Number(i.max), Math.max(Number(i.min), Math.round(Number(i.value) || 0)));
 const num = (id, text, value, min, max) => `<label>${text}<input type="number" id="${id}" value="${value}" min="${min}" max="${max}"></label>`;
 
-$('school').innerHTML = SCHOOL.map(k => num(`school-${k}`, `Academy: ${k}`, saved.school[k] ?? 1, 1, 999)).join('');
-$('gear').innerHTML = [1,2,3].flatMap(t => ['hp','attack','defense'].map(s => num(`gear-${t}${s}`, `${ico('type', t)} ${s}`, saved.equipment[t]?.[s] ?? 0, 0, 9999999))).join('');
+$('school').innerHTML = SCHOOL.map((k, i) => num(`school-${k}`, `Academy: ${SCHOOL_NAME[i]}`, saved.school[k] ?? 1, 1, 999)).join('');
+$('gear').innerHTML = ['Phys','EN','Agile'].map((name, n) => `<div class="gearname">${ico('type', n + 1)} ${name} Maze Gear</div>` + [['hp','HP'],['attack','ATK'],['defense','DEF']].map(([s, text]) => num(`gear-${n + 1}${s}`, text, saved.equipment[n + 1]?.[s] ?? 0, 0, 9999999)).join('')).join('');
 
 function slot(host) {
   const d = document.createElement('div'); d.className = 'slot';
@@ -92,10 +112,10 @@ function paint() {
   const [hp, atk, def, spd, crit] = e.stats;
   $('boss').innerHTML = `${ico('attribute', e.attr)} HP ${hp.toLocaleString()} · ATK ${atk.toLocaleString()} · DEF ${def.toLocaleString()} · SPD ${spd} · Crit ${Math.round(crit * 100)}%`;
 }
-function tile(host, img, text, cls, icons, click) {
+function tile(host, img, text, cls, icons, click, hover = '') {
   const d = document.createElement('div'); d.className = 'tile ' + cls;
   d.innerHTML = `<img class="pic" loading="lazy" src="${img}" alt="">${icons}<div></div>`;
-  d.lastChild.textContent = text; d.onclick = click; $(host).append(d);
+  d.lastChild.textContent = text; d.title = hover; d.onclick = click; $(host).append(d);
 }
 function fill(host, options) {
   for (const s of picks(host)) {
@@ -108,8 +128,18 @@ function roster() {
   const q = $('q').value.toLowerCase(), top = $('roster').scrollTop;
   $('roster').replaceChildren();
   for (const c of D.c.filter(c => (!attr || ATTR[c.attr] === attr) && label(c).toLowerCase().includes(q)).sort((a, b) => !!have(b.id) - !!have(a.id)))
-    tile('roster', unit(c.id), label(c), `${have(c.id) && !off.has(c.id) ? '' : 'dim'} ${c.id === editing ? 'sel' : ''}`, ico('attribute', ATTR[c.attr]), () => edit(c.id));
+    tile('roster', unit(c.id), c.en.name, `${have(c.id) && !off.has(c.id) ? '' : 'dim'} ${c.id === editing ? 'sel' : ''}`, ico('attribute', ATTR[c.attr]), () => pick(c.id), c.en.title);
   $('roster').scrollTop = top;
+}
+// a second click on the same character within 400 ms includes or excludes them
+let lastPick = { id: 0, at: 0 };
+function pick(id) {
+  const twice = lastPick.id === id && Date.now() - lastPick.at < 400;
+  lastPick = twice ? { id: 0, at: 0 } : { id, at: Date.now() };
+  if (!twice) return edit(id);
+  if (!have(id)) { edit(id); $('save').onclick(); }
+  else { off.has(id) ? off.delete(id) : off.add(id); refresh(); }
+  edit(id);
 }
 function memories() {
   const mine = new Set([...fileMems, ...saved.memories]), usable = id => mine.has(id) && !offMem.has(id);
@@ -125,6 +155,7 @@ function memories() {
   paint();
 }
 function refresh() {
+  keep();
   owned = D.c.map(c => c.id).filter(id => have(id) && !off.has(id));
   fill('slots', owned.map(id => [label(byId[id]), id]));
   roster(); memories();
@@ -181,24 +212,45 @@ $('attrs').onclick = e => {
 };
 $('q').oninput = roster; $('mq').oninput = memories; $('enemy').onchange = paint;
 
-worker.postMessage({ type: 'options', payload: '' });
+store('get', 'capture').catch(() => '').then(text => {
+  capture = text || '';
+  restoring = !!capture;
+  worker.postMessage({ type: 'options', payload: capture });
+});
+$('forget').onclick = async () => { await store('delete', 'capture'); location.reload(); };
 worker.onerror = () => { $('status').textContent = 'The engine failed to load. Reload the page to try again.'; };
+const fmt = x => Math.round(x).toLocaleString();
+let ran = '';
+// best = highest single run ever seen against this boss in this browser
+function scoreText(result, enemy) {
+  saved.best[enemy] = Math.max(saved.best[enemy] || 0, result.max); keep();
+  return `<b>Best score ${fmt(saved.best[enemy])}</b><br>Highest score ${fmt(result.max)}<br><b>Average score ${fmt(result.avg)}</b>`;
+}
 worker.onmessage = ({ data: { type, result } }) => {
   $('go').disabled = false;
+  if (type === 'error' && restoring) {
+    // a saved file the engine can no longer read: drop it and start empty
+    restoring = false; capture = ''; store('delete', 'capture').catch(() => {});
+    worker.postMessage({ type: 'options', payload: '' }); return;
+  }
   if (type === 'error') { $('status').textContent = 'Error: ' + result.trim().split('\n').pop(); return; }
   if (type === 'options') {
     $('file').disabled = false; $('form').hidden = false;
-    detail = result.detail || {}; fileMems = result.memories || []; off.clear(); offMem.clear(); $('editor').hidden = true;
+    detail = result.detail || {}; fileMems = result.memories || []; $('editor').hidden = true;
     for (const [k, v] of Object.entries(result.school || {})) { const i = $(`school-${k.replace('_level','')}`); if (i) i.value = v; }
     for (const [t, v] of Object.entries(result.equipment || {})) for (const s in v) $(`gear-${t}${s}`).value = v[s];
     enemies = ROTATION.map(id => result.enemies.find(e => e.id === id)).filter(Boolean);
-    $('enemy').replaceChildren(...enemies.map(e => new Option(`${byId[e.asset]?.attr} ${byId[e.asset]?.en.name}`, e.id)));
+    $('enemy').replaceChildren(...enemies.map(e => new Option(byId[e.asset] ? label(byId[e.asset]) : e.name, e.id)));
     sync(); refresh();
     $('status').textContent = Object.keys(detail).length ? `${Object.keys(detail).length} characters and ${fileMems.length} memories loaded.` : 'Ready. Load a capture or add characters by hand.';
+    restoring = false;
+    if (capture) {
+      $('forget').hidden = false;
+      store('put', capture, 'capture').catch(() => { $('status').textContent += ' This browser could not save the file for next time.'; });
+    }
   } else if (type === 'run') {
-    const n = x => Math.round(x).toLocaleString();
     $('status').textContent = 'Done.';
-    $('out').innerHTML = `<b>Average score ${n(result.avg)}</b><br>Lowest ${n(result.min)}, highest ${n(result.max)}<br>Average stages cleared ${result.stage.toFixed(2)}, best ${result.best}<br>${result.runs} runs`;
+    $('out').innerHTML = `${scoreText(result, ran)}<br>Lowest ${fmt(result.min)}<br>Average stages cleared ${result.stage.toFixed(2)}, most ${result.best}<br>${result.runs} runs`;
   }
 };
 $('file').onchange = async e => {
@@ -214,6 +266,7 @@ $('go').onclick = () => {
   if (!team.length || team.length > 5 || new Set(team).size !== team.length) { $('status').textContent = 'Pick 1 to 5 characters, each only once.'; return; }
   const memories = [...new Set(picks('mems').map(s => Number(s.value)).filter(Boolean))];
   $('go').disabled = true; $('status').textContent = 'Simulating…';
+  ran = $('enemy').value;
   worker.postMessage({ type: 'run', payload: JSON.stringify({ slots, memories, enemy: $('enemy').value, runs: Math.min(500, Math.max(1, Number($('runs').value) || 1)) }) });
 };
 
@@ -322,8 +375,10 @@ async function search() {
   }
   memories.splice(0, memories.length, ...new Set(boxes.map(b => Number(b.value)).filter(Boolean)));
   if (stopped) { $('status').textContent = 'Stopped. The best team so far is filled in above.'; return; }
-  const [check] = await scoreAll([team], memories, enemy, 30, 1000, 'Checking the result');
-  $('out').innerHTML = `<b>Suggested team, average ${Math.round(check).toLocaleString()} over 30 new runs</b><br>${describe(team)}<br>Memories: ${memories.map(id => memName(cardById[id])).join(', ') || 'none ticked in your Memories list'}`;
+  $('status').textContent = 'Checking the result…';
+  await pool[0].ready;
+  const check = await call(pool[0], 'run', JSON.stringify({ slots: team, memories, enemy, runs: 30, seed: 1000 }));
+  $('out').innerHTML = `<b>Suggested team, over 30 new runs</b><br>${scoreText(check, enemy)}<br>${describe(team)}<br>Memories: ${memories.map(id => memName(cardById[id])).join(', ') || 'none ticked in your Memories list'}`;
   $('status').textContent = 'Done.';
 }
 
