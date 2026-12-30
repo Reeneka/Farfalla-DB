@@ -1,110 +1,98 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Exercise Simulator | FarfallaDB</title>
-<link rel="icon" href="/favicon.png">
-<link rel="stylesheet" href="/style.css">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exercise Simulator | FarfallaDB</title><link rel="icon" href="/favicon.png"><link rel="stylesheet" href="/style.css">
 <style>
-main{max-width:920px}
-.card{border:1px solid #8884;border-radius:14px;padding:16px;margin:14px 0;background:#8881}
-.card h2{margin:0 0 10px;font-size:1.05rem}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.slot{display:flex;flex-direction:column;gap:6px;align-items:center;min-width:0}
-.pic{width:76px;height:76px;object-fit:cover;border-radius:12px;background:#8883}
-select,input[type=number]{max-width:100%;min-width:0;width:100%;padding:6px;border-radius:8px}
-.row{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px;margin:8px 0}
-.row label{font-size:.8rem}
-.list{display:flex;flex-wrap:wrap;gap:6px;max-height:260px;overflow:auto}
-.chip{width:84px;font-size:.7rem;text-align:center;line-height:1.2;cursor:pointer}
-.chip input{display:none}.chip input:not(:checked)~*{opacity:.25;filter:grayscale(1)}
-button{padding:9px 18px;border-radius:999px;cursor:pointer;margin:4px 4px 0 0}
-#go{background:#d6589a;color:#fff;border:0}
-code{word-break:break-all}
-</style>
-</head>
-<body>
-<main>
-  <p><a href="/characters">← Back to FarfallaDB</a></p>
-  <h1>Exercise Simulator</h1>
-  <p>Battle engine: <a href="https://github.com/senjyou/Izanami-Lab">Izanami Lab</a> (MIT).
-  Your capture file stays in your browser.</p>
-  <p>Capture your account in PowerShell:<br><code>iwr -useb https://farfalladb.pages.dev/capture.ps1 | iex</code></p>
-  <div class="card"><h2>Your account</h2>
-    <label>roster_capture.json (optional) <input type="file" id="file" accept=".json" disabled></label>
-    <p id="status">Loading the engine…</p></div>
-  <div id="form" hidden>
-    <details class="card"><summary>Add or edit a character</summary>
-      <select id="addId"></select><div class="row" id="addStats"></div><button id="add">Save character</button></details>
-    <details class="card"><summary>Academy levels and maze type gear</summary>
-      <div class="row" id="school"></div><div class="row" id="gear"></div></details>
-    <details class="card"><summary>Characters in use (tap to exclude)</summary><div class="list" id="roster"></div></details>
-    <details class="card"><summary>Memories you own (tap to add or exclude)</summary><div class="list" id="cards"></div></details>
-    <div class="card"><h2>Enemy</h2><div class="slot"><img class="pic" id="enemyPic" alt=""><select id="enemy"></select></div></div>
-    <div class="card"><h2>Team (up to 5: front row, then back row)</h2><div class="grid" id="slots"></div></div>
-    <div class="card"><h2>Memories</h2><div class="grid" id="mems"></div></div>
-    <div class="card"><label>Runs <input type="number" id="runs" value="20" min="1" max="500"></label>
-      <button id="go">Simulate</button><button id="find">Find a strong team</button><button id="stop" hidden>Stop</button></div>
-  </div>
-  <p id="out"></p>
-</main>
+main{max-width:none;margin:0;padding:12px 24px}
+.cols{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:900px){.cols{grid-template-columns:1fr}}
+.card{border:1px solid #8884;border-radius:12px;padding:14px;margin:0 0 14px;background:#8881}
+h2{margin:0 0 10px;font-size:1.1rem}
+input,select{padding:6px;border-radius:8px;width:100%;min-width:0;box-sizing:border-box}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:6px;max-height:420px;overflow:auto;margin-top:8px}
+.tile{position:relative;text-align:center;font-size:.7rem;cursor:pointer;padding:3px;border:2px solid transparent;border-radius:10px}
+.tile.sel{border-color:#d6589a}.tile.dim img{opacity:.3;filter:grayscale(1)}
+.pic{width:76px;height:76px;object-fit:cover;border-radius:10px}
+.ic{width:20px;height:20px;vertical-align:middle}
+.tile .ic{position:absolute;left:4px;top:4px}
+.row{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin:8px 0;font-size:.8rem}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.slot{display:flex;flex-direction:column;gap:6px;align-items:center}
+button{padding:8px 16px;border-radius:999px;cursor:pointer;margin:4px 4px 0 0}
+button[aria-pressed=true]{outline:2px solid #d6589a}
+#go,#find{background:#d6589a;color:#fff;border:0}
+</style></head><body><main>
+<p><a href="/characters">← Back to FarfallaDB</a></p><h1>Exercise Simulator</h1>
+<p>Battle engine: <a href="https://github.com/senjyou/Izanami-Lab">Izanami Lab</a> (MIT). Your capture file stays in your browser.<br>
+<code>iwr -useb https://farfalladb.pages.dev/capture.ps1 | iex</code></p>
+<div class="card"><label>roster_capture.json (optional) <input type="file" id="file" accept=".json" disabled></label><div id="status">Loading the engine…</div></div>
+<div id="form" class="cols" hidden>
+<section>
+ <div class="card"><h2>Characters</h2><div id="attrs"></div><input id="q" placeholder="Search"><div class="list" id="roster"></div></div>
+ <div class="card" id="editor" hidden></div>
+ <details class="card"><summary>Memories (tap to own or exclude)</summary><input id="mq" placeholder="Search memories"><div class="list" id="cards"></div></details>
+ <details class="card"><summary>Academy levels and maze type gear</summary><div class="row" id="school"></div><div class="row" id="gear"></div></details>
+</section>
+<section>
+ <div class="card"><h2>Exercise boss</h2><div class="slot"><img class="pic" id="enemyPic" alt=""><select id="enemy"></select><div id="boss"></div></div></div>
+ <div class="card"><h2>Team (up to 5: front row, then back row)</h2><div class="grid3" id="slots"></div></div>
+ <div class="card"><h2>Memories</h2><div class="grid3" id="mems"></div></div>
+ <div class="card"><label>Runs <input type="number" id="runs" value="20" min="1" max="500"></label><button id="go">Simulate</button><button id="find">Find a strong team</button><button id="stop" hidden>Stop</button><p id="out"></p></div>
+</section></div></main>
 <script src="/data.js"></script>
 <script>
 const $ = id => document.getElementById(id);
 const worker = new Worker('/sim/worker.js');
-const squash = s => (s || '').replace(/\s/g, '');
-const english = Object.fromEntries(D.c.map(c => [squash(c.jp.name), c.en.name]));
-let capture = '', owned = [];
 const byId = Object.fromEntries(D.c.map(c => [c.id, c]));
-
-const STATS = [['level','Level',1,400],['rarity','Rarity',1,15],['bond','Bond',1,100],['skill','Skill level',1,15],['tier','Gear module tier',1,10],['mod','Module level',1,55]];
+const cardById = Object.fromEntries(D.m.map(m => [m.id, m]));
+const ROTATION = [333406, 233205, 731305, 712105]; // update when the in-game rotation changes
+const ATTR = { Aggressive: 1, Smart: 2, Shy: 3, Cute: 4, Comical: 5, Clever: 6 };
+const TYPE = { Physical: 1, Energy: 2, Agility: 3 };
 const SCHOOL = ['physical','en','agility','fire','water','wind','earth','light','dark'];
+const FX = { 1: 'HP', 2: 'ATK', 3: 'DEF', 4: 'Speed', 5: 'Crit rate', 6: 'Crit damage', 7: 'Advantage damage' };
+const BASE = [[.5,.79,1.08,1.37,1.66],[.75,1.18,1.62,2.06,2.49],[1,1.58,2.16,2.75,3.33]];
+const VALUES = { 1: BASE, 2: BASE, 3: BASE,
+  4: [[1,1.75,2.25,3,3.59],[1.5,2.62,3.37,4.49,5.4],[2,3.5,4.5,6,7.19]],
+  5: [[1,1.75,2.4,3,3.5],[1.5,2.62,3.59,4.49,5.25],[2,3.5,4.8,6,7]],
+  6: [[2.5,4.25,5.75,7,8.25],[3.75,6.37,8.62,10.5,12.37],[5,8.5,11.5,14,16.5]],
+  7: [[2.5,3.25,3.63,4,4.25],[3.75,4.87,5.43,6,6.37],[5,6.5,7.25,8,8.5]] };
 let saved = { chars: {}, school: {}, equipment: {}, memories: [] };
-try { saved = { ...saved, ...JSON.parse(localStorage.getItem('sim-manual')) }; } catch {}
-const keep = () => { try { localStorage.setItem('sim-manual', JSON.stringify(saved)); } catch {} };
-// update this when the in-game rotation changes: enemy id -> character style shown
-const ROTATION = { 333406: 117303, 233205: 113303, 731305: 143302, 712105: 145302 };
-let fromFile = [], fileMems = [], enemies = [];
+try { saved = { ...saved, ...JSON.parse(localStorage.getItem('sim-manual2')) }; } catch {}
+const keep = () => { try { localStorage.setItem('sim-manual2', JSON.stringify(saved)); } catch {} };
+let capture = '', owned = [], detail = {}, fileMems = [], enemies = [], editing = 0, attr = 0;
 const off = new Set(), offMem = new Set();
 const unit = id => `/wiki/img/units/${id}.png`;
 const art = m => `/wiki/img/memoria/small/${m.art}.png`;
+const ico = (k, n) => `<img class="ic" src="/wiki/img/icons/${k}-${n}.png" alt="">`;
 const label = c => `${c.en.name} (${c.en.title})`;
 const memName = m => `${m.en || m.name} (${m.rarity.toUpperCase()})`;
+const picks = host => [...$(host).querySelectorAll('select')];
 const show = (img, src) => { img.style.visibility = src ? '' : 'hidden'; if (src) img.src = src; };
+const have = id => detail[id] || saved.chars[id];
+const clamp = i => Math.min(Number(i.max), Math.max(Number(i.min), Math.round(Number(i.value) || 0)));
+const num = (id, text, value, min, max) => `<label>${text}<input type="number" id="${id}" value="${value}" min="${min}" max="${max}"></label>`;
 
-function numbers(host, list) {
-  for (const [key, text, min, max, value] of list) {
-    const l = document.createElement('label'), i = document.createElement('input');
-    Object.assign(i, { type: 'number', min, max, value: value ?? max, id: `${host}-${key}` });
-    l.append(text, i); $(host).append(l);
-  }
-}
-const read = i => Math.min(Number(i.max), Math.max(Number(i.min), Math.round(Number(i.value) || 0)));
-numbers('addStats', STATS);
-numbers('school', SCHOOL.map(k => [k, `Academy: ${k}`, 1, 999, saved.school[k] ?? 1]));
-numbers('gear', [1, 2, 3].flatMap(t => ['hp', 'attack', 'defense'].map(s => [`${t}${s}`, `${['Physical','Energy','Agility'][t-1]} ${s}`, 0, 9999999, saved.equipment[t]?.[s] ?? 0])));
+$('school').innerHTML = SCHOOL.map(k => num(`school-${k}`, `Academy: ${k}`, saved.school[k] ?? 1, 1, 999)).join('');
+$('gear').innerHTML = [1,2,3].flatMap(t => ['hp','attack','defense'].map(s => num(`gear-${t}${s}`, `${ico('type', t)} ${s}`, saved.equipment[t]?.[s] ?? 0, 0, 9999999))).join('');
 
 function slot(host) {
-  const d = document.createElement('div'), i = document.createElement('img'), s = document.createElement('select');
-  d.className = 'slot'; i.className = 'pic'; i.alt = ''; show(i);
-  s.onchange = paint; d.append(i, s); $(host).append(d);
+  const d = document.createElement('div'); d.className = 'slot';
+  d.innerHTML = '<img class="pic" alt=""><select></select>';
+  d.lastChild.onchange = paint; show(d.firstChild); $(host).append(d);
 }
 for (let i = 0; i < 6; i++) { slot('slots'); slot('mems'); }
-const picks = host => [...$(host).querySelectorAll('select')];
-const cardById = Object.fromEntries(D.m.map(m => [m.id, m]));
 function paint() {
   for (const s of picks('slots')) show(s.previousSibling, byId[s.value] && unit(s.value));
   for (const s of picks('mems')) show(s.previousSibling, cardById[s.value] && art(cardById[s.value]));
   const e = enemies.find(x => x.id == $('enemy').value);
-  const c = e && byId[ROTATION[e.id]];
-  show($('enemyPic'), c && unit(c.id));
+  if (!e) return;
+  show($('enemyPic'), unit(e.asset));
+  const [hp, atk, def, spd, crit] = e.stats;
+  $('boss').innerHTML = `${ico('attribute', e.attr)} HP ${hp.toLocaleString()} · ATK ${atk.toLocaleString()} · DEF ${def.toLocaleString()} · SPD ${spd} · Crit ${Math.round(crit * 100)}%`;
 }
-function chip(host, src, text, on, toggle) {
-  const l = document.createElement('label'), i = document.createElement('input'), p = document.createElement('img'), t = document.createElement('div');
-  l.className = 'chip'; i.type = 'checkbox'; i.checked = on; p.className = 'pic'; p.loading = 'lazy'; p.src = src; p.alt = ''; t.textContent = text;
-  i.onchange = () => { toggle(i.checked); refresh(); };
-  l.append(i, p, t); $(host).append(l);
+function tile(host, img, text, cls, icons, click) {
+  const d = document.createElement('div'); d.className = 'tile ' + cls;
+  d.innerHTML = `<img class="pic" loading="lazy" src="${img}" alt="">${icons}<div></div>`;
+  d.lastChild.textContent = text; d.onclick = click; $(host).append(d);
 }
 function fill(host, options) {
   for (const s of picks(host)) {
@@ -113,46 +101,82 @@ function fill(host, options) {
     s.value = options.some(o => o[1] == old) ? old : 0;
   }
 }
-function refresh() {
-  const all = [...new Set([...fromFile, ...Object.keys(saved.chars).map(Number)])].filter(id => byId[id]);
-  owned = all.filter(id => !off.has(id));
+function roster() {
+  const q = $('q').value.toLowerCase(), top = $('roster').scrollTop;
   $('roster').replaceChildren();
-  for (const id of all) chip('roster', unit(id), label(byId[id]), !off.has(id), on => on ? off.delete(id) : off.add(id));
-  fill('slots', owned.map(id => [label(byId[id]), id]));
-  const have = new Set([...fileMems, ...saved.memories]);
-  const usable = id => have.has(id) && !offMem.has(id);
-  const box = $('cards').scrollTop;
+  for (const c of D.c.filter(c => (!attr || ATTR[c.attr] === attr) && label(c).toLowerCase().includes(q)).sort((a, b) => !!have(b.id) - !!have(a.id)))
+    tile('roster', unit(c.id), label(c), `${have(c.id) && !off.has(c.id) ? '' : 'dim'} ${c.id === editing ? 'sel' : ''}`, ico('attribute', ATTR[c.attr]), () => edit(c.id));
+  $('roster').scrollTop = top;
+}
+function memories() {
+  const mine = new Set([...fileMems, ...saved.memories]), usable = id => mine.has(id) && !offMem.has(id);
+  const q = $('mq').value.toLowerCase(), top = $('cards').scrollTop;
   $('cards').replaceChildren();
-  for (const m of D.m) chip('cards', art(m), memName(m), usable(m.id), on => {
-    if (on) { offMem.delete(m.id); if (!have.has(m.id)) saved.memories.push(m.id); }
-    else { offMem.add(m.id); saved.memories = saved.memories.filter(x => x !== m.id); }
-    keep();
+  for (const m of D.m.filter(m => memName(m).toLowerCase().includes(q))) tile('cards', art(m), memName(m), usable(m.id) ? '' : 'dim', '', () => {
+    if (usable(m.id)) { offMem.add(m.id); saved.memories = saved.memories.filter(x => x !== m.id); }
+    else { offMem.delete(m.id); if (!mine.has(m.id)) saved.memories.push(m.id); }
+    keep(); memories();
   });
-  $('cards').scrollTop = box;
+  $('cards').scrollTop = top;
   fill('mems', D.m.filter(m => usable(m.id)).map(m => [memName(m), m.id]));
   paint();
 }
+function refresh() {
+  owned = D.c.map(c => c.id).filter(id => have(id) && !off.has(id));
+  fill('slots', owned.map(id => [label(byId[id]), id]));
+  roster(); memories();
+}
+const skillMax = s => Math.max(1, ...Object.values(D.s[s]?.[4] || {}).flatMap(x => x[1].map(v => v[0])));
+
+function edit(id) {
+  editing = id;
+  const c = byId[id], cur = saved.chars[id] || detail[id] || { level: 1, rarity: { R: 1, Sr: 3, Ssr: 5, Ur: 7 }[c.rarity] || 5, bond: 1, skills: {}, tiers: [1,1,1], mods: [1,1,1], gear: [] };
+  const maxRarity = c.rarity === 'R' ? 5 : c.rarity === 'Sr' ? 7 : 14;
+  const lines = g => [0,1,2].map(n => {
+    const x = cur.gear.filter(e => (e.group || 0) === g)[n];
+    const opts = Object.keys(FX).flatMap(t => ['White','Gold','Rainbow'].flatMap((q, qi) => ['D','C','B','A','S'].map((r, ri) =>
+      `<option value="${t}:${VALUES[t][qi][ri]}"${x && x.effect_type == t && Math.abs(x.value - VALUES[t][qi][ri]) < .001 ? ' selected' : ''}>${FX[t]} ${q} ${r} (${VALUES[t][qi][ri]}%)</option>`)));
+    // keep a captured value that is not in the table
+    const odd = x && !VALUES[x.effect_type]?.flat().some(v => Math.abs(x.value - v) < .001) ? `<option value="${x.effect_type}:${x.value}" selected>${FX[x.effect_type]} ${x.value}%</option>` : '';
+    return `<select class="fx" data-g="${g}"><option value="">(no line)</option>${opts.join('')}${odd}</select>`;
+  }).join('');
+  $('editor').hidden = false;
+  $('editor').innerHTML = `<h2></h2><div class="row">${num('e-level','Level',cur.level,1,999)}${num('e-rarity',`Rarity ${ico('rarity', cur.rarity)}`,cur.rarity,1,maxRarity)}${num('e-bond','Bond',cur.bond,1,40)}</div>
+    <div class="row">${c.skills.map(s => num(`e-s${s}`, `${D.s[s]?.[1] || ''}: ${D.s[s]?.[0] || s}`, cur.skills[s] ?? 1, 1, skillMax(s))).join('')}</div>
+    <div class="grid3">${['HP','Attack','Defense'].map((n, g) => `<div><b>${n} module</b><div class="row">${num(`e-t${g}`,'Tier',cur.tiers[g],1,10)}${num(`e-m${g}`,'Level',cur.mods[g],1,55)}</div>${lines(g)}</div>`).join('')}</div>
+    <button id="save">Save character</button>${have(id) ? `<button id="ex">${off.has(id) ? 'Include' : 'Exclude'}</button>` : ''}`;
+  $('editor').querySelector('h2').textContent = label(c);
+  $('save').onclick = () => {
+    saved.chars[id] = { level: clamp($('e-level')), rarity: clamp($('e-rarity')), bond: clamp($('e-bond')),
+      skills: Object.fromEntries(c.skills.map(s => [s, clamp($(`e-s${s}`))])),
+      tiers: [0,1,2].map(g => clamp($(`e-t${g}`))), mods: [0,1,2].map(g => clamp($(`e-m${g}`))),
+      gear: [...$('editor').querySelectorAll('.fx')].filter(s => s.value).map(s => { const [t, v] = s.value.split(':').map(Number); return { effect_type: t, value: v, group: Number(s.dataset.g) }; }) };
+    off.delete(id); keep(); sync(); refresh(); $('status').textContent = `Saved ${label(c)}.`;
+  };
+  if ($('ex')) $('ex').onclick = () => { off.has(id) ? off.delete(id) : off.add(id); refresh(); edit(id); };
+  roster();
+}
 function profile() {
-  const school = Object.fromEntries(SCHOOL.map(k => [`${k}_level`, read($(`school-${k}`))]));
-  const equipment = Object.fromEntries([1, 2, 3].map(t => [t, Object.fromEntries(['hp','attack','defense'].map(s => [s, read($(`gear-${t}${s}`))]))]));
+  const school = Object.fromEntries(SCHOOL.map(k => [`${k}_level`, clamp($(`school-${k}`))]));
+  const equipment = Object.fromEntries([1,2,3].map(t => [t, Object.fromEntries(['hp','attack','defense'].map(s => [s, clamp($(`gear-${t}${s}`))]))]));
   return JSON.stringify({ chars: saved.chars, school, equipment });
 }
 function sync() {
   worker.postMessage({ type: 'apply', payload: profile() });
   pool.splice(0).forEach(w => w.worker.terminate());
 }
-for (const host of ['school', 'gear']) $(host).onchange = () => {
-  for (const k of SCHOOL) saved.school[k] = read($(`school-${k}`));
+for (const host of ['school','gear']) $(host).onchange = () => {
+  for (const k of SCHOOL) saved.school[k] = clamp($(`school-${k}`));
   saved.equipment = JSON.parse(profile()).equipment; keep(); sync();
 };
-$('addId').replaceChildren(...D.c.map(c => new Option(label(c), c.id)).sort((a, b) => a.text.localeCompare(b.text)));
-$('add').onclick = () => {
-  const id = Number($('addId').value);
-  saved.chars[id] = { skills: byId[id].skills, ...Object.fromEntries(STATS.map(([k]) => [k, read($(`addStats-${k}`))])) };
-  off.delete(id); keep(); sync(); refresh();
-  $('status').textContent = `Saved ${label(byId[id])}.`;
+$('attrs').innerHTML = [0,1,2,3,4].map(n => `<button data-a="${n}" aria-pressed="${!n}">${n ? ico('attribute', n) : 'All'}</button>`).join('');
+$('attrs').onclick = e => {
+  const b = e.target.closest('button'); if (!b) return;
+  attr = Number(b.dataset.a);
+  for (const x of $('attrs').children) x.setAttribute('aria-pressed', x === b);
+  roster();
 };
-$('enemy').onchange = paint;
+$('q').oninput = roster; $('mq').oninput = memories; $('enemy').onchange = paint;
 
 worker.postMessage({ type: 'options', payload: '' });
 worker.onerror = () => { $('status').textContent = 'The engine failed to load. Reload the page to try again.'; };
@@ -161,21 +185,19 @@ worker.onmessage = ({ data: { type, result } }) => {
   if (type === 'error') { $('status').textContent = 'Error: ' + result.trim().split('\n').pop(); return; }
   if (type === 'options') {
     $('file').disabled = false; $('form').hidden = false;
-    fromFile = result.chars; fileMems = result.memories || []; enemies = result.enemies; offMem.clear(); off.clear();
-    // a freshly loaded capture supplies its own academy and gear values
-    for (const [k, v] of Object.entries(result.school || {})) { const i = $(`school-${k.replace('_level', '')}`); if (i) i.value = v; }
+    detail = result.detail || {}; fileMems = result.memories || []; off.clear(); offMem.clear(); $('editor').hidden = true;
+    for (const [k, v] of Object.entries(result.school || {})) { const i = $(`school-${k.replace('_level','')}`); if (i) i.value = v; }
     for (const [t, v] of Object.entries(result.equipment || {})) for (const s in v) $(`gear-${t}${s}`).value = v[s];
-    enemies = Object.keys(ROTATION).map(id => enemies.find(e => e.id == id)).filter(Boolean);
-    $('enemy').replaceChildren(...enemies.map(e => new Option(`${byId[ROTATION[e.id]].attr} ${byId[ROTATION[e.id]].en.name}`, e.id)));
+    enemies = ROTATION.map(id => result.enemies.find(e => e.id === id)).filter(Boolean);
+    $('enemy').replaceChildren(...enemies.map(e => new Option(`${byId[e.asset]?.attr} ${byId[e.asset]?.en.name}`, e.id)));
     sync(); refresh();
-    $('status').textContent = fromFile.length ? `${fromFile.length} characters and ${fileMems.length} memories loaded.` : 'Ready. Load a capture or add characters by hand.';
+    $('status').textContent = Object.keys(detail).length ? `${Object.keys(detail).length} characters and ${fileMems.length} memories loaded.` : 'Ready. Load a capture or add characters by hand.';
   } else if (type === 'run') {
     const n = x => Math.round(x).toLocaleString();
     $('status').textContent = 'Done.';
     $('out').innerHTML = `<b>Average score ${n(result.avg)}</b><br>Lowest ${n(result.min)}, highest ${n(result.max)}<br>Average stages cleared ${result.stage.toFixed(2)}, best ${result.best}<br>${result.runs} runs`;
   }
 };
-
 $('file').onchange = async e => {
   if (!e.target.files[0]) return;
   capture = (await e.target.files[0].text()).replace(/^\uFEFF/, '');
@@ -218,7 +240,7 @@ async function scoreAll(teams, memories, enemy, runs, seed, label) {
     await w.ready;
     while (next < teams.length && !stopped) {
       const i = next++;
-      scores[i] = (await call(w, 'run', JSON.stringify({ slots: teams[i], memories, enemy, runs, seed }))).avg;
+      scores[i] = (await call(w, 'run', JSON.stringify({ slots: teams[i], memories: Array.isArray(memories[0]) ? memories[i] : memories, enemy, runs, seed }))).avg;
       $('status').textContent = `${label}: ${++done} of ${teams.length}`;
     }
   }));
@@ -269,9 +291,24 @@ async function search() {
     }
   }
   picks('slots').forEach((box, i) => { box.value = team[i]; }); paint();
+  // fill empty memory boxes one at a time with whichever card adds the most; your own picks stay
+  const boxes = picks('mems');
+  const cards = [...boxes[0].options].map(o => Number(o.value)).filter(Boolean);
+  for (let i = 0; i < boxes.length && !stopped; i++) {
+    if (Number(boxes[i].value)) continue;
+    const used = boxes.map(b => Number(b.value)).filter(Boolean);
+    const free = cards.filter(id => !used.includes(id));
+    if (!free.length) break;
+    const sets = free.map(id => [...used, id]);
+    const scores = await scoreAll(sets.map(() => team), sets, enemy, 3, 0, `Memory ${i + 1} of ${boxes.length}`);
+    if (stopped) break;
+    boxes[i].value = free[scores.indexOf(Math.max(...scores))];
+    paint();
+  }
+  memories.splice(0, memories.length, ...new Set(boxes.map(b => Number(b.value)).filter(Boolean)));
   if (stopped) { $('status').textContent = 'Stopped. The best team so far is filled in above.'; return; }
   const [check] = await scoreAll([team], memories, enemy, 30, 1000, 'Checking the result');
-  $('out').innerHTML = `<b>Suggested team, average ${Math.round(check).toLocaleString()} over 30 new runs</b><br>${describe(team)}`;
+  $('out').innerHTML = `<b>Suggested team, average ${Math.round(check).toLocaleString()} over 30 new runs</b><br>${describe(team)}<br>Memories: ${memories.map(id => memName(cardById[id])).join(', ') || 'none ticked in your Memories list'}`;
   $('status').textContent = 'Done.';
 }
 
