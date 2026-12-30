@@ -29,10 +29,21 @@ button{padding:8px 16px;border-radius:999px;cursor:pointer;margin:4px 4px 0 0}
 #go,#find{background:#d6589a;color:#fff;border:0}
 </style></head><body><main>
 <p><a href="/characters">← Back to FarfallaDB</a></p><h1>Exercise Simulator</h1>
-<p>Battle engine: <a href="https://github.com/senjyou/Izanami-Lab">Izanami Lab</a> (MIT).<br>
-<code>iwr -useb https://farfalladb.pages.dev/capture.ps1 | iex</code><br>
-<b>ONLY DO THIS IF YOU KNOW WHAT MITMPROXY IS</b><br>
+<p>Battle engine: <a href="https://github.com/senjyou/Izanami-Lab">Izanami Lab</a> (MIT).</p>
+<details class="card"><summary>How to get your roster_capture.json (Windows, PC version of the game)</summary>
+<p><b>ONLY DO THIS IF YOU KNOW WHAT MITMPROXY IS</b><br>
 Also check the code on GitHub so you know what it is actually trying to do <a href="https://github.com/Reeneka/Farfalla-DB/blob/simulation/public/capture.ps1">HERE</a></p>
+<ol>
+<li>Install <a href="https://www.python.org/downloads/">Python</a> if you don’t have it, and close the game.</li>
+<li>Open PowerShell, paste this and press Enter:<br><code id="cmd">iwr -useb https://farfalladb.pages.dev/capture.ps1 | iex</code></li>
+<li>Press <b>Yes</b> if Windows asks for permission or about adding the temporary certificate.</li>
+<li>When PowerShell says “Now start the game and log in”, do that.</li>
+<li>Wait for “Saved …roster_capture.json”, then close the game.</li>
+<li>Press <b>Yes</b> when Windows asks to delete the temporary certificate.</li>
+<li>Come back to this page, press <b>Choose File</b> and pick <b>roster_capture.json</b>. It’s usually in <code>C:\Users\your name</code>; PowerShell shows the full path.</li>
+</ol>
+<p>To cancel, press Ctrl+C in PowerShell instead of closing the window, so the certificate gets removed. The file holds your account data, so don’t share it.</p>
+</details>
 <div class="card"><label>roster_capture.json (optional) <input type="file" id="file" accept=".json" disabled></label><button id="forget" hidden>Forget saved file</button><div id="status">Loading the engine…</div></div>
 <div id="form" class="cols" hidden>
 <section>
@@ -45,11 +56,14 @@ Also check the code on GitHub so you know what it is actually trying to do <a hr
  <div class="card"><h2>Exercise boss</h2><div class="slot"><img class="pic" id="enemyPic" alt=""><select id="enemy"></select><div id="boss"></div></div></div>
  <div class="card"><h2>Team (up to 5: front row, then back row)</h2><div class="grid3" id="slots"></div></div>
  <div class="card"><h2>Memories</h2><div class="grid3" id="mems"></div></div>
- <div class="card"><label>Runs <input type="number" id="runs" value="20" min="1" max="500"></label><button id="go">Simulate</button><button id="find">Find a strong team</button><button id="up" hidden>Which upgrades help?</button><button id="stop" hidden>Stop</button><p id="out"></p><div id="ups"></div></div>
+ <div class="card"><label>Runs <input type="number" id="runs" value="20" min="1" max="500"></label><button id="go">Simulate</button><button id="find">Find a strong team</button><button id="up" hidden>Which upgrades help?</button><button id="stop" hidden>Stop</button>
+  <label>Engines for team search and upgrades (more is faster but uses more RAM)<select id="engines"><option>1</option><option>2</option><option>3</option><option>4</option><option>6</option></select></label>
+  <p id="time"></p><p id="out"></p><div id="ups"></div></div>
 </section></div></main>
 <script src="/data.js"></script>
 <script>
 const $ = id => document.getElementById(id);
+$('cmd').textContent = `iwr -useb ${location.origin}/capture.ps1 | iex`;
 const worker = new Worker('/sim/worker.js');
 const byId = Object.fromEntries(D.c.map(c => [c.id, c]));
 const cardById = Object.fromEntries(D.m.map(m => [m.id, m]));
@@ -230,6 +244,7 @@ function scoreText(result, enemy) {
 }
 worker.onmessage = ({ data: { type, result } }) => {
   $('go').disabled = false;
+  if (type === 'run' || (type === 'error' && ran)) stopClock();
   if (type === 'error' && restoring) {
     // a saved file the engine can no longer read: drop it and start empty
     restoring = false; capture = ''; store('delete', 'capture').catch(() => {});
@@ -270,6 +285,7 @@ $('go').onclick = () => {
   const memories = [...new Set(picks('mems').map(s => Number(s.value)).filter(Boolean))];
   $('go').disabled = true; $('status').textContent = 'Simulating…';
   ran = $('enemy').value;
+  startClock();
   worker.postMessage({ type: 'run', payload: JSON.stringify({ slots, memories, enemy: $('enemy').value, runs: Math.min(500, Math.max(1, Number($('runs').value) || 1)) }) });
 };
 
@@ -295,12 +311,14 @@ function engine() {
 async function scoreAll(teams, memories, enemy, runs, seed, label) {
   const scores = new Array(teams.length).fill(-1);
   let next = 0, done = 0;
+  step = { at: Date.now(), done: 0, total: teams.length };
   await Promise.all(pool.map(async w => {
     await w.ready;
     while (next < teams.length && !stopped) {
       const i = next++;
       scores[i] = (await call(w, 'run', JSON.stringify({ slots: teams[i], memories: Array.isArray(memories[0]) ? memories[i] : memories, enemy, runs, seed }))).avg;
       $('status').textContent = `${tag}${label}: ${++done} of ${teams.length}`;
+      step.done = done;
     }
   }));
   return scores;
@@ -328,6 +346,17 @@ const allowed = team => {
 };
 
 let tag = '';
+
+let clock = 0, startedAt = 0, step = null;
+const mmss = ms => `${Math.floor(ms / 60000)}:${String(Math.floor(ms / 1000) % 60).padStart(2, '0')}`;
+function tick() {
+  const left = step && step.done ? ` · about ${mmss((Date.now() - step.at) / step.done * (step.total - step.done))} left in this step` : '';
+  $('time').textContent = `Time elapsed ${mmss(Date.now() - startedAt)}${left}`;
+}
+function startClock() { clearInterval(clock); startedAt = Date.now(); step = null; clock = setInterval(tick, 1000); tick(); }
+function stopClock() { clearInterval(clock); $('time').textContent = `Took ${mmss(Date.now() - startedAt)}`; }
+$('engines').value = saved.engines || (navigator.deviceMemory <= 4 ? 2 : 3);
+$('engines').onchange = () => { saved.engines = Number($('engines').value); keep(); };
 
 // a second starting point: your best-built characters of the attribute that beats this boss
 function counterTeam() {
@@ -454,6 +483,7 @@ function maxed(id, level) {
 async function trial(jobs, memories, enemy, runs, seed, label) {
   const scores = new Array(jobs.length).fill(-1);
   let next = 0, done = 0;
+  step = { at: Date.now(), done: 0, total: jobs.length };
   await Promise.all(pool.map(async w => {
     await w.ready;
     while (next < jobs.length && !stopped) {
@@ -462,6 +492,7 @@ async function trial(jobs, memories, enemy, runs, seed, label) {
       scores[i] = (await call(w, 'run', JSON.stringify({ slots: team, memories, enemy, runs, seed }))).avg;
       if (id) await call(w, 'apply', JSON.stringify({ chars: { [id]: current(id) } }));
       $('status').textContent = `${label}: ${++done} of ${jobs.length}`;
+      step.done = done;
     }
   }));
   return scores;
@@ -507,7 +538,7 @@ async function upgrades() {
 }
 
 function engines() {
-  const size = Math.max(1, Math.min(6, (navigator.hardwareConcurrency || 2) - 1));
+  const size = Math.max(1, Math.min(Number($('engines').value), (navigator.hardwareConcurrency || 2) - 1));
   while (pool.length < size) pool.push(engine());
   $('status').textContent = `Starting ${size} engines…`;
 }
@@ -516,14 +547,17 @@ async function busy(job) {
   const off = ['find', 'go', 'file', 'up'];
   off.forEach(id => $(id).disabled = true);
   $('stop').hidden = false;
+  startClock();
   try {
     engines();
     await job();
   } catch (err) {
     $('status').textContent = 'Error: ' + err.message.trim().split('\n').pop();
     // an engine may be left with a trial upgrade applied
-    pool.splice(0).forEach(w => w.worker.terminate());
   }
+  // closing the engines gives their memory back
+  pool.splice(0).forEach(w => w.worker.terminate());
+  stopClock();
   off.forEach(id => $(id).disabled = false);
   $('stop').hidden = true;
 }

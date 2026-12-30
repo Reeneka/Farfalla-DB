@@ -41,6 +41,7 @@ def response(flow):
         Write-Host "Temporary certificate removed."
     }
     if ((Test-Path $out) -and (Get-Item $out).LastWriteTime -ge $started) {
-        Start-Process "https://farfalladb.pages.dev/simulator/"
+        # show the folder with the new file selected
+        Start-Process explorer.exe "/select,`"$out`""
     }
 }
