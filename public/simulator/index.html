@@ -45,7 +45,7 @@ Also check the code on GitHub so you know what it is actually trying to do <a hr
  <div class="card"><h2>Exercise boss</h2><div class="slot"><img class="pic" id="enemyPic" alt=""><select id="enemy"></select><div id="boss"></div></div></div>
  <div class="card"><h2>Team (up to 5: front row, then back row)</h2><div class="grid3" id="slots"></div></div>
  <div class="card"><h2>Memories</h2><div class="grid3" id="mems"></div></div>
- <div class="card"><label>Runs <input type="number" id="runs" value="20" min="1" max="500"></label><button id="go">Simulate</button><button id="find">Find a strong team</button><button id="stop" hidden>Stop</button><p id="out"></p></div>
+ <div class="card"><label>Runs <input type="number" id="runs" value="20" min="1" max="500"></label><button id="go">Simulate</button><button id="find">Find a strong team</button><button id="up" hidden>Which upgrades help?</button><button id="stop" hidden>Stop</button><p id="out"></p><div id="ups"></div></div>
 </section></div></main>
 <script src="/data.js"></script>
 <script>
@@ -252,6 +252,7 @@ worker.onmessage = ({ data: { type, result } }) => {
     }
   } else if (type === 'run') {
     $('status').textContent = 'Done.';
+    $('up').hidden = false; $('ups').innerHTML = '';
     $('out').innerHTML = `${scoreText(result, ran)}<br>Lowest ${fmt(result.min)}<br>Average stages cleared ${result.stage.toFixed(2)}, most ${result.best}<br>${result.runs} runs`;
   }
 };
@@ -299,7 +300,7 @@ async function scoreAll(teams, memories, enemy, runs, seed, label) {
     while (next < teams.length && !stopped) {
       const i = next++;
       scores[i] = (await call(w, 'run', JSON.stringify({ slots: teams[i], memories: Array.isArray(memories[0]) ? memories[i] : memories, enemy, runs, seed }))).avg;
-      $('status').textContent = `${label}: ${++done} of ${teams.length}`;
+      $('status').textContent = `${tag}${label}: ${++done} of ${teams.length}`;
     }
   }));
   return scores;
@@ -326,10 +327,53 @@ const allowed = team => {
   return names.length <= 5 && new Set(names).size === names.length;
 };
 
-async function search() {
+let tag = '';
+
+// a second starting point: your best-built characters of the attribute that beats this boss
+function counterTeam() {
+  const boss = enemies.find(x => x.id == $('enemy').value);
+  const strong = { 1: 2, 2: 4, 3: 1, 4: 3, 5: 6, 6: 5 }[boss?.attr];
+  const built = id => { const c = current(id); return [c.level, c.rarity, Object.values(c.skills).reduce((a, b) => a + b, 0) + c.mods.reduce((a, b) => a + b, 0)]; };
+  const best = owned.filter(id => ATTR[byId[id].attr] === strong)
+    .sort((a, b) => { const x = built(a), y = built(b); return y[0] - x[0] || y[1] - x[1] || y[2] - x[2]; });
+  let team = [0, 0, 0, 0, 0, 0];
+  for (const id of best) {
+    const order = byId[id].pos === 'Back' ? [3, 4, 5, 0, 1, 2] : [0, 1, 2, 3, 4, 5];
+    const next = team.with(order.find(i => !team[i]), id);
+    if (allowed(next)) team = next;
+  }
+  return team.some(Boolean) ? team : null;
+}
+
+async function findTeam() {
+  const boxes = picks('mems'), mine = boxes.map(b => b.value);
+  const second = counterTeam();
+  tag = second ? 'Search 1 of 2. ' : '';
+  let result = await search(picks('slots').map(s => Number(s.value) || 0));
+  const fill = r => {
+    picks('slots').forEach((box, i) => { box.value = r.team[i]; });
+    boxes.forEach((box, i) => { box.value = r.boxes[i]; });
+    paint();
+  };
+  if (second && !stopped) {
+    boxes.forEach((box, i) => { box.value = mine[i]; });
+    tag = 'Search 2 of 2. ';
+    const other = await search(second);
+    if (other && (!result || other.check.avg > result.check.avg)) result = other;
+    if (result) fill(result);
+  }
+  tag = '';
+  if (!result) { $('status').textContent = 'Stopped. The best team so far is filled in above.'; return; }
+  const { team, memories, check, enemy } = result;
+  $('out').innerHTML = `<b>Suggested team, over 30 new runs</b><br>${scoreText(check, enemy)}<br>${describe(team)}<br>Memories: ${memories.map(id => memName(cardById[id])).join(', ') || 'none ticked in your Memories list'}`;
+  $('status').textContent = stopped ? 'Stopped early. Showing the best finished search.' : 'Done.';
+  $('up').hidden = false;
+}
+
+async function search(start) {
   const enemy = $('enemy').value;
   const memories = [...new Set(picks('mems').map(s => Number(s.value)).filter(Boolean))];
-  let team = picks('slots').map(s => Number(s.value) || 0);
+  let team = start;
   if (!allowed(team)) team = [0, 0, 0, 0, 0, 0];
   for (let i = 0; i < 6; i++) {
     if (!team[i]) team[i] = owned.find(id => allowed([...team, id])) || 0;
@@ -376,29 +420,116 @@ async function search() {
     paint();
   }
   memories.splice(0, memories.length, ...new Set(boxes.map(b => Number(b.value)).filter(Boolean)));
-  if (stopped) { $('status').textContent = 'Stopped. The best team so far is filled in above.'; return; }
-  $('status').textContent = 'Checking the result…';
+  if (stopped) return null;
+  $('status').textContent = `${tag}Checking the result…`;
   await pool[0].ready;
   const check = await call(pool[0], 'run', JSON.stringify({ slots: team, memories, enemy, runs: 30, seed: 1000 }));
-  $('out').innerHTML = `<b>Suggested team, over 30 new runs</b><br>${scoreText(check, enemy)}<br>${describe(team)}<br>Memories: ${memories.map(id => memName(cardById[id])).join(', ') || 'none ticked in your Memories list'}`;
+  return { team, memories, check, enemy, boxes: boxes.map(b => b.value) };
+}
+
+// one upgrade step for a character: [what it is, the upgraded copy]
+const maxRarityOf = c => c.rarity === 'R' ? 5 : c.rarity === 'Sr' ? 7 : 14;
+const current = id => saved.chars[id] || detail[id];
+function steps(id) {
+  const c = byId[id], cur = current(id), list = [];
+  const add = (what, from, to, change) => { if (to > from) { const next = structuredClone(cur); change(next, to); list.push([`${what} ${from} → ${to}`, next]); } };
+  add('Level', cur.level, Math.min(999, cur.level + 10), (n, v) => n.level = v);
+  add('Rarity', cur.rarity, Math.min(maxRarityOf(c), cur.rarity + 1), (n, v) => n.rarity = v);
+  add('Bond', cur.bond, Math.min(40, cur.bond + 5), (n, v) => n.bond = v);
+  for (const k of c.skills) { const at = cur.skills[k] ?? 1; add(`Skill ${D.s[k]?.[0] || k}`, at, Math.min(skillMax(k), at + 1), (n, v) => n.skills[k] = v); }
+  ['HP', 'Attack', 'Defense'].forEach((name, g) => {
+    add(`${name} module tier`, cur.tiers[g], Math.min(10, cur.tiers[g] + 1), (n, v) => n.tiers[g] = v);
+    add(`${name} module level`, cur.mods[g], Math.min(55, cur.mods[g] + 5), (n, v) => n.mods[g] = v);
+  });
+  return list;
+}
+function maxed(id, level) {
+  const c = byId[id], next = structuredClone(current(id));
+  Object.assign(next, { level: Math.max(next.level, level), rarity: maxRarityOf(c), bond: 40, tiers: [10, 10, 10], mods: [55, 55, 55] });
+  for (const k of c.skills) next.skills[k] = skillMax(k);
+  return next;
+}
+
+// run many { team, id, char } trials; each engine puts the character back afterwards
+async function trial(jobs, memories, enemy, runs, seed, label) {
+  const scores = new Array(jobs.length).fill(-1);
+  let next = 0, done = 0;
+  await Promise.all(pool.map(async w => {
+    await w.ready;
+    while (next < jobs.length && !stopped) {
+      const i = next++, { team, id, char } = jobs[i];
+      if (id) await call(w, 'apply', JSON.stringify({ chars: { [id]: char } }));
+      scores[i] = (await call(w, 'run', JSON.stringify({ slots: team, memories, enemy, runs, seed }))).avg;
+      if (id) await call(w, 'apply', JSON.stringify({ chars: { [id]: current(id) } }));
+      $('status').textContent = `${label}: ${++done} of ${jobs.length}`;
+    }
+  }));
+  return scores;
+}
+
+async function upgrades() {
+  const enemy = $('enemy').value;
+  const memories = [...new Set(picks('mems').map(s => Number(s.value)).filter(Boolean))];
+  const team = picks('slots').map(s => Number(s.value) || 0);
+  if (!team.some(Boolean) || !allowed(team)) { $('status').textContent = 'Pick 1 to 5 characters, each only once.'; return; }
+  const [base] = await trial([{ team }], memories, enemy, 10, 1000, 'Current team');
+
+  // single steps for the characters already in the team
+  const single = team.filter(Boolean).flatMap(id => steps(id).map(([what, char]) => ({ team, id, char, text: `${label(byId[id])}: ${what}` })));
+  const singleScores = await trial(single, memories, enemy, 10, 1000, 'Team upgrades');
+
+  // everyone else: fully maxed, tried once in every position, to see who is worth raising
+  const level = Math.max(1, ...owned.map(id => current(id).level));
+  const bench = owned.filter(id => !team.includes(id)).flatMap(id => team.map((out, i) => ({ team: team.with(i, id), id, char: maxed(id, level), out })).filter(j => allowed(j.team)));
+  const quick = await trial(bench, memories, enemy, 1, 1000, 'Rest of the roster');
+  const bestOf = {};
+  bench.forEach((j, i) => { if (!bestOf[j.id] || quick[i] > bestOf[j.id].quick) bestOf[j.id] = { ...j, quick: quick[i] }; });
+  const short = Object.values(bestOf).sort((a, b) => b.quick - a.quick).slice(0, 10);
+  const shortScores = await trial(short, memories, enemy, 10, 1000, 'Checking the best replacements');
+  // what each member is worth: the team without them, and with only them fully maxed
+  const members = team.map((id, i) => ({ id, i })).filter(x => x.id);
+  const without = await trial(members.map(x => ({ team: team.with(x.i, 0) })), memories, enemy, 10, 1000, 'Checking who matters');
+  const full = await trial(members.map(x => ({ team, id: x.id, char: maxed(x.id, level) })), memories, enemy, 10, 1000, 'Checking each member maxed');
+  if (stopped) { $('status').textContent = 'Stopped.'; return; }
+  const percent = score => `${score >= base ? '+' : ''}${((score / base - 1) * 100).toFixed(1)}%`;
+  const worth = members.map((x, n) => `<li>${label(byId[x.id])}: ${members.length > 1 ? `without her ${percent(without[n])}, ` : ''}fully maxed ${percent(full[n])}</li>`).join('');
+
+  const rows = (jobs, scores, text) => jobs.map((j, i) => [scores[i] / base - 1, text(j)])
+    .filter(x => x[0] > 0.005).sort((a, b) => b[0] - a[0]).slice(0, 10)
+    .map(([gain, what]) => `<li>+${(gain * 100).toFixed(1)}%: ${what}</li>`).join('');
+  const own = rows(single, singleScores, j => j.text);
+  const swaps = rows(short, shortScores, j => `${label(byId[j.id])} fully maxed (level ${j.char.level}), ${j.out ? 'replacing ' + label(byId[j.out]) : 'in the empty spot'}`);
+  $('ups').innerHTML = `<p>Compared with ${fmt(base)} average over 10 runs.</p>
+    <b>Your team, member by member</b><ul>${worth}</ul>
+    <b>One upgrade step on your team</b>${own ? `<ul>${own}</ul>` : '<p>No single step gained more than 0.5%.</p>'}
+    <b>Characters worth raising</b>${swaps ? `<ul>${swaps}</ul>` : '<p>Nobody else beat this team, even maxed.</p>'}`;
   $('status').textContent = 'Done.';
 }
 
-$('find').onclick = async () => {
-  stopped = false;
-  $('find').disabled = $('go').disabled = $('file').disabled = true;
-  $('stop').hidden = false;
+function engines() {
   const size = Math.max(1, Math.min(6, (navigator.hardwareConcurrency || 2) - 1));
   while (pool.length < size) pool.push(engine());
   $('status').textContent = `Starting ${size} engines…`;
+}
+async function busy(job) {
+  stopped = false;
+  const off = ['find', 'go', 'file', 'up'];
+  off.forEach(id => $(id).disabled = true);
+  $('stop').hidden = false;
   try {
-    await search();
+    engines();
+    await job();
   } catch (err) {
     $('status').textContent = 'Error: ' + err.message.trim().split('\n').pop();
+    // an engine may be left with a trial upgrade applied
+    pool.splice(0).forEach(w => w.worker.terminate());
   }
-  $('find').disabled = $('go').disabled = $('file').disabled = false;
+  off.forEach(id => $(id).disabled = false);
   $('stop').hidden = true;
-};
+}
+$('up').onclick = () => busy(upgrades);
+
+$('find').onclick = () => { $('ups').innerHTML = ''; return busy(findTeam); };
 $('stop').onclick = () => { stopped = true; $('status').textContent = 'Stopping…'; };
 </script>
 </body>
