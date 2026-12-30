@@ -7,9 +7,21 @@
 <link rel="icon" href="/favicon.png">
 <link rel="stylesheet" href="/style.css">
 <style>
-  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-  select, input { max-width: 100%; min-width: 0; }
-  p { line-height: 2; }
+main{max-width:920px}
+.card{border:1px solid #8884;border-radius:14px;padding:16px;margin:14px 0;background:#8881}
+.card h2{margin:0 0 10px;font-size:1.05rem}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.slot{display:flex;flex-direction:column;gap:6px;align-items:center;min-width:0}
+.pic{width:76px;height:76px;object-fit:cover;border-radius:12px;background:#8883}
+select,input[type=number]{max-width:100%;min-width:0;width:100%;padding:6px;border-radius:8px}
+.row{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px;margin:8px 0}
+.row label{font-size:.8rem}
+.list{display:flex;flex-wrap:wrap;gap:6px;max-height:260px;overflow:auto}
+.chip{width:84px;font-size:.7rem;text-align:center;line-height:1.2;cursor:pointer}
+.chip input{display:none}.chip input:not(:checked)~*{opacity:.25;filter:grayscale(1)}
+button{padding:9px 18px;border-radius:999px;cursor:pointer;margin:4px 4px 0 0}
+#go{background:#d6589a;color:#fff;border:0}
+code{word-break:break-all}
 </style>
 </head>
 <body>
@@ -19,17 +31,21 @@
   <p>Battle engine: <a href="https://github.com/senjyou/Izanami-Lab">Izanami Lab</a> (MIT).
   Your capture file stays in your browser.</p>
   <p>Capture your account in PowerShell:<br><code>iwr -useb https://farfalladb.pages.dev/capture.ps1 | iex</code></p>
-  <p><label>roster_capture.json <input type="file" id="file" accept=".json" disabled></label></p>
-  <p id="status">Loading the engine…</p>
+  <div class="card"><h2>Your account</h2>
+    <label>roster_capture.json (optional) <input type="file" id="file" accept=".json" disabled></label>
+    <p id="status">Loading the engine…</p></div>
   <div id="form" hidden>
-    <p>Front row, then back row (left to right):</p>
-    <div class="grid" id="slots"></div>
-    <p><label>Enemy <select id="enemy"></select></label></p>
-    <p>Memories (optional):</p>
-    <div class="grid" id="mems"></div>
-    <p><label>Runs <input type="number" id="runs" value="20" min="1" max="500"></label></p>
-    <p><button id="go">Simulate</button> <button id="find">Find a strong team</button> <button id="stop" hidden>Stop</button></p>
-    <p><small>The search starts from the team above, keeps your memories fixed and tries swaps until nothing improves. It can take several minutes.</small></p>
+    <details class="card"><summary>Add or edit a character</summary>
+      <select id="addId"></select><div class="row" id="addStats"></div><button id="add">Save character</button></details>
+    <details class="card"><summary>Academy levels and maze type gear</summary>
+      <div class="row" id="school"></div><div class="row" id="gear"></div></details>
+    <details class="card"><summary>Characters in use (tap to exclude)</summary><div class="list" id="roster"></div></details>
+    <details class="card"><summary>Memories you own (tap to add or exclude)</summary><div class="list" id="cards"></div></details>
+    <div class="card"><h2>Enemy</h2><div class="slot"><img class="pic" id="enemyPic" alt=""><select id="enemy"></select></div></div>
+    <div class="card"><h2>Team (front row, then back row)</h2><div class="grid" id="slots"></div></div>
+    <div class="card"><h2>Memories</h2><div class="grid" id="mems"></div></div>
+    <div class="card"><label>Runs <input type="number" id="runs" value="20" min="1" max="500"></label>
+      <button id="go">Simulate</button><button id="find">Find a strong team</button><button id="stop" hidden>Stop</button></div>
   </div>
   <p id="out"></p>
 </main>
@@ -42,38 +58,121 @@ const english = Object.fromEntries(D.c.map(c => [squash(c.jp.name), c.en.name]))
 let capture = '', owned = [];
 const byId = Object.fromEntries(D.c.map(c => [c.id, c]));
 
+const STATS = [['level','Level',1,400],['rarity','Rarity',1,15],['bond','Bond',1,100],['skill','Skill level',1,15],['tier','Gear module tier',1,10],['mod','Module level',1,55]];
+const SCHOOL = ['physical','en','agility','fire','water','wind','earth','light','dark'];
+let saved = { chars: {}, school: {}, equipment: {}, memories: [] };
+try { saved = { ...saved, ...JSON.parse(localStorage.getItem('sim-manual')) }; } catch {}
+const keep = () => { try { localStorage.setItem('sim-manual', JSON.stringify(saved)); } catch {} };
+let fromFile = [], fileMems = [], enemies = [];
+const off = new Set(), offMem = new Set();
+const unit = id => `/wiki/img/units/${id}.png`;
+const art = m => `/wiki/img/memoria/small/${m.art}.png`;
+const label = c => `${c.en.name} (${c.en.title})`;
+const memName = m => `${m.en || m.name} (${m.rarity.toUpperCase()})`;
+const show = (img, src) => { img.style.visibility = src ? '' : 'hidden'; if (src) img.src = src; };
+
+function numbers(host, list) {
+  for (const [key, text, min, max, value] of list) {
+    const l = document.createElement('label'), i = document.createElement('input');
+    Object.assign(i, { type: 'number', min, max, value: value ?? max, id: `${host}-${key}` });
+    l.append(text, i); $(host).append(l);
+  }
+}
+const read = i => Math.min(Number(i.max), Math.max(Number(i.min), Math.round(Number(i.value) || 0)));
+numbers('addStats', STATS);
+numbers('school', SCHOOL.map(k => [k, `Academy: ${k}`, 1, 999, saved.school[k] ?? 1]));
+numbers('gear', [1, 2, 3].flatMap(t => ['hp', 'attack', 'defense'].map(s => [`${t}${s}`, `${['Physical','Energy','Agility'][t-1]} ${s}`, 0, 9999999, saved.equipment[t]?.[s] ?? 0])));
+
+function slot(host) {
+  const d = document.createElement('div'), i = document.createElement('img'), s = document.createElement('select');
+  d.className = 'slot'; i.className = 'pic'; i.alt = ''; show(i);
+  s.onchange = paint; d.append(i, s); $(host).append(d);
+}
+for (let i = 0; i < 6; i++) { slot('slots'); slot('mems'); }
+const picks = host => [...$(host).querySelectorAll('select')];
+const cardById = Object.fromEntries(D.m.map(m => [m.id, m]));
+function paint() {
+  for (const s of picks('slots')) show(s.previousSibling, byId[s.value] && unit(s.value));
+  for (const s of picks('mems')) show(s.previousSibling, cardById[s.value] && art(cardById[s.value]));
+  const e = enemies.find(x => x.id == $('enemy').value);
+  const c = e && (D.c.find(c => squash(c.jp.name) === squash(e.name) && c.id % 10000 === e.id % 10000) || D.c.find(c => squash(c.jp.name) === squash(e.name)));
+  show($('enemyPic'), c && unit(c.id));
+}
+function chip(host, src, text, on, toggle) {
+  const l = document.createElement('label'), i = document.createElement('input'), p = document.createElement('img'), t = document.createElement('div');
+  l.className = 'chip'; i.type = 'checkbox'; i.checked = on; p.className = 'pic'; p.loading = 'lazy'; p.src = src; p.alt = ''; t.textContent = text;
+  i.onchange = () => { toggle(i.checked); refresh(); };
+  l.append(i, p, t); $(host).append(l);
+}
+function fill(host, options) {
+  for (const s of picks(host)) {
+    const old = s.value;
+    s.replaceChildren(new Option('(empty)', 0), ...options.map(o => new Option(...o)));
+    s.value = options.some(o => o[1] == old) ? old : 0;
+  }
+}
+function refresh() {
+  const all = [...new Set([...fromFile, ...Object.keys(saved.chars).map(Number)])].filter(id => byId[id]);
+  owned = all.filter(id => !off.has(id));
+  $('roster').replaceChildren();
+  for (const id of all) chip('roster', unit(id), label(byId[id]), !off.has(id), on => on ? off.delete(id) : off.add(id));
+  fill('slots', owned.map(id => [label(byId[id]), id]));
+  const have = new Set([...fileMems, ...saved.memories]);
+  const usable = id => have.has(id) && !offMem.has(id);
+  const box = $('cards').scrollTop;
+  $('cards').replaceChildren();
+  for (const m of D.m) chip('cards', art(m), memName(m), usable(m.id), on => {
+    if (on) { offMem.delete(m.id); if (!have.has(m.id)) saved.memories.push(m.id); }
+    else { offMem.add(m.id); saved.memories = saved.memories.filter(x => x !== m.id); }
+    keep();
+  });
+  $('cards').scrollTop = box;
+  fill('mems', D.m.filter(m => usable(m.id)).map(m => [memName(m), m.id]));
+  paint();
+}
+function profile() {
+  const school = Object.fromEntries(SCHOOL.map(k => [`${k}_level`, read($(`school-${k}`))]));
+  const equipment = Object.fromEntries([1, 2, 3].map(t => [t, Object.fromEntries(['hp','attack','defense'].map(s => [s, read($(`gear-${t}${s}`))]))]));
+  return JSON.stringify({ chars: saved.chars, school, equipment });
+}
+function sync() {
+  worker.postMessage({ type: 'apply', payload: profile() });
+  pool.splice(0).forEach(w => w.worker.terminate());
+}
+for (const host of ['school', 'gear']) $(host).onchange = () => {
+  for (const k of SCHOOL) saved.school[k] = read($(`school-${k}`));
+  saved.equipment = JSON.parse(profile()).equipment; keep(); sync();
+};
+$('addId').replaceChildren(...D.c.map(c => new Option(label(c), c.id)).sort((a, b) => a.text.localeCompare(b.text)));
+$('add').onclick = () => {
+  const id = Number($('addId').value);
+  saved.chars[id] = { skills: byId[id].skills, ...Object.fromEntries(STATS.map(([k]) => [k, read($(`addStats-${k}`))])) };
+  off.delete(id); keep(); sync(); refresh();
+  $('status').textContent = `Saved ${label(byId[id])}.`;
+};
+$('enemy').onchange = paint;
+
 worker.postMessage({ type: 'options', payload: '' });
 worker.onerror = () => { $('status').textContent = 'The engine failed to load. Reload the page to try again.'; };
 worker.onmessage = ({ data: { type, result } }) => {
   $('go').disabled = false;
   if (type === 'error') { $('status').textContent = 'Error: ' + result.trim().split('\n').pop(); return; }
   if (type === 'options') {
-    $('file').disabled = false;
-    $('status').textContent = 'Engine ready. Choose your roster_capture.json.';
-    if (!result.chars.length) return;
-    owned = result.chars.filter(id => byId[id]);
-    const chars = result.chars.map(id => [byId[id] ? byId[id].en.name + ' (' + byId[id].en.title + ')' : String(id), id]).sort((a, b) => a[0].localeCompare(b[0]));
-    for (const box of $('slots').children) box.replaceChildren(new Option('(empty)', 0), ...chars.map(c => new Option(...c)));
-    worker.postMessage({ type: 'known_memories', payload: JSON.stringify(D.m.map(m => m.id)) });
-    $('enemy').replaceChildren(...result.enemies.map(e => {
-      const [name, ...rest] = e.name.split(' - ');
-      return new Option(`${english[squash(name)] || name} - ${rest.join(' - ')}`, e.id);
-    }));
-    $('form').hidden = false;
-    const school = result.school ? ' Academy levels, gear and modules read from the capture.' : ' No academy levels found in the capture.';
-    $('status').textContent = `${chars.length} characters loaded.${school}`;
-  } else if (type === 'known_memories') {
-    const known = new Set(result);
-    const cards = D.m.filter(m => known.has(m.id)).map(m => [`${m.en || m.name} (${m.rarity.toUpperCase()})`, m.id]);
-    for (const box of $('mems').children) box.replaceChildren(new Option('(none)', 0), ...cards.map(c => new Option(...c)));
-  } else {
+    $('file').disabled = false; $('form').hidden = false;
+    fromFile = result.chars; fileMems = result.memories || []; enemies = result.enemies; offMem.clear(); off.clear();
+    // a freshly loaded capture supplies its own academy and gear values
+    for (const [k, v] of Object.entries(result.school || {})) { const i = $(`school-${k.replace('_level', '')}`); if (i) i.value = v; }
+    for (const [t, v] of Object.entries(result.equipment || {})) for (const s in v) $(`gear-${t}${s}`).value = v[s];
+    $('enemy').replaceChildren(...enemies.map(e => new Option(`${byAttr[e.attr] || ''} ${english[squash(e.name)] || e.name} - ${e.title.split('：')[0]} ${e.title.split(' ').pop()}`, e.id)).reverse());
+    sync(); refresh();
+    $('status').textContent = fromFile.length ? `${fromFile.length} characters and ${fileMems.length} memories loaded.` : 'Ready. Load a capture or add characters by hand.';
+  } else if (type === 'run') {
     const n = x => Math.round(x).toLocaleString();
     $('status').textContent = 'Done.';
     $('out').innerHTML = `<b>Average score ${n(result.avg)}</b><br>Lowest ${n(result.min)}, highest ${n(result.max)}<br>Average stages cleared ${result.stage.toFixed(2)}, best ${result.best}<br>${result.runs} runs`;
   }
 };
-
-for (const id of ['slots', 'mems']) for (let i = 0; i < 6; i++) $(id).append(document.createElement('select'));
+const byAttr = { 1: 'Aggressive', 2: 'Smart', 3: 'Shy', 4: 'Cute' };
 
 $('file').onchange = async e => {
   if (!e.target.files[0]) return;
@@ -83,17 +182,12 @@ $('file').onchange = async e => {
 };
 
 $('go').onclick = () => {
-  const slots = [...$('slots').children].map(s => Number(s.value) || 0);
+  const slots = picks('slots').map(s => Number(s.value) || 0);
   const team = slots.filter(Boolean);
-  if (!team.length || new Set(team).size !== team.length) {
-    $('status').textContent = 'Pick at least one character, each only once.';
-    return;
-  }
-  const memories = [...new Set([...$('mems').children].map(s => Number(s.value)).filter(Boolean))];
-  const clamp = (id, max) => Math.min(max, Math.max(1, Math.round(Number($(id).value) || 1)));
-  $('go').disabled = true;
-  $('status').textContent = 'Simulating…';
-  worker.postMessage({ type: 'run', payload: JSON.stringify({ slots, memories, enemy: $('enemy').value, runs: clamp('runs', 500) }) });
+  if (!team.length || new Set(team).size !== team.length) { $('status').textContent = 'Pick at least one character, each only once.'; return; }
+  const memories = [...new Set(picks('mems').map(s => Number(s.value)).filter(Boolean))];
+  $('go').disabled = true; $('status').textContent = 'Simulating…';
+  worker.postMessage({ type: 'run', payload: JSON.stringify({ slots, memories, enemy: $('enemy').value, runs: Math.min(500, Math.max(1, Number($('runs').value) || 1)) }) });
 };
 
 // several engines side by side, each with its own copy of the capture
@@ -111,7 +205,7 @@ function engine() {
     w.waiting.delete(data.id);
     data.type === 'error' ? job.reject(new Error(data.result)) : job.resolve(data.result);
   };
-  w.ready = call(w, 'options', capture);
+  w.ready = call(w, 'options', capture).then(() => call(w, 'apply', profile()));
   return w;
 }
 
@@ -140,8 +234,8 @@ const allowed = team => {
 
 async function search() {
   const enemy = $('enemy').value;
-  const memories = [...new Set([...$('mems').children].map(s => Number(s.value)).filter(Boolean))];
-  let team = [...$('slots').children].map(s => Number(s.value) || 0);
+  const memories = [...new Set(picks('mems').map(s => Number(s.value)).filter(Boolean))];
+  let team = picks('slots').map(s => Number(s.value) || 0);
   if (!allowed(team)) team = [0, 0, 0, 0, 0, 0];
   for (let i = 0; i < 6; i++) {
     if (!team[i]) team[i] = owned.find(id => allowed([...team, id])) || 0;
@@ -172,7 +266,7 @@ async function search() {
       }
     }
   }
-  [...$('slots').children].forEach((box, i) => { box.value = team[i]; });
+  picks('slots').forEach((box, i) => { box.value = team[i]; }); paint();
   if (stopped) { $('status').textContent = 'Stopped. The best team so far is filled in above.'; return; }
   const [check] = await scoreAll([team], memories, enemy, 30, 1000, 'Checking the result');
   $('out').innerHTML = `<b>Suggested team, average ${Math.round(check).toLocaleString()} over 30 new runs</b><br>${describe(team)}`;
