@@ -18,7 +18,10 @@ input,select{padding:6px;border-radius:8px;width:100%;min-width:0;box-sizing:bor
 .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .slot{display:flex;flex-direction:column;gap:6px;align-items:center}
 button{padding:8px 16px;border-radius:999px;cursor:pointer;margin:4px 4px 0 0}
-button[aria-pressed=true]{outline:2px solid #d6589a}
+#attrs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;margin-bottom:12px}
+#attrs button{margin:0;padding:2px;border-radius:50%;line-height:0}
+#attrs button[data-a="0"]{padding:6px 14px;border-radius:18px;line-height:normal}
+#attrs .ic{width:32px;height:32px}
 #go,#find{background:#d6589a;color:#fff;border:0}
 </style></head><body><main>
 <p><a href="/characters">← Back to FarfallaDB</a></p><h1>Exercise Simulator</h1>
@@ -169,7 +172,7 @@ for (const host of ['school','gear']) $(host).onchange = () => {
   for (const k of SCHOOL) saved.school[k] = clamp($(`school-${k}`));
   saved.equipment = JSON.parse(profile()).equipment; keep(); sync();
 };
-$('attrs').innerHTML = [0,1,2,3,4].map(n => `<button data-a="${n}" aria-pressed="${!n}">${n ? ico('attribute', n) : 'All'}</button>`).join('');
+$('attrs').innerHTML = [0,1,2,3,4,5,6].map(n => `<button title="${Object.keys(ATTR)[n - 1] || 'All'}" data-a="${n}" aria-pressed="${!n}">${n ? ico('attribute', n) : 'All'}</button>`).join('');
 $('attrs').onclick = e => {
   const b = e.target.closest('button'); if (!b) return;
   attr = Number(b.dataset.a);
