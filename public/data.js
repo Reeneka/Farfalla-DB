@@ -5941,7 +5941,7 @@ const D = {
         "birth": "Nova Ceres",
         "fav": "Handmade things"
       },
-      "date": null,
+      "date": "2027-01-01",
       "ja": "ドロテア・カークランド 正月遊びのご令嬢",
       "ups": [
         [
