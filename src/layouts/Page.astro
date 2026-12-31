@@ -1,4 +1,6 @@
 ---
+// Changes on every deploy, so browsers fetch the new files.
+const v = process.env.CF_PAGES_COMMIT_SHA || Date.now();
 const { title = 'FarfallaDB', desc = 'lazy muv-luv girls garden database', path = '/', image = '/wiki/img/memoria/small/117301.png' } = Astro.props;
 const site = 'https://farfalladb.pages.dev';
 const url = site + path;
@@ -20,7 +22,7 @@ const embed = JSON.stringify({ component: { type: 17, components: [
   <meta property="og:description" content={desc}>
   <meta property="og:image" content={site + image}>
   <meta property="og:url" content={url}>
-  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href={`/style.css?v=${v}`}>
   <script is:inline id="discord:component-embed" type="application/json" set:html={embed}></script>
 </head>
 <body>
@@ -39,9 +41,9 @@ const embed = JSON.stringify({ component: { type: 17, components: [
 
   <button id="top" type="button" aria-label="Go to top" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })">&#8593; Top</button>
 
-  <script is:inline src="/data.js"></script>
-<script is:inline src="/priority.js"></script>
-<script is:inline src="/extra.js"></script>
-<script is:inline src="/app.js"></script>
+  <script is:inline src={`/data.js?v=${v}`}></script>
+<script is:inline src={`/priority.js?v=${v}`}></script>
+<script is:inline src={`/extra.js?v=${v}`}></script>
+<script is:inline src={`/app.js?v=${v}`}></script>
 </body>
 </html>
