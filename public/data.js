@@ -5924,7 +5924,7 @@ const D = {
         5026,
         98149
       ],
-      "skills": [110097, 120205, 120204, 130215, 130217],
+      "skills": [110097, 120204, 120205, 130214, 130215],
       "jp": {
         "name": "ドロテア・カークランド",
         "title": "正月遊びのご令嬢",
@@ -5935,7 +5935,7 @@ const D = {
       },
       "en": {
         "name": "Dorothea Kirkland",
-        "title": "The Heiress at New Year's Play",
+        "title": "Lady of the New Year's Festivities",
         "desc": "Leader of Pyxis Ma Soeur. The only daughter of the prestigious Kirkland ducal family. A true noble who values her duty as someone meant to stand above others, and carries herself so as to earn everyone's respect. She and her maid Lucie have been close friends since childhood, and she thinks of Lucie like an older sister.",
         "hobby": "Watching sports",
         "birth": "Nova Ceres",
@@ -6110,7 +6110,7 @@ const D = {
         5308,
         96141
       ],
-      "skills": [110098, 120206, 120207, 130214, 130216],
+      "skills": [110098, 120206, 120207, 130216, 130217],
       "jp": {
         "name": "クラウディア・ヴァーグナー",
         "title": "年越す融和の架け橋",
@@ -49553,7 +49553,7 @@ const D = {
       "masterdata"
     ],
     "120207": [
-      "New Spring Flash",
+      "A Glimpse of Spring's Arrival",
       "Active",
       1,
       [
