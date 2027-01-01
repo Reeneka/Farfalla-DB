@@ -424,34 +424,29 @@ function stopClock() { clearInterval(clock); $('time').textContent = `Took ${mms
 $('engines').value = saved.engines || (navigator.deviceMemory <= 4 ? 2 : 3);
 $('engines').onchange = () => { saved.engines = Number($('engines').value); keep(); };
 
-// one team per element from its highest combat power characters; hand-added ones have none, so level and rarity decide
-function elementTeams() {
+// the team is built around the highest combat power character of the element that beats this boss;
+// hand-added characters have no power value, so level and rarity decide for them
+let lead = 0;
+function leadTeam() {
+  const boss = enemies.find(x => x.id == $('enemy').value);
+  const strong = { 1: 2, 2: 4, 3: 1, 4: 3, 5: 6, 6: 5 }[boss?.attr];
   const strength = id => { const c = current(id); return [power[id] || 0, c.level, c.rarity]; };
   const ranked = [...owned].sort((a, b) => { const x = strength(a), y = strength(b); return y[0] - x[0] || y[1] - x[1] || y[2] - x[2]; });
-  return Object.values(ATTR).map(element => {
-    let team = [0, 0, 0, 0, 0, 0];
-    for (const id of ranked) {
-      const c = byId[id];
-      if (ATTR[c.attr] !== element && ATTR[c.attr2] !== element) continue;
-      const order = c.pos === 'Back' ? [3, 4, 5, 0, 1, 2] : [0, 1, 2, 3, 4, 5];
-      const next = team.with(order.find(i => !team[i]), id);
-      if (allowed(next)) team = next;
-    }
-    return team;
-  }).filter(team => team.some(Boolean));
+  lead = ranked.find(id => ATTR[byId[id].attr] === strong || ATTR[byId[id].attr2] === strong) || 0;
+  let team = [0, 0, 0, 0, 0, 0];
+  for (const id of [lead, ...ranked].filter(Boolean)) {
+    const order = byId[id].pos === 'Back' ? [3, 4, 5, 0, 1, 2] : [0, 1, 2, 3, 4, 5];
+    const next = team.with(order.find(i => !team[i]), id);
+    if (!team.includes(id) && allowed(next)) team = next;
+  }
+  return team;
 }
 
 let mode = 'chars';
 async function findTeam() {
   const boxes = picks('mems');
-  let start = picks('slots').map(s => Number(s.value) || 0);
-  const teams = mode === 'chars' ? elementTeams() : [];
-  if (teams.length) {
-    later = 2 * roundCost() + 30;
-    const held = [...new Set(boxes.map(b => Number(b.value)).filter(Boolean))];
-    const scores = await scoreAll(teams, held, $('enemy').value, FINAL, 0, 'Comparing element teams');
-    start = teams[scores.indexOf(Math.max(...scores))];
-  }
+  lead = 0;
+  const start = mode === 'chars' ? leadTeam() : picks('slots').map(s => Number(s.value) || 0);
   const result = stopped ? null : await search(start, 0, 0);
   if (!result) { $('status').textContent = 'Stopped. The best team so far is filled in above.'; return; }
   const { team, memories, check, enemy } = result;
@@ -479,6 +474,7 @@ async function search(start, after, afterExtra) {
     for (let slot = 0; slot <= 6 && !stopped; slot++) {
       // slots 0-5 try every bench character; step 6 tries every position swap
       const tries = [];
+      if (slot < 6 && lead && team[slot] === lead) continue;
       if (slot < 6) {
         for (const id of owned) {
           const t = team.with(slot, id);
