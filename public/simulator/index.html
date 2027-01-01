@@ -26,9 +26,12 @@ button{padding:8px 16px;border-radius:999px;cursor:pointer;margin:4px 4px 0 0}
 #attrs button{margin:0;padding:2px;border-radius:50%;line-height:0}
 #attrs button[data-a="0"]{padding:6px 14px;border-radius:18px;line-height:normal}
 #attrs .ic{width:32px;height:32px}
-.engines{display:block;margin-top:12px}.engines select{display:block;margin-top:4px}.note{font-size:.8rem;opacity:.75}
+.engines{display:block;margin-top:12px}.engines select{display:block;margin-top:4px}
 .bar{margin:8px 0;font-size:.8rem}.bar i{display:block;height:10px;margin-top:3px;border-radius:5px;background:#d6589a;min-width:2px}.bar.down i{background:#888}
-#go,#find{background:#d6589a;color:#fff;border:0}
+#go,#find,#findm{background:#d6589a;color:#fff;border:0}
+#stop{background:#d64545;color:#fff;border:0}
+#left{align-self:stretch}#ups{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto;box-sizing:border-box}#ups:empty{display:none}
+@media(max-width:900px){#left{display:contents}#ups{order:1;position:static;max-height:none}}
 .parts { font-size: 12px; opacity: .8; margin: 0 0 12px 12px; }
 </style></head><body><main>
 <p><a href="/characters">← Back to FarfallaDB</a></p><h1>Exercise Simulator</h1>
@@ -50,20 +53,20 @@ Also check the code on GitHub so you know what it is actually trying to do <a hr
 </details>
 <div class="card"><label>roster_capture.json (optional) <input type="file" id="file" accept=".json" disabled></label><button id="forget" hidden>Forget saved file</button><div id="status">Loading the engine…</div></div>
 <div id="form" class="cols" hidden>
-<section>
+<section id="left">
  <details class="card" open><summary>Characters</summary><div id="attrs"></div><input id="q" placeholder="Search"><div class="list" id="roster"></div></details>
  <details class="card" id="editor" open hidden></details>
- <details class="card"><summary>Memories (Tap to Include or Exclude)</summary><input id="mq" placeholder="Search memories"><div class="list" id="cards"></div></details>
- <details class="card"><summary>Academy Levels and Maze Type Gear Stats</summary><div class="row" id="school"></div><div class="row" id="gear"></div></details>
+ <details class="card" id="memsbox"><summary>Memories (Tap to Include or Exclude)</summary><input id="mq" placeholder="Search memories"><div class="list" id="cards"></div></details>
+ <details class="card" id="gearbox"><summary>Academy Levels and Maze Type Gear Stats</summary><div class="row" id="school"></div><div class="row" id="gear"></div></details>
+ <div class="card" id="ups"></div>
 </section>
 <section>
  <div class="card"><h2>Exercise Boss</h2><div class="slot"><img class="pic" id="enemyPic" alt=""><select id="enemy"></select><div id="boss"></div></div></div>
- <div class="card"><h2>Team</h2><div class="grid3" id="slots"></div></div>
- <div class="card"><h2>Memories</h2><div class="grid3" id="mems"></div></div>
- <div class="card"><label>Runs <input type="number" id="runs" value="20" min="1" max="500"></label><button id="go">Simulate</button><button id="find">Find Characters</button> <button id="findm">Find Memories</button><button id="up" hidden>Which upgrades help?</button><button id="stop" hidden>Stop</button>
+ <div class="card"><h2>Team</h2><div class="grid3" id="slots"></div><button id="clearSlots">Empty characters</button></div>
+ <div class="card"><h2>Memories</h2><div class="grid3" id="mems"></div><button id="clearMems">Empty memories</button></div>
+ <div class="card"><label>Runs <input type="number" id="runs" value="20" min="1" max="500"></label><button id="go">Simulate</button><button id="find">Find Characters</button><button id="findm">Find Memories</button><button id="stop" hidden>Stop</button><button id="up" hidden>Which upgrades help?</button><button id="clearAll">Empty all</button>
   <label class="engines">Engines for team search and upgrades (more is faster but uses more RAM)<select id="engines"><option>1</option><option>2</option><option>3</option><option>4</option><option>6</option></select></label>
-  <p class="note">With 6 engines, 51 characters and 55 memories, finding a team for an Evi (Cute) fight took about 17 minutes, and working out which upgrades raise the score took about 6 minutes.</p>
-  <p id="time"></p><p id="out"></p><div id="ups"></div></div>
+  <p id="time"></p><p id="out"></p></div>
 </section></div></main>
 <script src="/data.js"></script>
 <script>
@@ -87,7 +90,7 @@ const VALUES = { 1: BASE, 2: BASE, 3: BASE,
 let saved = { chars: {}, school: {}, equipment: {}, memories: [], best: {} };
 try { saved = { ...saved, ...JSON.parse(localStorage.getItem('sim-manual2')) }; } catch {}
 const keep = () => { saved.off = [...off]; saved.offMem = [...offMem]; try { localStorage.setItem('sim-manual2', JSON.stringify(saved)); } catch {} };
-let capture = '', owned = [], detail = {}, fileMems = [], enemies = [], editing = 0, attr = 0;
+let capture = '', owned = [], detail = {}, fileMems = [], power = {}, enemies = [], editing = 0, attr = 0;
 const off = new Set(saved.off), offMem = new Set(saved.offMem);
 // the capture can be too big for localStorage, so it lives in IndexedDB
 function store(action, ...args) {
@@ -109,6 +112,7 @@ const art = m => `/wiki/img/memoria/small/${m.art}.png`;
 const ico = (k, n) => `<img class="ic" src="/wiki/img/icons/${k}-${n}.png" alt="">`;
 const label = c => `${c.en.name} (${c.en.title})`;
 const memName = m => `${m.en || m.name} (${m.rarity.toUpperCase()})`;
+const fold = () => ['editor', 'memsbox', 'gearbox'].forEach(id => $(id).open = false);
 const picks = host => [...$(host).querySelectorAll('select')];
 const show = (img, src) => { img.style.visibility = src ? '' : 'hidden'; if (src) img.src = src; };
 const have = id => detail[id] || saved.chars[id];
@@ -225,6 +229,7 @@ function edit(id) {
     return `<select class="fx" data-g="${g}"><option value="">(no line)</option>${opts.join('')}${odd}</select>`;
   }).join('');
   $('editor').hidden = false;
+  $('editor').open = true;
   $('editor').innerHTML = `<summary></summary><div class="row">${num('e-level','Level',cur.level,1,999)}${num('e-rarity',`Rarity ${ico('rarity', cur.rarity)}`,cur.rarity,1,maxRarity)}${num('e-bond','Bond',cur.bond,1,40)}</div>
     <div class="row">${c.skills.map(s => num(`e-s${s}`, `${D.s[s]?.[1] || ''}: ${D.s[s]?.[0] || s}`, Math.min(cur.skills[s] ?? 1, skillCap(s, cur.rarity)), 1, skillCap(s, cur.rarity))).join('')}</div>
     <div class="grid3">${['HP','Attack','Defense'].map((n, g) => `<div><b>${n} module</b><div class="row">${num(`e-t${g}`,'Tier',cur.tiers[g],1,10)}${num(`e-m${g}`,'Level',cur.mods[g],1,55)}</div>${lines(g)}</div>`).join('')}</div>
@@ -288,7 +293,7 @@ worker.onmessage = ({ data: { type, result } }) => {
   if (type === 'error') { $('status').textContent = 'Error: ' + result.trim().split('\n').pop(); return; }
   if (type === 'options') {
     $('file').disabled = false; $('form').hidden = false;
-    detail = result.detail || {}; fileMems = result.memories || []; $('editor').hidden = true;
+    detail = result.detail || {}; fileMems = result.memories || []; power = result.power || {}; $('editor').hidden = true;
     for (const [k, v] of Object.entries(result.school || {})) { const i = $(`school-${k.replace('_level','')}`); if (i) i.value = v; }
     for (const [t, v] of Object.entries(result.equipment || {})) for (const s in v) $(`gear-${t}${s}`).value = v[s];
     enemies = ROTATION.map(id => result.enemies.find(e => e.id === id)).filter(Boolean);
@@ -304,6 +309,7 @@ worker.onmessage = ({ data: { type, result } }) => {
     }
   } else if (type === 'run') {
     $('status').textContent = 'Done.';
+    fold();
     $('up').hidden = false; $('ups').innerHTML = '';
     $('out').innerHTML = `${scoreText(result, ran)}<br>Lowest ${fmt(result.min)}<br>Average stages cleared ${result.stage.toFixed(2)}, most ${result.best}<br>${result.runs} runs`;
   }
@@ -418,42 +424,35 @@ function stopClock() { clearInterval(clock); $('time').textContent = `Took ${mms
 $('engines').value = saved.engines || (navigator.deviceMemory <= 4 ? 2 : 3);
 $('engines').onchange = () => { saved.engines = Number($('engines').value); keep(); };
 
-// a second starting point: your best-built characters of the attribute that beats this boss
-function counterTeam() {
-  const boss = enemies.find(x => x.id == $('enemy').value);
-  const strong = { 1: 2, 2: 4, 3: 1, 4: 3, 5: 6, 6: 5 }[boss?.attr];
-  const built = id => { const c = current(id); return [c.level, c.rarity, Object.values(c.skills).reduce((a, b) => a + b, 0) + c.mods.reduce((a, b) => a + b, 0)]; };
-  const best = owned.filter(id => ATTR[byId[id].attr] === strong)
-    .sort((a, b) => { const x = built(a), y = built(b); return y[0] - x[0] || y[1] - x[1] || y[2] - x[2]; });
-  let team = [0, 0, 0, 0, 0, 0];
-  for (const id of best) {
-    const order = byId[id].pos === 'Back' ? [3, 4, 5, 0, 1, 2] : [0, 1, 2, 3, 4, 5];
-    const next = team.with(order.find(i => !team[i]), id);
-    if (allowed(next)) team = next;
-  }
-  return team.some(Boolean) ? team : null;
+// one team per element from its highest combat power characters; hand-added ones have none, so level and rarity decide
+function elementTeams() {
+  const strength = id => { const c = current(id); return [power[id] || 0, c.level, c.rarity]; };
+  const ranked = [...owned].sort((a, b) => { const x = strength(a), y = strength(b); return y[0] - x[0] || y[1] - x[1] || y[2] - x[2]; });
+  return Object.values(ATTR).map(element => {
+    let team = [0, 0, 0, 0, 0, 0];
+    for (const id of ranked) {
+      const c = byId[id];
+      if (ATTR[c.attr] !== element && ATTR[c.attr2] !== element) continue;
+      const order = c.pos === 'Back' ? [3, 4, 5, 0, 1, 2] : [0, 1, 2, 3, 4, 5];
+      const next = team.with(order.find(i => !team[i]), id);
+      if (allowed(next)) team = next;
+    }
+    return team;
+  }).filter(team => team.some(Boolean));
 }
 
 let mode = 'chars';
 async function findTeam() {
-  const boxes = picks('mems'), mine = boxes.map(b => b.value);
-  const second = mode === 'chars' && counterTeam();
-  tag = second ? 'Search 1 of 2. ' : '';
-  const after = second ? 2 * roundCost() + FINAL + 30 : 0, afterExtra = second ? 2 * roundCost() : 0;
-  let result = await search(picks('slots').map(s => Number(s.value) || 0), after, afterExtra);
-  const fill = r => {
-    picks('slots').forEach((box, i) => { box.value = r.team[i]; });
-    boxes.forEach((box, i) => { box.value = r.boxes[i]; });
-    paint();
-  };
-  if (second && !stopped) {
-    boxes.forEach((box, i) => { box.value = mine[i]; });
-    tag = 'Search 2 of 2. ';
-    const other = await search(second, 0, 0);
-    if (other && (!result || other.check.avg > result.check.avg)) result = other;
-    if (result) fill(result);
+  const boxes = picks('mems');
+  let start = picks('slots').map(s => Number(s.value) || 0);
+  const teams = mode === 'chars' ? elementTeams() : [];
+  if (teams.length) {
+    later = 2 * roundCost() + 30;
+    const held = [...new Set(boxes.map(b => Number(b.value)).filter(Boolean))];
+    const scores = await scoreAll(teams, held, $('enemy').value, FINAL, 0, 'Comparing element teams');
+    start = teams[scores.indexOf(Math.max(...scores))];
   }
-  tag = '';
+  const result = stopped ? null : await search(start, 0, 0);
   if (!result) { $('status').textContent = 'Stopped. The best team so far is filled in above.'; return; }
   const { team, memories, check, enemy } = result;
   $('out').innerHTML = `<b>Suggested team, over 30 new runs</b><br>${scoreText(check, enemy)}<br>${describe(team)}<br>Memories: ${memories.map(id => memName(cardById[id])).join(', ') || 'none ticked in your Memories list'}`;
@@ -716,13 +715,14 @@ function engines() {
 }
 async function busy(job) {
   stopped = false;
-  const off = ['find', 'findm', 'go', 'file', 'up'];
+  const off = ['find', 'findm', 'go', 'file', 'up', 'clearSlots', 'clearMems', 'clearAll'];
   off.forEach(id => $(id).disabled = true);
   $('stop').hidden = false;
   startClock();
   try {
     engines();
     await job();
+    fold();
   } catch (err) {
     $('status').textContent = 'Error: ' + err.message.trim().split('\n').pop();
     // an engine may be left with a trial upgrade applied
@@ -740,6 +740,10 @@ $('findm').onclick = () => {
   if (!picks('slots').some(s => Number(s.value))) { $('status').textContent = 'Put your characters in the team first.'; return; }
   mode = 'mems'; $('ups').innerHTML = ''; return busy(findTeam);
 };
+const empty = (...hosts) => { for (const host of hosts) picks(host).forEach(s => { s.value = 0; }); paint(); };
+$('clearSlots').onclick = () => empty('slots');
+$('clearMems').onclick = () => empty('mems');
+$('clearAll').onclick = () => empty('slots', 'mems');
 $('stop').onclick = () => { stopped = true; $('status').textContent = 'Stopping…'; };
 </script>
 </body>
