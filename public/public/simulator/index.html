@@ -1,0 +1,750 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exercise Simulator | FarfallaDB</title><link rel="icon" href="/favicon.png"><link rel="stylesheet" href="/style.css">
+<style>
+main{max-width:none;margin:0;padding:12px 24px}
+.cols{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:900px){.cols{grid-template-columns:1fr}}
+.card{border:1px solid #8884;border-radius:12px;padding:14px;margin:0 0 14px;background:#8881}
+h2{margin:0 0 10px;font-size:1.1rem}
+input,select{padding:6px;border-radius:8px;width:100%;min-width:0;box-sizing:border-box}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:6px;max-height:420px;overflow:auto;margin-top:8px}
+.tile{position:relative;text-align:center;font-size:.7rem;cursor:pointer;padding:3px;border:2px solid transparent;border-radius:10px}
+.tile.sel{border-color:#d6589a}.tile.dim img{opacity:.3;filter:grayscale(1)}
+.pic{width:76px;height:76px;object-fit:cover;border-radius:10px}
+.ic{width:20px;height:20px;vertical-align:middle}
+.ic[src*="/rarity-"]{width:auto}
+#school,#gear{grid-template-columns:repeat(3,minmax(0,1fr))}
+.gearname{grid-column:1/-1;font-weight:700}
+#roster .tile{user-select:none}
+.tile .ic{position:absolute;left:4px;top:4px}
+.row{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin:8px 0;font-size:.8rem}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.slot{display:flex;flex-direction:column;gap:6px;align-items:center}
+button{padding:8px 16px;border-radius:999px;cursor:pointer;margin:4px 4px 0 0}
+#attrs{margin-top:10px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;margin-bottom:12px}
+#attrs button{margin:0;padding:2px;border-radius:50%;line-height:0}
+#attrs button[data-a="0"]{padding:6px 14px;border-radius:18px;line-height:normal}
+#attrs .ic{width:32px;height:32px}
+.engines{display:block;margin-top:12px}.engines select{display:block;margin-top:4px}
+.bar{margin:8px 0;font-size:.8rem}.bar i{display:block;height:10px;margin-top:3px;border-radius:5px;background:#d6589a;min-width:2px}.bar.down i{background:#888}
+#go,#find,#findm{background:#d6589a;color:#fff;border:0}
+#stop{background:#d64545;color:#fff;border:0}
+#left{align-self:stretch}#ups{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto;box-sizing:border-box}#ups:empty{display:none}
+@media(max-width:900px){#left{display:contents}#ups{order:1;position:static;max-height:none}}
+.parts { font-size: 12px; opacity: .8; margin: 0 0 12px 12px; }
+</style></head><body><main>
+<p><a href="/characters">← Back to FarfallaDB</a></p><h1>Exercise Simulator</h1>
+<p>Battle engine: <a href="https://github.com/senjyou/Izanami-Lab">Izanami Lab</a> (MIT).</p>
+<p>The searching logic is still in the works and may not be perfect, so take the result of <b>Find a strong team</b> with a grain of salt.</p>
+<details class="card"><summary>How to get your roster_capture.json (Windows, PC version of the game)</summary>
+<p><b>ONLY DO THIS IF YOU KNOW WHAT MITMPROXY IS</b><br>
+Also check the code on GitHub so you know what it is actually trying to do <a href="https://github.com/Reeneka/Farfalla-DB/blob/simulation/public/capture.ps1">HERE</a></p>
+<ol>
+<li>Install <a href="https://www.python.org/downloads/">Python</a> if you don’t have it, and close the game.</li>
+<li>Open PowerShell, paste this and press Enter:<br><code id="cmd">iwr -useb https://farfalladb.pages.dev/capture.ps1 | iex</code></li>
+<li>Press <b>Yes</b> if Windows asks for permission or about adding the temporary certificate.</li>
+<li>When PowerShell says “Now start the game and log in”, do that.</li>
+<li>Wait for “Saved …roster_capture.json”, then close the game.</li>
+<li>Press <b>Yes</b> when Windows asks to delete the temporary certificate.</li>
+<li>Come back to this page, press <b>Choose File</b> and pick <b>roster_capture.json</b>. It’s usually in <code>C:\Users\your name</code>; PowerShell shows the full path.</li>
+</ol>
+<p>To cancel, press Ctrl+C in PowerShell instead of closing the window, so the certificate gets removed. The file holds your account data, so don’t share it.</p>
+</details>
+<div class="card"><label>roster_capture.json (optional) <input type="file" id="file" accept=".json" disabled></label><button id="forget" hidden>Forget saved file</button><div id="status">Loading the engine…</div></div>
+<div id="form" class="cols" hidden>
+<section id="left">
+ <details class="card" open><summary>Characters</summary><div id="attrs"></div><input id="q" placeholder="Search"><div class="list" id="roster"></div></details>
+ <details class="card" id="editor" open hidden></details>
+ <details class="card" id="memsbox"><summary>Memories (Tap to Include or Exclude)</summary><input id="mq" placeholder="Search memories"><div class="list" id="cards"></div></details>
+ <details class="card" id="gearbox"><summary>Academy Levels and Maze Type Gear Stats</summary><div class="row" id="school"></div><div class="row" id="gear"></div></details>
+ <div class="card" id="ups"></div>
+</section>
+<section>
+ <div class="card"><h2>Exercise Boss</h2><div class="slot"><img class="pic" id="enemyPic" alt=""><select id="enemy"></select><div id="boss"></div></div></div>
+ <div class="card"><h2>Team</h2><div class="grid3" id="slots"></div><button id="clearSlots">Empty characters</button></div>
+ <div class="card"><h2>Memories</h2><div class="grid3" id="mems"></div><button id="clearMems">Empty memories</button></div>
+ <div class="card"><label>Runs <input type="number" id="runs" value="20" min="1" max="500"></label><button id="go">Simulate</button><button id="find">Find Characters</button><button id="findm">Find Memories</button><button id="stop" hidden>Stop</button><button id="up" hidden>Which upgrades help?</button><button id="clearAll">Empty all</button>
+  <label class="engines">Engines for team search and upgrades (more is faster but uses more RAM)<select id="engines"><option>1</option><option>2</option><option>3</option><option>4</option><option>6</option></select></label>
+  <p id="time"></p><p id="out"></p></div>
+</section></div></main>
+<script src="/data.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+$('cmd').textContent = `iwr -useb ${location.origin}/capture.ps1 | iex`;
+const worker = new Worker('/sim/worker.js');
+const byId = Object.fromEntries(D.c.map(c => [c.id, c]));
+const cardById = Object.fromEntries(D.m.map(m => [m.id, m]));
+const ROTATION = [333406, 233205, 731305, 712105]; // update when the in-game rotation changes
+const ATTR = { Aggressive: 1, Smart: 2, Shy: 3, Cute: 4, Comical: 5, Clever: 6 };
+const TYPE = { Physical: 1, Energy: 2, Agility: 3 };
+const SCHOOL = ['physical','en','agility','fire','water','wind','earth','light','dark'];
+const SCHOOL_NAME = ['Phys','EN','Agile','Aggressive','Smart','Shy','Cute','Comical','Clever'];
+const FX = { 1: 'HP', 2: 'ATK', 3: 'DEF', 4: 'Speed', 5: 'Crit rate', 6: 'Crit damage', 7: 'Advantage damage' };
+const BASE = [[.5,.79,1.08,1.37,1.66],[.75,1.18,1.62,2.06,2.49],[1,1.58,2.16,2.75,3.33]];
+const VALUES = { 1: BASE, 2: BASE, 3: BASE,
+  4: [[1,1.75,2.25,3,3.59],[1.5,2.62,3.37,4.49,5.4],[2,3.5,4.5,6,7.19]],
+  5: [[1,1.75,2.4,3,3.5],[1.5,2.62,3.59,4.49,5.25],[2,3.5,4.8,6,7]],
+  6: [[2.5,4.25,5.75,7,8.25],[3.75,6.37,8.62,10.5,12.37],[5,8.5,11.5,14,16.5]],
+  7: [[2.5,3.25,3.63,4,4.25],[3.75,4.87,5.43,6,6.37],[5,6.5,7.25,8,8.5]] };
+let saved = { chars: {}, school: {}, equipment: {}, memories: [], best: {} };
+try { saved = { ...saved, ...JSON.parse(localStorage.getItem('sim-manual2')) }; } catch {}
+const keep = () => { saved.off = [...off]; saved.offMem = [...offMem]; try { localStorage.setItem('sim-manual2', JSON.stringify(saved)); } catch {} };
+let capture = '', owned = [], detail = {}, fileMems = [], power = {}, enemies = [], editing = 0, attr = 0;
+const off = new Set(saved.off), offMem = new Set(saved.offMem);
+// the capture can be too big for localStorage, so it lives in IndexedDB
+function store(action, ...args) {
+  return new Promise((resolve, reject) => {
+    const open = indexedDB.open('farfalla-sim', 1);
+    open.onupgradeneeded = () => open.result.createObjectStore('files');
+    open.onerror = () => reject(open.error);
+    open.onsuccess = () => {
+      const tx = open.result.transaction('files', 'readwrite');
+      const req = tx.objectStore('files')[action](...args);
+      tx.oncomplete = () => { open.result.close(); resolve(req.result); };
+      tx.onerror = tx.onabort = () => { open.result.close(); reject(tx.error); };
+    };
+  });
+}
+let restoring = false;
+const unit = id => `/wiki/img/units/${id}.png`;
+const art = m => `/wiki/img/memoria/small/${m.art}.png`;
+const ico = (k, n) => `<img class="ic" src="/wiki/img/icons/${k}-${n}.png" alt="">`;
+const label = c => `${c.en.name} (${c.en.title})`;
+const memName = m => `${m.en || m.name} (${m.rarity.toUpperCase()})`;
+const fold = () => ['editor', 'memsbox', 'gearbox'].forEach(id => $(id).open = false);
+const picks = host => [...$(host).querySelectorAll('select')];
+const show = (img, src) => { img.style.visibility = src ? '' : 'hidden'; if (src) img.src = src; };
+const have = id => detail[id] || saved.chars[id];
+const clamp = i => Math.min(Number(i.max), Math.max(Number(i.min), Math.round(Number(i.value) || 0)));
+const num = (id, text, value, min, max) => `<label>${text}<input type="number" id="${id}" value="${value}" min="${min}" max="${max}"></label>`;
+
+$('school').innerHTML = SCHOOL.map((k, i) => num(`school-${k}`, `Academy: ${SCHOOL_NAME[i]}`, saved.school[k] ?? 1, 1, 999)).join('');
+$('gear').innerHTML = ['Phys','EN','Agile'].map((name, n) => `<div class="gearname">${ico('type', n + 1)} ${name} Maze Gear</div>` + [['hp','HP'],['attack','ATK'],['defense','DEF']].map(([s, text]) => num(`gear-${n + 1}${s}`, text, saved.equipment[n + 1]?.[s] ?? 0, 0, 9999999)).join('')).join('');
+
+function slot(host) {
+  const d = document.createElement('div'); d.className = 'slot';
+  d.innerHTML = '<img class="pic" alt=""><select></select>';
+  d.lastChild.onchange = paint;
+  d.firstChild.draggable = true;
+  d.firstChild.ondragstart = e => e.dataTransfer.setData('text/plain', `${host}:${d.lastChild.value}`);
+  d.ondragover = e => e.preventDefault();
+  d.ondrop = e => {
+    e.preventDefault();
+    const [to, id] = e.dataTransfer.getData('text/plain').split(':');
+    if (to !== host || !Number(id)) return;
+    for (const other of picks(host)) if (other.value === id) other.value = d.lastChild.value;
+    d.lastChild.value = id; paint();
+  }; show(d.firstChild); $(host).append(d);
+}
+for (let i = 0; i < 6; i++) { slot('slots'); slot('mems'); }
+function paint() {
+  remember();
+  for (const s of picks('slots')) show(s.previousSibling, byId[s.value] && unit(s.value));
+  for (const s of picks('mems')) show(s.previousSibling, cardById[s.value] && art(cardById[s.value]));
+  const e = enemies.find(x => x.id == $('enemy').value);
+  if (!e) return;
+  show($('enemyPic'), unit(e.asset));
+  const [hp, atk, def, spd, crit] = e.stats;
+  $('boss').innerHTML = `${ico('attribute', e.attr)} HP ${hp.toLocaleString()} · ATK ${atk.toLocaleString()} · DEF ${def.toLocaleString()} · SPD ${spd} · Crit ${Math.round(crit * 100)}%`;
+}
+function tile(host, img, text, cls, icons, click, hover = '', drag = '') {
+  const d = document.createElement('div'); d.className = 'tile ' + cls;
+  d.innerHTML = `<img class="pic" loading="lazy" src="${img}" alt="">${icons}<div></div>`;
+  d.lastChild.textContent = text; d.title = hover; d.onclick = click;
+  if (drag) { d.draggable = true; d.ondragstart = e => e.dataTransfer.setData('text/plain', drag); } $(host).append(d);
+}
+let last = {};
+try { last = JSON.parse(localStorage.getItem('sim-result')) || {}; } catch {}
+const restored = new Set();
+function remember() {
+  for (const host of ['slots', 'mems']) if (restored.has(host)) last[host] = picks(host).map(s => s.value);
+  if (restored.has('slots')) last.enemy = $('enemy').value;
+  last.out = $('out').innerHTML;
+  last.ups = $('ups').innerHTML;
+  try { localStorage.setItem('sim-result', JSON.stringify(last)); } catch {}
+}
+$('out').innerHTML = last.out || '';
+$('ups').innerHTML = last.ups || '';
+for (const id of ['out', 'ups']) new MutationObserver(remember).observe($(id), { childList: true });
+function fill(host, options) {
+  for (const [n, s] of picks(host).entries()) {
+    const old = Number(s.value) ? s.value : !restored.has(host) && last[host]?.[n];
+    s.replaceChildren(new Option('(empty)', 0), ...options.map(o => new Option(...o)));
+    s.value = options.some(o => o[1] == old) ? old : 0;
+  }
+  // wait for a list that actually holds the saved picks (the capture loads after the page)
+  if (options.length && (last[host] || []).every(v => !Number(v) || options.some(o => o[1] == v))) restored.add(host);
+}
+function roster() {
+  const q = $('q').value.toLowerCase(), top = $('roster').scrollTop;
+  $('roster').replaceChildren();
+  for (const c of D.c.filter(c => (!attr || ATTR[c.attr] === attr) && label(c).toLowerCase().includes(q)).sort((a, b) => !!have(b.id) - !!have(a.id)))
+    tile('roster', unit(c.id), c.en.name, `${have(c.id) && !off.has(c.id) ? '' : 'dim'} ${c.id === editing ? 'sel' : ''}`, ico('attribute', ATTR[c.attr]), () => pick(c.id), c.en.title, have(c.id) && !off.has(c.id) ? `slots:${c.id}` : '');
+  $('roster').scrollTop = top;
+}
+// a second click on the same character within 400 ms includes or excludes them
+let lastPick = { id: 0, at: 0 };
+function pick(id) {
+  const twice = lastPick.id === id && Date.now() - lastPick.at < 400;
+  lastPick = twice ? { id: 0, at: 0 } : { id, at: Date.now() };
+  if (!twice) return edit(id);
+  if (!have(id)) { edit(id); $('save').onclick(); }
+  else { off.has(id) ? off.delete(id) : off.add(id); refresh(); }
+  edit(id);
+}
+function memories() {
+  const mine = new Set([...fileMems, ...saved.memories]), usable = id => mine.has(id) && !offMem.has(id);
+  const q = $('mq').value.toLowerCase(), top = $('cards').scrollTop;
+  $('cards').replaceChildren();
+  for (const m of D.m.filter(m => memName(m).toLowerCase().includes(q))) tile('cards', art(m), memName(m), usable(m.id) ? '' : 'dim', '', () => {
+    if (usable(m.id)) { offMem.add(m.id); saved.memories = saved.memories.filter(x => x !== m.id); }
+    else { offMem.delete(m.id); if (!mine.has(m.id)) saved.memories.push(m.id); }
+    keep(); memories();
+  }, '', usable(m.id) ? `mems:${m.id}` : '');
+  $('cards').scrollTop = top;
+  fill('mems', D.m.filter(m => usable(m.id)).map(m => [memName(m), m.id]));
+  paint();
+}
+function refresh() {
+  keep();
+  owned = D.c.map(c => c.id).filter(id => have(id) && !off.has(id));
+  fill('slots', owned.map(id => [label(byId[id]), id]));
+  roster(); memories();
+}
+const skillMax = s => Math.max(1, ...Object.values(D.s[s]?.[4] || {}).flatMap(x => x[1].map(v => v[0])));
+
+const skillCap = (k, rarity) => rarity >= 9 ? skillMax(k) : Math.min(10, skillMax(k));
+
+function edit(id) {
+  editing = id;
+  const c = byId[id], cur = saved.chars[id] || detail[id] || { level: 1, rarity: { R: 1, Sr: 3, Ssr: 5, Ur: 7 }[c.rarity] || 5, bond: 1, skills: {}, tiers: [1,1,1], mods: [1,1,1], gear: [] };
+  const maxRarity = c.rarity === 'R' ? 5 : c.rarity === 'Sr' ? 7 : 14;
+  const lines = g => [0,1,2].map(n => {
+    const x = cur.gear.filter(e => (e.group || 0) === g)[n];
+    const opts = Object.keys(FX).flatMap(t => ['White','Gold','Rainbow'].flatMap((q, qi) => ['D','C','B','A','S'].map((r, ri) =>
+      `<option value="${t}:${VALUES[t][qi][ri]}"${x && x.effect_type == t && Math.abs(x.value - VALUES[t][qi][ri]) < .001 ? ' selected' : ''}>${FX[t]} ${q} ${r} (${VALUES[t][qi][ri]}%)</option>`)));
+    // keep a captured value that is not in the table
+    const odd = x && !VALUES[x.effect_type]?.flat().some(v => Math.abs(x.value - v) < .001) ? `<option value="${x.effect_type}:${x.value}" selected>${FX[x.effect_type]} ${x.value}%</option>` : '';
+    return `<select class="fx" data-g="${g}"><option value="">(no line)</option>${opts.join('')}${odd}</select>`;
+  }).join('');
+  $('editor').hidden = false;
+  $('editor').open = true;
+  $('editor').innerHTML = `<summary></summary><div class="row">${num('e-level','Level',cur.level,1,999)}${num('e-rarity',`Rarity ${ico('rarity', cur.rarity)}`,cur.rarity,1,maxRarity)}${num('e-bond','Bond',cur.bond,1,40)}</div>
+    <div class="row">${c.skills.map(s => num(`e-s${s}`, `${D.s[s]?.[1] || ''}: ${D.s[s]?.[0] || s}`, Math.min(cur.skills[s] ?? 1, skillCap(s, cur.rarity)), 1, skillCap(s, cur.rarity))).join('')}</div>
+    <div class="grid3">${['HP','Attack','Defense'].map((n, g) => `<div><b>${n} module</b><div class="row">${num(`e-t${g}`,'Tier',cur.tiers[g],1,10)}${num(`e-m${g}`,'Level',cur.mods[g],1,55)}</div>${lines(g)}</div>`).join('')}</div>
+    <button id="save">Save character</button>${have(id) ? `<button id="ex">${off.has(id) ? 'Include' : 'Exclude'}</button>` : ''}`;
+  $('e-rarity').onchange = () => c.skills.forEach(k => { const i = $(`e-s${k}`); i.max = skillCap(k, clamp($('e-rarity'))); i.value = clamp(i); });
+  $('editor').querySelector('summary').textContent = label(c);
+  $('save').onclick = () => {
+    saved.chars[id] = { level: clamp($('e-level')), rarity: clamp($('e-rarity')), bond: clamp($('e-bond')),
+      skills: Object.fromEntries(c.skills.map(s => [s, clamp($(`e-s${s}`))])),
+      tiers: [0,1,2].map(g => clamp($(`e-t${g}`))), mods: [0,1,2].map(g => clamp($(`e-m${g}`))),
+      gear: [...$('editor').querySelectorAll('.fx')].filter(s => s.value).map(s => { const [t, v] = s.value.split(':').map(Number); return { effect_type: t, value: v, group: Number(s.dataset.g) }; }) };
+    off.delete(id); keep(); sync(); refresh(); $('status').textContent = `Saved ${label(c)}.`;
+  };
+  if ($('ex')) $('ex').onclick = () => { off.has(id) ? off.delete(id) : off.add(id); refresh(); edit(id); };
+  roster();
+}
+function profile() {
+  const school = Object.fromEntries(SCHOOL.map(k => [`${k}_level`, clamp($(`school-${k}`))]));
+  const equipment = Object.fromEntries([1,2,3].map(t => [t, Object.fromEntries(['hp','attack','defense'].map(s => [s, clamp($(`gear-${t}${s}`))]))]));
+  return JSON.stringify({ chars: saved.chars, school, equipment });
+}
+function sync() {
+  worker.postMessage({ type: 'apply', payload: profile() });
+  pool.splice(0).forEach(w => w.worker.terminate());
+}
+for (const host of ['school','gear']) $(host).onchange = () => {
+  for (const k of SCHOOL) saved.school[k] = clamp($(`school-${k}`));
+  saved.equipment = JSON.parse(profile()).equipment; keep(); sync();
+};
+$('attrs').innerHTML = [0,1,2,3,4,5,6].map(n => `<button title="${Object.keys(ATTR)[n - 1] || 'All'}" data-a="${n}" aria-pressed="${!n}">${n ? ico('attribute', n) : 'All'}</button>`).join('');
+$('attrs').onclick = e => {
+  const b = e.target.closest('button'); if (!b) return;
+  attr = Number(b.dataset.a);
+  for (const x of $('attrs').children) x.setAttribute('aria-pressed', x === b);
+  roster();
+};
+$('q').oninput = roster; $('mq').oninput = memories; $('enemy').onchange = paint;
+
+store('get', 'capture').catch(() => '').then(text => {
+  capture = text || '';
+  restoring = !!capture;
+  worker.postMessage({ type: 'options', payload: capture });
+});
+$('forget').onclick = async () => { await store('delete', 'capture'); location.reload(); };
+worker.onerror = () => { $('status').textContent = 'The engine failed to load. Reload the page to try again.'; };
+const fmt = x => Math.round(x).toLocaleString();
+let ran = '';
+// best = highest single run ever seen against this boss in this browser
+function scoreText(result, enemy) {
+  saved.best[enemy] = Math.max(saved.best[enemy] || 0, result.max); keep();
+  return `<b>Best score ${fmt(saved.best[enemy])}</b><br>Highest score ${fmt(result.max)}<br><b>Average score ${fmt(result.avg)}</b>`;
+}
+worker.onmessage = ({ data: { type, result } }) => {
+  $('go').disabled = false;
+  if (type === 'run' || (type === 'error' && ran)) stopClock();
+  if (type === 'error' && restoring) {
+    // a saved file the engine can no longer read: drop it and start empty
+    restoring = false; capture = ''; store('delete', 'capture').catch(() => {});
+    worker.postMessage({ type: 'options', payload: '' }); return;
+  }
+  if (type === 'error') { $('status').textContent = 'Error: ' + result.trim().split('\n').pop(); return; }
+  if (type === 'options') {
+    $('file').disabled = false; $('form').hidden = false;
+    detail = result.detail || {}; fileMems = result.memories || []; power = result.power || {}; $('editor').hidden = true;
+    for (const [k, v] of Object.entries(result.school || {})) { const i = $(`school-${k.replace('_level','')}`); if (i) i.value = v; }
+    for (const [t, v] of Object.entries(result.equipment || {})) for (const s in v) $(`gear-${t}${s}`).value = v[s];
+    enemies = ROTATION.map(id => result.enemies.find(e => e.id === id)).filter(Boolean);
+    $('enemy').replaceChildren(...enemies.map(e => new Option(byId[e.asset] ? label(byId[e.asset]) : e.name, e.id)));
+    if (enemies.some(e => e.id == last.enemy)) $('enemy').value = last.enemy;
+    if (last.out) $('up').hidden = false;
+    sync(); refresh();
+    $('status').textContent = Object.keys(detail).length ? `${Object.keys(detail).length} characters and ${fileMems.length} memories loaded.` : 'Ready. Load a capture or add characters by hand.';
+    restoring = false;
+    if (capture) {
+      $('forget').hidden = false;
+      store('put', capture, 'capture').catch(() => { $('status').textContent += ' This browser could not save the file for next time.'; });
+    }
+  } else if (type === 'run') {
+    $('status').textContent = 'Done.';
+    fold();
+    $('up').hidden = false; $('ups').innerHTML = '';
+    $('out').innerHTML = `${scoreText(result, ran)}<br>Lowest ${fmt(result.min)}<br>Average stages cleared ${result.stage.toFixed(2)}, most ${result.best}<br>${result.runs} runs`;
+  }
+};
+$('file').onchange = async e => {
+  if (!e.target.files[0]) return;
+  capture = (await e.target.files[0].text()).replace(/^\uFEFF/, '');
+  pool.splice(0).forEach(w => w.worker.terminate());
+  worker.postMessage({ type: 'options', payload: capture });
+};
+
+$('go').onclick = () => {
+  const slots = picks('slots').map(s => Number(s.value) || 0);
+  const team = slots.filter(Boolean);
+  if (!team.length || team.length > 5 || new Set(team).size !== team.length) { $('status').textContent = 'Pick 1 to 5 characters, each only once.'; return; }
+  const memories = [...new Set(picks('mems').map(s => Number(s.value)).filter(Boolean))];
+  $('go').disabled = true; $('status').textContent = 'Simulating…';
+  ran = $('enemy').value;
+  startClock();
+  worker.postMessage({ type: 'run', payload: JSON.stringify({ slots, memories, enemy: $('enemy').value, runs: Math.min(500, Math.max(1, Number($('runs').value) || 1)) }) });
+};
+
+// several engines side by side, each with its own copy of the capture
+const pool = [];
+let stopped = false, jobs = 0;
+const call = (w, type, payload) => new Promise((resolve, reject) => {
+  const id = ++jobs;
+  w.waiting.set(id, { resolve, reject });
+  w.worker.postMessage({ id, type, payload });
+});
+function engine() {
+  const w = { worker: new Worker('/sim/worker.js'), waiting: new Map() };
+  w.worker.onmessage = ({ data }) => {
+    const job = w.waiting.get(data.id);
+    w.waiting.delete(data.id);
+    data.type === 'error' ? job.reject(new Error(data.result)) : job.resolve(data.result);
+  };
+  w.ready = call(w, 'options', capture).then(() => call(w, 'apply', profile()));
+  return w;
+}
+
+async function scoreAll(teams, memories, enemy, runs, seed, label) {
+  const scores = new Array(teams.length).fill(-1);
+  let next = 0, done = 0;
+  step = { done: 0, total: teams.length, runs };
+  await Promise.all(pool.map(async w => {
+    await w.ready;
+    while (next < teams.length && !stopped) {
+      const i = next++;
+      scores[i] = (await call(w, 'run', JSON.stringify({ slots: teams[i], memories: Array.isArray(memories[0]) ? memories[i] : memories, enemy, runs, seed }))).avg;
+      $('status').textContent = `${tag}${label}: ${++done} of ${teams.length}`;
+      step.done = done;
+      ran_(runs);
+    }
+  }));
+  return scores;
+}
+
+// a few runs for every option, then many more for the best quarter
+async function shortlist(teams, memories, enemy, label) {
+  const sets = Array.isArray(memories[0]);
+  pending = KEEP(teams.length) * FINAL;
+  const quick = await scoreAll(teams, memories, enemy, QUICK, 0, `${label}, quick pass`);
+  const top = quick.map((score, i) => [score, i]).sort((a, b) => b[0] - a[0])
+    .slice(0, KEEP(teams.length)).map(x => x[1]);
+  pending = 0;
+  const full = await scoreAll(top.map(i => teams[i]), sets ? top.map(i => memories[i]) : memories, enemy, FINAL, 0, `${label}, final pass`);
+  const scores = teams.map(() => -1);
+  top.forEach((i, n) => { scores[i] = full[n]; });
+  return scores;
+}
+
+// how much work one whole search is, for the time estimate
+const PAIR_CARDS = 8;
+const roundCost = () => 6 * cost(Math.max(0, owned.length - 5)) + cost(15);
+function memoryCost(from) {
+  const boxes = picks('mems').length, cards = picks('mems')[0].options.length - 1;
+  const pairs = boxes * (boxes - 1) / 2, k = Math.min(PAIR_CARDS, cards);
+  return Math.max(0, boxes - from) * cost(Math.max(0, cards - boxes + 1)) + pairs * cost(k * (k - 1) / 2);
+}
+
+const describe = team => ['Front left', 'Front middle', 'Front right', 'Back left', 'Back middle', 'Back right']
+  .map((place, i) => `${place}: ${byId[team[i]] ? byId[team[i]].en.name + ' (' + byId[team[i]].en.title + ')' : '(empty)'}`).join('<br>');
+
+// the same character in two outfits counts as one
+const allowed = team => {
+  const names = team.filter(Boolean).map(id => byId[id].en.name);
+  return names.length <= 5 && new Set(names).size === names.length;
+};
+
+let tag = '';
+
+let clock = 0, startedAt = 0, step = null;
+const mmss = ms => `${Math.floor(ms / 60000)}:${String(Math.floor(ms / 1000) % 60).padStart(2, '0')}`;
+// work is counted in battle runs: this step, the rest of this slot, and everything after it
+let spent = 0, first = null, pending = 0, later = 0, extra = 0;
+const KEEP = n => Math.min(n, Math.max(12, Math.ceil(n * 0.25)));
+const QUICK = 3, FINAL = 10;
+const cost = n => n * QUICK + KEEP(n) * FINAL;
+const ran_ = runs => { spent += runs; first ??= { at: Date.now(), spent }; };
+function tick() {
+  let left = '';
+  if (first && spent > first.spent && Date.now() - first.at > 3000) {
+    const each = (Date.now() - first.at) / (spent - first.spent);
+    const now = (step ? (step.total - step.done) * step.runs : 0) + pending + later;
+    left = ` · about ${mmss(each * now)} left in total${extra > 0 ? ` (up to ${mmss(each * (now + extra))} if it keeps finding better teams)` : ''}`;
+  } else if (step) left = ' · estimating total time…';
+  $('time').textContent = `Time elapsed ${mmss(Date.now() - startedAt)}${left}`;
+}
+function startClock() { clearInterval(clock); startedAt = Date.now(); step = null; spent = pending = later = extra = 0; first = null; clock = setInterval(tick, 1000); tick(); }
+function stopClock() { clearInterval(clock); $('time').textContent = `Took ${mmss(Date.now() - startedAt)}`; }
+$('engines').value = saved.engines || (navigator.deviceMemory <= 4 ? 2 : 3);
+$('engines').onchange = () => { saved.engines = Number($('engines').value); keep(); };
+
+// one team per element from its highest combat power characters; hand-added ones have none, so level and rarity decide
+function elementTeams() {
+  const strength = id => { const c = current(id); return [power[id] || 0, c.level, c.rarity]; };
+  const ranked = [...owned].sort((a, b) => { const x = strength(a), y = strength(b); return y[0] - x[0] || y[1] - x[1] || y[2] - x[2]; });
+  return Object.values(ATTR).map(element => {
+    let team = [0, 0, 0, 0, 0, 0];
+    for (const id of ranked) {
+      const c = byId[id];
+      if (ATTR[c.attr] !== element && ATTR[c.attr2] !== element) continue;
+      const order = c.pos === 'Back' ? [3, 4, 5, 0, 1, 2] : [0, 1, 2, 3, 4, 5];
+      const next = team.with(order.find(i => !team[i]), id);
+      if (allowed(next)) team = next;
+    }
+    return team;
+  }).filter(team => team.some(Boolean));
+}
+
+let mode = 'chars';
+async function findTeam() {
+  const boxes = picks('mems');
+  let start = picks('slots').map(s => Number(s.value) || 0);
+  const teams = mode === 'chars' ? elementTeams() : [];
+  if (teams.length) {
+    later = 2 * roundCost() + 30;
+    const held = [...new Set(boxes.map(b => Number(b.value)).filter(Boolean))];
+    const scores = await scoreAll(teams, held, $('enemy').value, FINAL, 0, 'Comparing element teams');
+    start = teams[scores.indexOf(Math.max(...scores))];
+  }
+  const result = stopped ? null : await search(start, 0, 0);
+  if (!result) { $('status').textContent = 'Stopped. The best team so far is filled in above.'; return; }
+  const { team, memories, check, enemy } = result;
+  $('out').innerHTML = `<b>Suggested team, over 30 new runs</b><br>${scoreText(check, enemy)}<br>${describe(team)}<br>Memories: ${memories.map(id => memName(cardById[id])).join(', ') || 'none ticked in your Memories list'}`;
+  $('status').textContent = stopped ? 'Stopped early. Showing the best finished search.' : 'Done.';
+  $('up').hidden = false;
+}
+
+async function search(start, after, afterExtra) {
+  const enemy = $('enemy').value;
+  const memories = [...new Set(picks('mems').map(s => Number(s.value)).filter(Boolean))];
+  let team = start;
+  if (!allowed(team)) team = [0, 0, 0, 0, 0, 0];
+  for (let i = 0; i < 6 && mode === 'chars'; i++) {
+    if (!team[i]) team[i] = owned.find(id => allowed([...team, id])) || 0;
+  }
+  later = after + (mode === 'chars' ? 2 * roundCost() : memoryCost(0)) + 30;
+  extra = afterExtra + (mode === 'chars' ? 2 * roundCost() : 0);
+  let [best] = await scoreAll([team], memories, enemy, FINAL, 0, 'Starting team');
+  ran_(0);
+  const show = () => { $('out').innerHTML = `<b>Best so far: ${Math.round(best).toLocaleString()}</b><br>${describe(team)}`; };
+  show();
+  for (let round = 1, changed = true; changed && !stopped && mode === 'chars' && round <= 4; round++) {
+    changed = false;
+    for (let slot = 0; slot <= 6 && !stopped; slot++) {
+      // slots 0-5 try every bench character; step 6 tries every position swap
+      const tries = [];
+      if (slot < 6) {
+        for (const id of owned) {
+          const t = team.with(slot, id);
+          if (!team.includes(id) && allowed(t)) tries.push(t);
+        }
+      } else {
+        for (let a = 0; a < 6; a++) for (let b = a + 1; b < 6; b++) tries.push(team.with(a, team[b]).with(b, team[a]));
+      }
+      // usually one improving round and one that confirms it; never more than 4
+      const expected = Math.min(4, Math.max(2, changed ? round + 1 : round));
+      const restOfRound = slot < 6 ? (5 - slot) * cost(Math.max(0, owned.length - 5)) + cost(15) : 0;
+      later = after + 30 + restOfRound + (expected - round) * roundCost();
+      extra = afterExtra + (4 - expected) * roundCost();
+      const scores = await shortlist(tries, memories, enemy, `Round ${round}, step ${slot + 1} of 7`);
+      const top = scores.indexOf(Math.max(...scores));
+      if (scores[top] > best * 1.002) {
+        best = scores[top];
+        team = tries[top];
+        changed = true;
+        show();
+      }
+    }
+  }
+  picks('slots').forEach((box, i) => { box.value = team[i]; }); paint();
+  // try every card in each box, keeping the current one unless another scores higher
+  const boxes = picks('mems');
+  const cards = [...boxes[0].options].map(o => Number(o.value)).filter(Boolean);
+  const seen = new Map();
+  for (let i = 0; i < boxes.length && !stopped && mode === 'mems'; i++) {
+    const current = Number(boxes[i].value);
+    const others = boxes.filter((b, n) => n !== i).map(b => Number(b.value)).filter(Boolean);
+    const choices = [...new Set([current, ...cards])].filter(id => id && !others.includes(id));
+    if (!choices.length) continue;
+    const sets = choices.map(id => [...others, id]);
+    later = after + 30 + memoryCost(i + 1);
+    extra = 0;
+    const scores = await shortlist(sets.map(() => team), sets, enemy, `Memory ${i + 1} of ${boxes.length}`);
+    if (stopped) break;
+    choices.forEach((id, n) => { if (scores[n] > (seen.get(id) ?? 0)) seen.set(id, scores[n]); });
+    boxes[i].value = choices[scores.indexOf(Math.max(...scores))];
+    paint();
+  }
+  // swap two cards at once, to catch cards that are only strong together
+  if (mode === 'mems' && !stopped) {
+    const strong = [...seen].sort((a, b) => b[1] - a[1]).slice(0, PAIR_CARDS).map(x => x[0]);
+    const chosen = () => boxes.map(b => Number(b.value) || 0);
+    const setOf = list => list.filter(Boolean);
+    let [held] = await scoreAll([team], [setOf(chosen())], enemy, FINAL, 0, 'Checking the cards');
+    const pairs = boxes.flatMap((_, a) => boxes.slice(a + 1).map((_, n) => [a, a + 1 + n]));
+    for (let p = 0; p < pairs.length && !stopped; p++) {
+      const [a, b] = pairs[p], now = chosen();
+      const free = strong.filter(id => !now.some((c, i) => c === id && i !== a && i !== b));
+      const tries = free.flatMap((x, i) => free.slice(i + 1).map(y => now.with(a, x).with(b, y)));
+      if (!tries.length) continue;
+      later = after + 30 + (pairs.length - p - 1) * cost(tries.length);
+      const scores = await shortlist(tries.map(() => team), tries.map(setOf), enemy, `Card pair ${p + 1} of ${pairs.length}`);
+      if (stopped) break;
+      const top = scores.indexOf(Math.max(...scores));
+      if (scores[top] > held) {
+        held = scores[top];
+        boxes[a].value = tries[top][a];
+        boxes[b].value = tries[top][b];
+        paint();
+      }
+    }
+  }
+  memories.splice(0, memories.length, ...new Set(boxes.map(b => Number(b.value)).filter(Boolean)));
+  if (stopped) return null;
+  $('status').textContent = `${tag}Checking the result…`;
+  later = after; step = { done: 0, total: 1, runs: 30 };
+  await pool[0].ready;
+  const check = await call(pool[0], 'run', JSON.stringify({ slots: team, memories, enemy, runs: 30, seed: 1000 }));
+  ran_(30); step = null;
+  return { team, memories, check, enemy, boxes: boxes.map(b => b.value) };
+}
+
+// one upgrade step for a character: [what it is, the upgraded copy]
+const maxRarityOf = c => c.rarity === 'R' ? 5 : c.rarity === 'Sr' ? 7 : 14;
+const current = id => saved.chars[id] || detail[id];
+
+const BASE_RARITY = { R: 1, Sr: 3, Ssr: 5, Ur: 7 };
+const levelCap = r => [0, 120, 130, 140, 150, 160, 170, 180, 190][r] || 200;
+const bondCap = (c, r) => Math.min(40, 10 + 10 * Math.max(0, r - (BASE_RARITY[c.rarity] || 5)));
+function steps(id) {
+  const c = byId[id], cur = current(id), list = [];
+  const add = (what, from, to, change) => { if (to > from) { const next = structuredClone(cur); change(next, to); list.push([`${what} ${from} → ${to}`, next]); } };
+  add('Level', cur.level, Math.min(levelCap(cur.rarity), cur.level + 10), (n, v) => n.level = v);
+  if (cur.rarity < maxRarityOf(c)) {
+    // a maxed level or affinity moves up with the new cap
+    const next = structuredClone(cur), r = ++next.rarity, extra = [];
+    if (cur.level >= levelCap(cur.rarity) && levelCap(r) > cur.level) { next.level = levelCap(r); extra.push(`level ${cur.level} → ${next.level}`); }
+    if (cur.bond >= bondCap(c, cur.rarity) && bondCap(c, r) > cur.bond) { next.bond = bondCap(c, r); extra.push(`affinity ${cur.bond} → ${next.bond}`); }
+    list.push([`Rarity ${cur.rarity} → ${r}${extra.length ? ` (${extra.join(', ')})` : ''}`, next]);
+  }
+  add('Bond', cur.bond, Math.min(bondCap(c, cur.rarity), cur.bond + 5), (n, v) => n.bond = v);
+  for (const k of c.skills) { const at = cur.skills[k] ?? 1; add(`Skill ${D.s[k]?.[0] || k}`, at, Math.min(skillCap(k, cur.rarity), at + 1), (n, v) => n.skills[k] = v); }
+  ['HP', 'Attack', 'Defense'].forEach((name, g) => {
+    add(`${name} module tier`, cur.tiers[g], Math.min(10, cur.tiers[g] + 1), (n, v) => n.tiers[g] = v);
+    add(`${name} module level`, cur.mods[g], Math.min(55, cur.mods[g] + 5), (n, v) => n.mods[g] = v);
+  });
+  return list;
+}
+const bestLines = (gear, g) => [0, 1, 2].map(n => {
+  const type = gear.filter(e => (e.group || 0) === g)[n]?.effect_type || 2;
+  return { effect_type: type, value: VALUES[type]?.[2][4] ?? gear.filter(e => (e.group || 0) === g)[n].value, group: g };
+});
+
+// one thing at a time taken to its limit at the current rarity
+function parts(id) {
+  const c = byId[id], cur = current(id), list = [];
+  const add = (what, change) => {
+    const next = structuredClone(cur);
+    change(next);
+    if (JSON.stringify(next) !== JSON.stringify(cur)) list.push([what, next]);
+  };
+  const cap = levelCap(cur.rarity), bond = bondCap(c, cur.rarity);
+  add(`Level to ${cap}`, n => n.level = Math.max(n.level, cap));
+  add(`Affinity to ${bond}`, n => n.bond = Math.max(n.bond, bond));
+  for (const k of c.skills) {
+    const to = skillCap(k, cur.rarity);
+    add(`Skill ${D.s[k]?.[0] || k} to ${to}`, n => n.skills[k] = Math.max(n.skills[k] ?? 1, to));
+  }
+  ['HP', 'Attack', 'Defense'].forEach((name, g) => {
+    add(`${name} module tier to 10`, n => n.tiers[g] = 10);
+    add(`${name} module level to 55`, n => n.mods[g] = 55);
+    add(`${name} module stat lines to Rainbow S`, n => n.gear = [...n.gear.filter(e => (e.group || 0) !== g), ...bestLines(n.gear, g)]);
+  });
+  return list;
+}
+function maxedNow(id) {
+  const next = structuredClone(current(id));
+  for (const [, part] of parts(id)) for (const key of ['level', 'bond']) next[key] = Math.max(next[key], part[key]);
+  Object.assign(next, { tiers: [10, 10, 10], mods: [55, 55, 55], gear: [0, 1, 2].flatMap(g => bestLines(next.gear, g)) });
+  for (const k of byId[id].skills) next.skills[k] = Math.max(next.skills[k] ?? 1, skillCap(k, next.rarity));
+  return next;
+}
+// maxed after one more rarity step, never further
+function maxed(id, level) {
+  const c = byId[id], next = maxedNow(id);
+  next.rarity = Math.max(next.rarity, Math.min(maxRarityOf(c), next.rarity + 1));
+  next.level = Math.max(next.level, Math.min(level, levelCap(next.rarity)));
+  next.bond = Math.max(next.bond, bondCap(c, next.rarity));
+  for (const k of c.skills) next.skills[k] = Math.max(next.skills[k], skillCap(k, next.rarity));
+  return next;
+}
+
+// run many { team, id, char } trials; each engine puts the character back afterwards
+async function trial(jobs, memories, enemy, runs, seed, label) {
+  const scores = new Array(jobs.length).fill(-1);
+  let next = 0, done = 0;
+  step = { done: 0, total: jobs.length, runs };
+  later = Math.max(0, later - jobs.length * runs);
+  await Promise.all(pool.map(async w => {
+    await w.ready;
+    while (next < jobs.length && !stopped) {
+      const i = next++, { team, id, char, equipment } = jobs[i];
+      if (equipment) await call(w, 'apply', JSON.stringify({ chars: {}, equipment }));
+      if (id) await call(w, 'apply', JSON.stringify({ chars: { [id]: char } }));
+      scores[i] = (await call(w, 'run', JSON.stringify({ slots: team, memories, enemy, runs, seed }))).avg;
+      if (id) await call(w, 'apply', JSON.stringify({ chars: { [id]: current(id) } }));
+      if (equipment) await call(w, 'apply', profile());
+      $('status').textContent = `${label}: ${++done} of ${jobs.length}`;
+      step.done = done;
+      ran_(runs);
+    }
+  }));
+  return scores;
+}
+
+async function upgrades() {
+  const enemy = $('enemy').value;
+  const memories = [...new Set(picks('mems').map(s => Number(s.value)).filter(Boolean))];
+  const team = picks('slots').map(s => Number(s.value) || 0);
+  if (!team.some(Boolean) || !allowed(team)) { $('status').textContent = 'Pick 1 to 5 characters, each only once.'; return; }
+  const inTeam = team.filter(Boolean), outside = owned.filter(id => !team.includes(id));
+  const steady = 2 + inTeam.reduce((sum, id) => sum + steps(id).length + parts(id).length + 3, 0) + Math.min(10, outside.length);
+  later = steady * 10 + outside.reduce((sum, id) => sum + team.filter((_, i) => allowed(team.with(i, id))).length, 0);
+  const [base] = await trial([{ team }], memories, enemy, 10, 1000, 'Current team');
+
+  // single steps for the characters already in the team
+  const single = team.filter(Boolean).flatMap(id => steps(id).map(([what, char]) => ({ team, id, char, text: `${label(byId[id])}: ${what}` })));
+  const singleScores = await trial(single, memories, enemy, 10, 1000, 'Team upgrades');
+
+  // Maze level +10 is a flat +324 attack for every type
+  const maze = JSON.parse(profile()).equipment;
+  for (const type of Object.values(maze)) type.attack += 324;
+  const [mazeScore] = await trial([{ team, equipment: maze }], memories, enemy, 10, 1000, 'Maze level');
+
+  // everyone else: fully maxed, tried once in every position, to see who is worth raising
+  const level = Math.max(1, ...owned.map(id => current(id).level));
+  const bench = owned.filter(id => !team.includes(id)).flatMap(id => team.map((out, i) => ({ team: team.with(i, id), id, char: maxed(id, level), out })).filter(j => allowed(j.team)));
+  const quick = await trial(bench, memories, enemy, 1, 1000, 'Rest of the roster');
+  const bestOf = {};
+  bench.forEach((j, i) => { if (!bestOf[j.id] || quick[i] > bestOf[j.id].quick) bestOf[j.id] = { ...j, quick: quick[i] }; });
+  const short = Object.values(bestOf).sort((a, b) => b.quick - a.quick).slice(0, 10);
+  const shortScores = await trial(short, memories, enemy, 10, 1000, 'Checking the best replacements');
+  // what each member is worth: the team without them, and with only them fully maxed
+  const members = team.map((id, i) => ({ id, i })).filter(x => x.id);
+  const without = await trial(members.map(x => ({ team: team.with(x.i, 0) })), memories, enemy, 10, 1000, 'Checking who matters');
+  const full = await trial(members.map(x => ({ team, id: x.id, char: maxedNow(x.id) })), memories, enemy, 10, 1000, 'Checking each member maxed');
+  const raised = await trial(members.map(x => ({ team, id: x.id, char: maxed(x.id, Infinity) })), memories, enemy, 10, 1000, 'Checking one more rarity');
+  const pieces = members.flatMap(x => parts(x.id).map(([text, char]) => ({ team, id: x.id, char, text })));
+  const pieceScores = await trial(pieces, memories, enemy, 10, 1000, 'Breaking down each member');
+  if (stopped) { $('status').textContent = 'Stopped.'; return; }
+  const percent = score => `${score >= base ? '+' : ''}${((score / base - 1) * 100).toFixed(1)}%`;
+  const bar = (text, gain, top) => `<div class="bar${gain < 0 ? ' down' : ''}">${text}: <b>${gain >= 0 ? '+' : ''}${(gain * 100).toFixed(1)}%</b><i style="width:${top ? Math.abs(gain) / top * 100 : 0}%"></i></div>`;
+  const chart = list => { const top = Math.max(...list.map(x => Math.abs(x[0]))); return list.map(([gain, text]) => bar(text, gain, top)).join(''); };
+  const signed = gain => `${gain >= 0 ? '+' : ''}${(gain * 100).toFixed(1)}%`;
+  const worth = members.map((x, n) => {
+    const lines = pieces.map((j, i) => [pieceScores[i] / base - 1, j])
+      .filter(([gain, j]) => j.id === x.id && gain >= 0.005).sort((a, b) => b[0] - a[0])
+      .map(([gain, j]) => `<div>${j.text}: <b>${signed(gain)}</b></div>`).join('');
+    return chart([
+      ...(members.length > 1 ? [[without[n] / base - 1, `${label(byId[x.id])}, team without her`]] : []),
+      [full[n] / base - 1, `${label(byId[x.id])}, maxed at current rarity`],
+      ...(current(x.id).rarity < maxRarityOf(byId[x.id]) ? [[raised[n] / base - 1, `${label(byId[x.id])}, maxed at +1 rarity`]] : [])]) + `<div class="parts">${lines || 'No single part gains 0.5% or more.'}</div>`;
+  }).join('');
+  const rows = (jobs, scores, text) => chart(jobs.map((j, i) => [scores[i] / base - 1, text(j)])
+    .filter(x => x[0] > 0.005).sort((a, b) => b[0] - a[0]).slice(0, 10));
+  const own = rows(single, singleScores, j => j.text);
+  const swaps = rows(short, shortScores, j => `${label(byId[j.id])} maxed at +1 rarity (level ${j.char.level}), ${j.out ? 'replacing ' + label(byId[j.out]) : 'in the empty spot'}`);
+  $('ups').innerHTML = `<p>Compared with ${fmt(base)} average over 10 runs.</p>
+    <b>Individual Values</b>${worth}
+    <b>Maze Level</b>${chart([[mazeScore / base - 1, 'Maze level +10 (+324 attack for everyone)']])}
+    <b>Upgrades</b>${own || '<p>No single step gained more than 0.5%.</p>'}
+    <b>Characters Worth Raising</b>${swaps || '<p>Nobody else beat this team, even maxed.</p>'}`;
+  $('status').textContent = 'Done.';
+}
+
+function engines() {
+  const size = Math.max(1, Math.min(Number($('engines').value), (navigator.hardwareConcurrency || 2) - 1));
+  while (pool.length < size) pool.push(engine());
+  $('status').textContent = `Starting ${size} engines…`;
+}
+async function busy(job) {
+  stopped = false;
+  const off = ['find', 'findm', 'go', 'file', 'up', 'clearSlots', 'clearMems', 'clearAll'];
+  off.forEach(id => $(id).disabled = true);
+  $('stop').hidden = false;
+  startClock();
+  try {
+    engines();
+    await job();
+    fold();
+  } catch (err) {
+    $('status').textContent = 'Error: ' + err.message.trim().split('\n').pop();
+    // an engine may be left with a trial upgrade applied
+  }
+  // closing the engines gives their memory back
+  pool.splice(0).forEach(w => w.worker.terminate());
+  stopClock();
+  off.forEach(id => $(id).disabled = false);
+  $('stop').hidden = true;
+}
+$('up').onclick = () => busy(upgrades);
+
+$('find').onclick = () => { mode = 'chars'; $('ups').innerHTML = ''; return busy(findTeam); };
+$('findm').onclick = () => {
+  if (!picks('slots').some(s => Number(s.value))) { $('status').textContent = 'Put your characters in the team first.'; return; }
+  mode = 'mems'; $('ups').innerHTML = ''; return busy(findTeam);
+};
+const empty = (...hosts) => { for (const host of hosts) picks(host).forEach(s => { s.value = 0; }); paint(); };
+$('clearSlots').onclick = () => empty('slots');
+$('clearMems').onclick = () => empty('mems');
+$('clearAll').onclick = () => empty('slots', 'mems');
+$('stop').onclick = () => { stopped = true; $('status').textContent = 'Stopping…'; };
+</script>
+</body>
+</html>
