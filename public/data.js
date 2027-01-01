@@ -5924,7 +5924,7 @@ const D = {
         5026,
         98149
       ],
-      "skills": [110097, 120205, 130214, 130215, 130217],
+      "skills": [110097, 120204, 120205, 130214, 130215],
       "jp": {
         "name": "ドロテア・カークランド",
         "title": "正月遊びのご令嬢",
@@ -5935,13 +5935,13 @@ const D = {
       },
       "en": {
         "name": "Dorothea Kirkland",
-        "title": "The Heiress at New Year's Play",
+        "title": "Lady of the New Year's Festivities",
         "desc": "Leader of Pyxis Ma Soeur. The only daughter of the prestigious Kirkland ducal family. A true noble who values her duty as someone meant to stand above others, and carries herself so as to earn everyone's respect. She and her maid Lucie have been close friends since childhood, and she thinks of Lucie like an older sister.",
         "hobby": "Watching sports",
         "birth": "Nova Ceres",
         "fav": "Handmade things"
       },
-      "date": null,
+      "date": "2027-01-01",
       "ja": "ドロテア・カークランド 正月遊びのご令嬢",
       "ups": [
         [
@@ -6110,7 +6110,7 @@ const D = {
         5308,
         96141
       ],
-      "skills": [110098, 120204, 120206, 120207, 130216],
+      "skills": [110098, 120206, 120207, 130216, 130217],
       "jp": {
         "name": "クラウディア・ヴァーグナー",
         "title": "年越す融和の架け橋",
@@ -6801,6 +6801,20 @@ const D = {
       "tags": [
         ["Sienna Clark", "Treble Quintet"],
         ["シエナ・クラーク", "トレブルクインテット"]
+      ]
+    },
+    {
+      "id": 10035,
+      "name": "等身大の寄り添い",
+      "rarity": "Sr",
+      "skills": [400305],
+      "art": "10040",
+      "en": "Close Just As We Are",
+      "src": "Event 34 reward: Drunk on Growing Desires",
+      "srcJp": "イベント34_募る想いに酔いしれて報酬",
+      "tags": [
+        ["Kate Fournier", "Pyxis Ma Soeur"],
+        ["ケイト・フルニエ", "ピクシス・マスール"]
       ]
     },
     {
@@ -8285,6 +8299,45 @@ const D = {
       "skills": [400301, 400302],
       "art": "20077",
       "en": "And the Present Is...?",
+      "tags": [
+        ["Meru Momozono", "Sirius Sugar"],
+        ["桃園める", "シリウスシュガー"]
+      ]
+    },
+    {
+      "id": 20107,
+      "name": "見知らぬ道ならあなたとふたりで",
+      "rarity": "Ssr",
+      "skills": [400306, 400307],
+      "art": "121303",
+      "en": "An Unfamiliar Path, Just for the Two of Us",
+      "src": "Affinity bonus Lv.10 of Dorothea Kirkland (Lady of the New Year's Festivities)",
+      "srcJp": "【正月遊びのご令嬢】ドロテア・カークランドの親愛度ボーナスLv.10",
+      "tags": [
+        ["Dorothea Kirkland", "Pyxis Ma Soeur"],
+        ["ドロテア・カークランド", "ピクシス・マスール"]
+      ]
+    },
+    {
+      "id": 20108,
+      "name": "ニューイヤー・ニュープレイ",
+      "rarity": "Ssr",
+      "skills": [400308, 400309],
+      "art": "165301",
+      "en": "New Year, New Play"
+    },
+    {
+      "id": 20112,
+      "name": "指揮官さんが何に並んでるのか、私、気になります！",
+      "rarity": "Ssr",
+      "skills": [
+        400310,
+        400056
+      ],
+      "art": "20086",
+      "en": "Commander, I'm So Curious What You're Lining Up For!",
+      "src": "C109 Code Redeem",
+      "srcJp": "C109配布のシリアルコードを入力",
       "tags": [
         ["Meru Momozono", "Sirius Sugar"],
         ["桃園める", "シリウスシュガー"]
@@ -9890,11 +9943,6 @@ const D = {
               "R",
               "Reinforces the armor. Raises DEF by <color=#ff701a>5%</color> at battle start.",
               "装甲を厚く強化する、戦闘開始時に防御力を<color=#ff701a>5%アップ</color>する。"
-            ],
-            [
-              "Sr",
-              "Reinforces the armor. Raises DEF by <color=#ff701a>28%</color> at battle start.",
-              "装甲を厚く強化する、戦闘開始時に防御力を<color=#ff701a>28%アップ</color>する。"
             ]
           ]
         ]
@@ -9905,43 +9953,6 @@ const D = {
         ["Mao Taiga", "Disciplinary Committee"],
         ["大賀真桜", "風紀委員会"]
       ]
-    },
-    {
-      "id": 20112,
-      "name": "指揮官さんが何に並んでるのか、私、気になります！",
-      "rarity": "Ssr",
-      "skills": [
-        400310,
-        400056
-      ],
-      "art": "20086",
-      "en": "Commander, I'm So Curious What You're Lining Up For!",
-      "src": "New Year reward",
-      "srcJp": "新年の報酬"
-    },
-    {
-      "id": 10035,
-      "name": "等身大の寄り添い",
-      "rarity": "Sr",
-      "skills": [400305],
-      "art": "10040",
-      "en": "Close Just As We Are"
-    },
-    {
-      "id": 20107,
-      "name": "見知らぬ道ならあなたとふたりで",
-      "rarity": "Ssr",
-      "skills": [400306, 400307],
-      "art": "121303",
-      "en": "If the path is unknown, then let it be just the two of us."
-    },
-    {
-      "id": 20108,
-      "name": "ニューイヤー・ニュープレイ",
-      "rarity": "Ssr",
-      "skills": [400308, 400309],
-      "art": "165301",
-      "en": "New Year, New Play"
     },
     {
       "id": 30049,
@@ -9957,7 +9968,13 @@ const D = {
       "rarity": "Ur",
       "skills": [400311, 400312],
       "art": "30057",
-      "en": "New Year's Greetings [2027]"
+      "en": "New Year's Greetings [2027]",
+      "src": "7-Day New Year Mission",
+      "srcJp": "謹賀新年7DAYSミッション",
+      "tags": [
+        ["Dorothea Kirkland", "Nanairo Narutaki", "Pyxis Ma Soeur", "Sirius Sugar"],
+        ["ドロテア・カークランド", "鳴滝七彩", "ピクシス・マスール", "シリウスシュガー"]
+      ]
     }
   ],
   "s": {
@@ -49553,7 +49570,7 @@ const D = {
       "masterdata"
     ],
     "120207": [
-      "New Spring Flash",
+      "A Glimpse of Spring's Arrival",
       "Active",
       1,
       [

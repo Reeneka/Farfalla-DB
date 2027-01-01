@@ -384,7 +384,7 @@ function detail(c) {
     <div>${esc(tx(c, 'title'))}</div>
     <h1>${esc(tx(c, 'name'))}</h1>
     ${skillArc(c)}
-    <p class="rank-note">${esc(PRIO_ALL)}</p>${PRIO_NOTE[c.id] ? `<p class="rank-note">Note: ${esc(PRIO_NOTE[c.id])}</p>` : ''}
+    ${(PRIO[c.id] || []).some(Boolean) ? `<p class="rank-note">${esc(PRIO_ALL)}</p>` : ''}${PRIO_NOTE[c.id] ? `<p class="rank-note">Note: ${esc(PRIO_NOTE[c.id])}</p>` : ''}
   </div>
   <div class="panel">
     <div class="tabs">
