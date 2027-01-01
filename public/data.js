@@ -6804,6 +6804,20 @@ const D = {
       ]
     },
     {
+      "id": 10035,
+      "name": "等身大の寄り添い",
+      "rarity": "Sr",
+      "skills": [400305],
+      "art": "10040",
+      "en": "Close Just As We Are",
+      "src": "Event 34 reward: Drunk on Growing Desires",
+      "srcJp": "イベント34_募る想いに酔いしれて報酬",
+      "tags": [
+        ["Kate Fournier", "Pyxis Ma Soeur"],
+        ["ケイト・フルニエ", "ピクシス・マスール"]
+      ]
+    },
+    {
       "id": 20001,
       "src": "Affinity bonus Lv.10 of Meru Momozono (Sirius Sugar's Ace)",
       "srcJp": "【シリウスシュガーのエース】桃園めるの親愛度ボーナスLv.10",
@@ -8285,6 +8299,45 @@ const D = {
       "skills": [400301, 400302],
       "art": "20077",
       "en": "And the Present Is...?",
+      "tags": [
+        ["Meru Momozono", "Sirius Sugar"],
+        ["桃園める", "シリウスシュガー"]
+      ]
+    },
+    {
+      "id": 20107,
+      "name": "見知らぬ道ならあなたとふたりで",
+      "rarity": "Ssr",
+      "skills": [400306, 400307],
+      "art": "121303",
+      "en": "An Unfamiliar Path, Just for the Two of Us",
+      "src": "Affinity bonus Lv.10 of Dorothea Kirkland (Lady of the New Year's Festivities)",
+      "srcJp": "【正月遊びのご令嬢】ドロテア・カークランドの親愛度ボーナスLv.10",
+      "tags": [
+        ["Dorothea Kirkland", "Pyxis Ma Soeur"],
+        ["ドロテア・カークランド", "ピクシス・マスール"]
+      ]
+    },
+    {
+      "id": 20108,
+      "name": "ニューイヤー・ニュープレイ",
+      "rarity": "Ssr",
+      "skills": [400308, 400309],
+      "art": "165301",
+      "en": "New Year, New Play"
+    },
+    {
+      "id": 20112,
+      "name": "指揮官さんが何に並んでるのか、私、気になります！",
+      "rarity": "Ssr",
+      "skills": [
+        400310,
+        400056
+      ],
+      "art": "20086",
+      "en": "Commander, I'm So Curious What You're Lining Up For!",
+      "src": "C109 Code Redeem",
+      "srcJp": "C109配布のシリアルコードを入力",
       "tags": [
         ["Meru Momozono", "Sirius Sugar"],
         ["桃園める", "シリウスシュガー"]
@@ -9890,11 +9943,6 @@ const D = {
               "R",
               "Reinforces the armor. Raises DEF by <color=#ff701a>5%</color> at battle start.",
               "装甲を厚く強化する、戦闘開始時に防御力を<color=#ff701a>5%アップ</color>する。"
-            ],
-            [
-              "Sr",
-              "Reinforces the armor. Raises DEF by <color=#ff701a>28%</color> at battle start.",
-              "装甲を厚く強化する、戦闘開始時に防御力を<color=#ff701a>28%アップ</color>する。"
             ]
           ]
         ]
@@ -9905,59 +9953,6 @@ const D = {
         ["Mao Taiga", "Disciplinary Committee"],
         ["大賀真桜", "風紀委員会"]
       ]
-    },
-    {
-      "id": 20112,
-      "name": "指揮官さんが何に並んでるのか、私、気になります！",
-      "rarity": "Ssr",
-      "skills": [
-        400310,
-        400056
-      ],
-      "art": "20086",
-      "en": "Commander, I'm So Curious What You're Lining Up For!",
-      "src": "C109 Code Redeem",
-      "srcJp": "C109配布のシリアルコードを入力",
-      "tags": [
-        ["Meru Momozono", "Sirius Sugar"],
-        ["桃園める", "シリウスシュガー"]
-      ]
-    },
-    {
-      "id": 10035,
-      "name": "等身大の寄り添い",
-      "rarity": "Sr",
-      "skills": [400305],
-      "art": "10040",
-      "en": "Close Just As We Are",
-      "src": "Event 34 reward: Drunk on Growing Desires",
-      "srcJp": "イベント34_募る想いに酔いしれて報酬",
-      "tags": [
-        ["Kate Fournier", "Pyxis Ma Soeur"],
-        ["ケイト・フルニエ", "ピクシス・マスール"]
-      ]
-    },
-    {
-      "id": 20107,
-      "name": "見知らぬ道ならあなたとふたりで",
-      "rarity": "Ssr",
-      "skills": [400306, 400307],
-      "art": "121303",
-      "en": "An Unfamiliar Path, Just for the Two of Us",
-      "src": "Affinity bonus Lv.10 of Dorothea Kirkland (Lady of the New Year's Festivities)",
-      "srcJp": "【正月遊びのご令嬢】ドロテア・カークランドの親愛度ボーナスLv.10",
-      "tags": [
-        ["Dorothea Kirkland", "Pyxis Ma Soeur"],
-        ["ドロテア・カークランド", "ピクシス・マスール"]
-      ]
-    },
-    {
-      "id": 20108,
-      "name": "ニューイヤー・ニュープレイ",
-      "rarity": "Ssr",
-      "skills": [400308, 400309],
-      "art": "165301",
-      "en": "New Year, New Play"
     },
     {
       "id": 30049,
