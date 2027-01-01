@@ -9916,8 +9916,12 @@ const D = {
       ],
       "art": "20086",
       "en": "Commander, I'm So Curious What You're Lining Up For!",
-      "src": "New Year reward",
-      "srcJp": "新年の報酬"
+      "src": "C109 Code Redeem",
+      "srcJp": "C109配布のシリアルコードを入力",
+      "tags": [
+        ["Meru Momozono", "Sirius Sugar"],
+        ["桃園める", "シリウスシュガー"]
+      ]
     },
     {
       "id": 10035,
@@ -9925,7 +9929,13 @@ const D = {
       "rarity": "Sr",
       "skills": [400305],
       "art": "10040",
-      "en": "Close Just As We Are"
+      "en": "Close Just As We Are",
+      "src": "Event 34 reward: Drunk on Growing Desires",
+      "srcJp": "イベント34_募る想いに酔いしれて報酬",
+      "tags": [
+        ["Kate Fournier", "Pyxis Ma Soeur"],
+        ["ケイト・フルニエ", "ピクシス・マスール"]
+      ]
     },
     {
       "id": 20107,
@@ -9933,7 +9943,13 @@ const D = {
       "rarity": "Ssr",
       "skills": [400306, 400307],
       "art": "121303",
-      "en": "If the path is unknown, then let it be just the two of us."
+      "en": "An Unfamiliar Path, Just for the Two of Us",
+      "src": "Affinity bonus Lv.10 of Dorothea Kirkland (Lady of the New Year's Festivities)",
+      "srcJp": "【正月遊びのご令嬢】ドロテア・カークランドの親愛度ボーナスLv.10",
+      "tags": [
+        ["Dorothea Kirkland", "Pyxis Ma Soeur"],
+        ["ドロテア・カークランド", "ピクシス・マスール"]
+      ]
     },
     {
       "id": 20108,
@@ -9957,7 +9973,13 @@ const D = {
       "rarity": "Ur",
       "skills": [400311, 400312],
       "art": "30057",
-      "en": "New Year's Greetings [2027]"
+      "en": "New Year's Greetings [2027]",
+      "src": "7-Day New Year Mission",
+      "srcJp": "謹賀新年7DAYSミッション",
+      "tags": [
+        ["Dorothea Kirkland", "Nanairo Narutaki", "Pyxis Ma Soeur", "Sirius Sugar"],
+        ["ドロテア・カークランド", "鳴滝七彩", "ピクシス・マスール", "シリウスシュガー"]
+      ]
     }
   ],
   "s": {
