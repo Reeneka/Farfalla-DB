@@ -33,6 +33,8 @@ button{padding:8px 16px;border-radius:999px;cursor:pointer;margin:4px 4px 0 0}
 #left{align-self:stretch}#ups{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto;box-sizing:border-box}#ups:empty{display:none}
 @media(max-width:900px){#left{display:contents}#ups{order:1;position:static;max-height:none}}
 .parts { font-size: 12px; opacity: .8; margin: 0 0 12px 12px; }
+#foes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.foe{border:1px solid #8886;border-radius:8px;padding:6px;min-height:64px;text-align:center;font-size:13px}
 </style></head><body><main>
 <p><a href="/characters">← Back to FarfallaDB</a></p><h1>Exercise Simulator</h1>
 <p>Battle engine: <a href="https://github.com/senjyou/Izanami-Lab">Izanami Lab</a> (MIT).</p>
@@ -61,7 +63,7 @@ Also check the code on GitHub so you know what it is actually trying to do <a hr
  <div class="card" id="ups"></div>
 </section>
 <section>
- <div class="card"><h2>Exercise Boss</h2><div class="slot"><img class="pic" id="enemyPic" alt=""><select id="enemy"></select><div id="boss"></div></div></div>
+ <div class="card"><h2>Enemy</h2><select id="mode"><option value="">Tactical exercise</option><option value="tower">Battle simulate (tower)</option></select><div class="slot" id="exercise"><img class="pic" id="enemyPic" alt=""><select id="enemy"></select><div id="boss"></div></div><div id="towerPick" hidden><label>Tower<select id="tower"><option value="1">General</option><option value="2">Aggressive</option><option value="3">Smart</option><option value="4">Shy</option><option value="5">Cute</option></select></label><label>Floor<input type="number" id="floor" value="1" min="1" max="550"></label></div><p>Enemy positions (front row is the bottom one)</p><div id="foes"></div></div>
  <div class="card"><h2>Team</h2><div class="grid3" id="slots"></div><button id="clearSlots">Empty characters</button></div>
  <div class="card"><h2>Memories</h2><div class="grid3" id="mems"></div><button id="clearMems">Empty memories</button></div>
  <div class="card"><label>Runs <input type="number" id="runs" value="20" min="1" max="500"></label><button id="go">Simulate</button><button id="find">Find Characters</button><button id="findm">Find Memories</button><button id="stop" hidden>Stop</button><button id="up" hidden>Which upgrades help?</button><button id="clearAll">Empty all</button>
@@ -138,12 +140,39 @@ function slot(host) {
   }; show(d.firstChild); $(host).append(d);
 }
 for (let i = 0; i < 6; i++) { slot('slots'); slot('mems'); }
+// slots 1-3 are the front row and 4-6 the back row, each left to right
+function foes(list) {
+  $('foes').replaceChildren(...[4, 5, 6, 1, 2, 3].map(pos => {
+    const d = document.createElement('div'), e = list.find(x => x.pos === pos);
+    d.className = 'foe';
+    if (e) {
+      d.innerHTML = `<img class="pic" alt="" onerror="this.remove()">${ico('attribute', e.attr)}<div></div>`;
+      // monsters have ids like e107302; anyone else uses their character picture
+      d.firstChild.src = String(e.asset).startsWith('e') ? `/wiki/img/enemies/${e.asset}.png` : unit(e.asset);
+      d.lastChild.textContent = e.level ? `${e.name} · Lv ${e.level} · HP ${e.hp.toLocaleString()}` : e.name;
+    }
+    return d;
+  }));
+}
+function showFloor() {
+  worker.postMessage({ type: 'tower', payload: JSON.stringify({ tower: $('tower').value, floor: Number($('floor').value) || 1 }) });
+}
+function setMode() {
+  const tower = !!$('mode').value;
+  $('exercise').hidden = tower; $('towerPick').hidden = !tower;
+  // team search and upgrade checks rank by score, which a tower floor doesn't have
+  $('find').hidden = tower; $('up').hidden = true;
+  $('out').innerHTML = ''; $('ups').innerHTML = '';
+  if (tower) showFloor(); else paint();
+}
+$('mode').onchange = setMode; $('tower').onchange = showFloor; $('floor').onchange = showFloor;
 function paint() {
   remember();
   for (const s of picks('slots')) show(s.previousSibling, byId[s.value] && unit(s.value));
   for (const s of picks('mems')) show(s.previousSibling, cardById[s.value] && art(cardById[s.value]));
   const e = enemies.find(x => x.id == $('enemy').value);
   if (!e) return;
+  if (!$('mode').value) foes([{ pos: e.pos, name: byId[e.asset]?.en.name || e.name, attr: e.attr, asset: e.asset }]);
   show($('enemyPic'), unit(e.asset));
   const [hp, atk, def, spd, crit] = e.stats;
   $('boss').innerHTML = `${ico('attribute', e.attr)} HP ${hp.toLocaleString()} · ATK ${atk.toLocaleString()} · DEF ${def.toLocaleString()} · SPD ${spd} · Crit ${Math.round(crit * 100)}%`;
@@ -307,6 +336,11 @@ worker.onmessage = ({ data: { type, result } }) => {
       $('forget').hidden = false;
       store('put', capture, 'capture').catch(() => { $('status').textContent += ' This browser could not save the file for next time.'; });
     }
+  } else if (type === 'tower') {
+    foes(result);
+  } else if (type === 'run' && result.wins !== undefined) {
+    $('status').textContent = 'Done.';
+    $('out').innerHTML = `<b>Win rate ${(result.wins / result.runs * 100).toFixed(0)}%</b><br>${result.wins} of ${result.runs} runs won<br>Average turns ${result.turns.toFixed(1)}`;
   } else if (type === 'run') {
     $('status').textContent = 'Done.';
     fold();
@@ -328,8 +362,9 @@ $('go').onclick = () => {
   const memories = [...new Set(picks('mems').map(s => Number(s.value)).filter(Boolean))];
   $('go').disabled = true; $('status').textContent = 'Simulating…';
   ran = $('enemy').value;
+  const where = $('mode').value ? { tower: $('tower').value, floor: Number($('floor').value) || 1 } : { enemy: $('enemy').value };
   startClock();
-  worker.postMessage({ type: 'run', payload: JSON.stringify({ slots, memories, enemy: $('enemy').value, runs: Math.min(500, Math.max(1, Number($('runs').value) || 1)) }) });
+  worker.postMessage({ type: 'run', payload: JSON.stringify({ slots, memories, ...where, runs: Math.min(500, Math.max(1, Number($('runs').value) || 1)) }) });
 };
 
 // several engines side by side, each with its own copy of the capture
