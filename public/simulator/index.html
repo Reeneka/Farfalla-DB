@@ -385,10 +385,11 @@ async function shortlist(teams, memories, enemy, label) {
 // how much work one whole search is, for the time estimate
 const PAIR_CARDS = 8;
 const roundCost = () => 6 * cost(Math.max(0, owned.length - 5)) + cost(15);
+const revisitCost = () => picks('mems').length * cost(Math.max(0, picks('mems')[0].options.length - 1 - picks('mems').length + 1));
 function memoryCost(from) {
   const boxes = picks('mems').length, cards = picks('mems')[0].options.length - 1;
   const pairs = boxes * (boxes - 1) / 2, k = Math.min(PAIR_CARDS, cards);
-  return Math.max(0, boxes - from) * cost(Math.max(0, cards - boxes + 1)) + pairs * cost(k * (k - 1) / 2);
+  return Math.max(0, boxes - from) * cost(Math.max(0, cards - boxes + 1)) + pairs * cost(k * (k - 1) / 2) + revisitCost();
 }
 
 const describe = team => ['Front left', 'Front middle', 'Front right', 'Back left', 'Back middle', 'Back right']
@@ -449,8 +450,9 @@ async function findTeam() {
   const start = mode === 'chars' ? leadTeam() : picks('slots').map(s => Number(s.value) || 0);
   const result = stopped ? null : await search(start, 0, 0);
   if (!result) { $('status').textContent = 'Stopped. The best team so far is filled in above.'; return; }
-  const { team, memories, check, enemy } = result;
-  $('out').innerHTML = `<b>Suggested team, over 30 new runs</b><br>${scoreText(check, enemy)}<br>${describe(team)}<br>Memories: ${memories.map(id => memName(cardById[id])).join(', ') || 'none ticked in your Memories list'}`;
+  const { team, memories, check, enemy, adds } = result;
+  const worth = adds.length ? `<br><br><b>What each card adds</b><br>${[...adds].sort((a, b) => b[1] - a[1]).map(([id, gain]) => `${memName(cardById[id])}: ${gain >= 0 ? '+' : ''}${(gain * 100).toFixed(1)}%`).join('<br>')}` : '';
+  $('out').innerHTML = `<b>Suggested team, over 30 new runs</b><br>${scoreText(check, enemy)}<br>${describe(team)}<br>Memories: ${memories.map(id => memName(cardById[id])).join(', ') || 'none ticked in your Memories list'}${worth}`;
   $('status').textContent = stopped ? 'Stopped early. Showing the best finished search.' : 'Done.';
   $('up').hidden = false;
 }
@@ -513,7 +515,8 @@ async function search(start, after, afterExtra) {
     extra = 0;
     const scores = await shortlist(sets.map(() => team), sets, enemy, `Memory ${i + 1} of ${boxes.length}`);
     if (stopped) break;
-    choices.forEach((id, n) => { if (scores[n] > (seen.get(id) ?? 0)) seen.set(id, scores[n]); });
+    const tested = scores.filter(x => x >= 0).sort((a, b) => a - b), middle = tested[Math.floor(tested.length / 2)];
+    choices.forEach((id, n) => { if (scores[n] >= 0) seen.set(id, Math.max(seen.get(id) ?? -Infinity, scores[n] / middle - 1)); });
     boxes[i].value = choices[scores.indexOf(Math.max(...scores))];
     paint();
   }
@@ -529,7 +532,8 @@ async function search(start, after, afterExtra) {
       const free = strong.filter(id => !now.some((c, i) => c === id && i !== a && i !== b));
       const tries = free.flatMap((x, i) => free.slice(i + 1).map(y => now.with(a, x).with(b, y)));
       if (!tries.length) continue;
-      later = after + 30 + (pairs.length - p - 1) * cost(tries.length);
+      later = after + 30 + (pairs.length - p - 1) * cost(tries.length) + revisitCost();
+      extra = 2 * revisitCost();
       const scores = await shortlist(tries.map(() => team), tries.map(setOf), enemy, `Card pair ${p + 1} of ${pairs.length}`);
       if (stopped) break;
       const top = scores.indexOf(Math.max(...scores));
@@ -541,6 +545,32 @@ async function search(start, after, afterExtra) {
       }
     }
   }
+  const adds = [];
+  if (mode === 'mems' && !stopped) {
+    const setNow = () => boxes.map(b => Number(b.value)).filter(Boolean);
+    let [held] = await scoreAll([team], [setNow()], enemy, FINAL, 0, 'Checking the cards');
+    for (let round = 1, changed = true; changed && !stopped && round <= 3; round++) {
+      changed = false;
+      for (let i = 0; i < boxes.length && !stopped; i++) {
+        const others = boxes.filter((b, n) => n !== i).map(b => Number(b.value)).filter(Boolean);
+        const choices = cards.filter(id => !others.includes(id) && id !== Number(boxes[i].value));
+        if (!choices.length) continue;
+        later = after + 30 + (boxes.length - i - 1) * cost(choices.length);
+        extra = (3 - round) * revisitCost();
+        const sets = choices.map(id => [...others, id]);
+        const scores = await shortlist(sets.map(() => team), sets, enemy, `Revisit ${round}, memory ${i + 1} of ${boxes.length}`);
+        if (stopped) break;
+        const top = scores.indexOf(Math.max(...scores));
+        if (scores[top] > held * 1.001) { held = scores[top]; boxes[i].value = choices[top]; changed = true; paint(); }
+      }
+    }
+    // what each card is worth: the same 30 runs with and without it
+    const set = setNow();
+    later = after + 30;
+    extra = 0;
+    const scores = await scoreAll([team, ...set.map(() => team)], [set, ...set.map(id => set.filter(x => x !== id))], enemy, 30, 1000, 'What each card adds');
+    if (!stopped) set.forEach((id, n) => adds.push([id, scores[0] / scores[n + 1] - 1]));
+  }
   memories.splice(0, memories.length, ...new Set(boxes.map(b => Number(b.value)).filter(Boolean)));
   if (stopped) return null;
   $('status').textContent = `${tag}Checking the result…`;
@@ -548,7 +578,7 @@ async function search(start, after, afterExtra) {
   await pool[0].ready;
   const check = await call(pool[0], 'run', JSON.stringify({ slots: team, memories, enemy, runs: 30, seed: 1000 }));
   ran_(30); step = null;
-  return { team, memories, check, enemy, boxes: boxes.map(b => b.value) };
+  return { team, memories, check, enemy, adds, boxes: boxes.map(b => b.value) };
 }
 
 // one upgrade step for a character: [what it is, the upgraded copy]
