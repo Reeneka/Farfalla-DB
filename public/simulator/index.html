@@ -30,8 +30,15 @@ button{padding:8px 16px;border-radius:999px;cursor:pointer;margin:4px 4px 0 0}
 .bar{margin:8px 0;font-size:.8rem}.bar i{display:block;height:10px;margin-top:3px;border-radius:5px;background:#d6589a;min-width:2px}.bar.down i{background:#888}
 #go,#find,#findm{background:#d6589a;color:#fff;border:0}
 #stop{background:#d64545;color:#fff;border:0}
-#left{align-self:stretch}#ups{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto;box-sizing:border-box}#ups:empty{display:none}
-@media(max-width:900px){#left{display:contents}#ups{order:1;position:static;max-height:none}}
+.block>summary{display:flex;align-items:center;gap:8px;cursor:pointer;list-style:none;font-size:1.05rem}
+.block>summary::-webkit-details-marker{display:none}
+.block>summary::after{content:"⌄";margin-left:auto;font-size:1.3rem;line-height:1}.block[open]>summary::after{content:"⌃"}
+.block[open]>summary{margin-bottom:10px}.block.moving{opacity:.4}
+.grip{cursor:grab;opacity:.6;padding:0 4px}
+.col{min-width:0}
+#ups:empty::before{content:"Press “Which upgrades help?” to see results here.";opacity:.7;font-size:.85rem}
+#log{text-align:left;max-height:600px;overflow:auto;font-size:.8rem;line-height:1.5}#log h3{margin:12px 0 4px;font-size:.95rem}#log .act{margin-top:6px;font-weight:700}#log .sub{margin-left:14px}#log .fx{opacity:.7}
+@media(max-width:900px){.grip{display:none}}
 .parts { font-size: 12px; opacity: .8; margin: 0 0 12px 12px; }
 #foes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 .foe{border:1px solid #8886;border-radius:8px;padding:6px;min-height:64px;text-align:center;font-size:13px}
@@ -55,21 +62,22 @@ Also check the code on GitHub so you know what it is actually trying to do <a hr
 </details>
 <div class="card"><label>roster_capture.json (optional) <input type="file" id="file" accept=".json" disabled></label><button id="forget" hidden>Forget saved file</button><div id="status">Loading the engine…</div></div>
 <div id="form" class="cols" hidden>
-<section id="left">
- <details class="card" open><summary>Characters</summary><div id="attrs"></div><input id="q" placeholder="Search"><div class="list" id="roster"></div></details>
- <details class="card" id="editor" open hidden></details>
- <details class="card" id="memsbox"><summary>Memories (Tap to Include or Exclude)</summary><input id="mq" placeholder="Search memories"><div class="list" id="cards"></div></details>
- <details class="card" id="gearbox"><summary>Academy Levels and Maze Type Gear Stats</summary><div class="row" id="school"></div><div class="row" id="gear"></div></details>
- <div class="card" id="ups"></div>
+<section class="col" id="left">
+ <details class="card block" id="rosterbox" open><summary><span class="grip" title="Drag to reorder">⠿</span><b>Characters</b></summary><div id="attrs"></div><input id="q" placeholder="Search"><div class="list" id="roster"></div></details>
+ <details class="card block" id="editor" open hidden></details>
+ <details class="card block" id="memsbox"><summary><span class="grip" title="Drag to reorder">⠿</span><b>Memories (Tap to Include or Exclude)</b></summary><input id="mq" placeholder="Search memories"><div class="list" id="cards"></div></details>
+ <details class="card block" id="gearbox"><summary><span class="grip" title="Drag to reorder">⠿</span><b>Academy Levels and Maze Type Gear Stats</b></summary><div class="row" id="school"></div><div class="row" id="gear"></div></details>
+ <details class="card block" id="logbox" open><summary><span class="grip" title="Drag to reorder">⠿</span><b>Battle log</b></summary><button id="dl" hidden>Download battle_simulation.json</button><p id="lognote">Run a simulation to see how its best run got that score.</p><div id="log"></div></details>
 </section>
-<section>
- <div class="card"><h2>Enemy</h2><select id="mode"><option value="">Tactical exercise</option><option value="tower">Battle simulate (tower)</option></select><div class="slot" id="exercise"><img class="pic" id="enemyPic" alt=""><select id="enemy"></select><div id="boss"></div></div><div id="towerPick" hidden><label>Tower<select id="tower"><option value="1">General</option><option value="2">Aggressive</option><option value="3">Smart</option><option value="4">Shy</option><option value="5">Cute</option></select></label><label>Floor<input type="number" id="floor" value="1" min="1" max="550"></label></div><p>Enemy positions (front row is the bottom one)</p><div id="foes"></div></div>
- <div class="card"><h2>Team</h2><div class="grid3" id="slots"></div><button id="clearSlots">Empty characters</button></div>
- <div class="card"><h2>Memories</h2><div class="grid3" id="mems"></div><button id="clearMems">Empty memories</button></div>
- <div class="card"><label>Runs <input type="number" id="runs" value="20" min="1" max="500"></label><button id="go">Simulate</button><button id="find">Find Characters</button><button id="findm">Find Memories</button><button id="stop" hidden>Stop</button><button id="up" hidden>Which upgrades help?</button><button id="clearAll">Empty all</button>
+<section class="col" id="right">
+ <details class="card block" id="enemybox" open><summary><span class="grip" title="Drag to reorder">⠿</span><b>Enemy</b></summary><select id="mode"><option value="">Tactical exercise</option><option value="tower">Battle simulate (tower)</option></select><div class="slot" id="exercise"><img class="pic" id="enemyPic" alt=""><select id="enemy"></select><div id="boss"></div></div><div id="towerPick" hidden><label>Tower<select id="tower"><option value="1">General</option><option value="2">Aggressive</option><option value="3">Smart</option><option value="4">Shy</option><option value="5">Cute</option></select></label><label>Floor<input type="number" id="floor" value="1" min="1" max="550"></label></div><p>Enemy positions (front row is the bottom one)</p><div id="foes"></div></details>
+ <details class="card block" id="teambox" open><summary><span class="grip" title="Drag to reorder">⠿</span><b>Team</b></summary><div class="grid3" id="slots"></div><button id="clearSlots">Empty characters</button></details>
+ <details class="card block" id="usedbox" open><summary><span class="grip" title="Drag to reorder">⠿</span><b>Used memories</b></summary><div class="grid3" id="mems"></div><button id="clearMems">Empty memories</button></details>
+ <details class="card block" id="runbox" open><summary><span class="grip" title="Drag to reorder">⠿</span><b>Runs and results</b></summary><label>Runs <input type="number" id="runs" value="20" min="1" max="500"></label><button id="go">Simulate</button><button id="find">Find Characters</button><button id="findm">Find Memories</button><button id="stop" hidden>Stop</button><button id="up" hidden>Which upgrades help?</button><button id="clearAll">Empty all</button>
   <label class="engines">Engines for team search and upgrades (more is faster but uses more RAM)<select id="engines"><option>1</option><option>2</option><option>3</option><option>4</option><option>6</option></select></label>
-  <p id="time"></p><p id="out"></p></div>
-</section></div></main>
+  <p id="time"></p><p id="out"></p></details>
+ <details class="card block" id="upsbox" open><summary><span class="grip" title="Drag to reorder">⠿</span><b>Which upgrades help</b></summary><div id="ups"></div></details>
+</section></div><button id="resetLayout">Reset layout</button></main>
 <script src="/data.js"></script>
 <script>
 const $ = id => document.getElementById(id);
@@ -259,12 +267,12 @@ function edit(id) {
   }).join('');
   $('editor').hidden = false;
   $('editor').open = true;
-  $('editor').innerHTML = `<summary></summary><div class="row">${num('e-level','Level',cur.level,1,999)}${num('e-rarity',`Rarity ${ico('rarity', cur.rarity)}`,cur.rarity,1,maxRarity)}${num('e-bond','Bond',cur.bond,1,40)}</div>
+  $('editor').innerHTML = `<summary><span class="grip" title="Drag to reorder">⠿</span><b></b></summary><div class="row">${num('e-level','Level',cur.level,1,999)}${num('e-rarity',`Rarity ${ico('rarity', cur.rarity)}`,cur.rarity,1,maxRarity)}${num('e-bond','Bond',cur.bond,1,40)}</div>
     <div class="row">${c.skills.map(s => num(`e-s${s}`, `${D.s[s]?.[1] || ''}: ${D.s[s]?.[0] || s}`, Math.min(cur.skills[s] ?? 1, skillCap(s, cur.rarity)), 1, skillCap(s, cur.rarity))).join('')}</div>
     <div class="grid3">${['HP','Attack','Defense'].map((n, g) => `<div><b>${n} module</b><div class="row">${num(`e-t${g}`,'Tier',cur.tiers[g],1,10)}${num(`e-m${g}`,'Level',cur.mods[g],1,55)}</div>${lines(g)}</div>`).join('')}</div>
     <button id="save">Save character</button>${have(id) ? `<button id="ex">${off.has(id) ? 'Include' : 'Exclude'}</button>` : ''}`;
   $('e-rarity').onchange = () => c.skills.forEach(k => { const i = $(`e-s${k}`); i.max = skillCap(k, clamp($('e-rarity'))); i.value = clamp(i); });
-  $('editor').querySelector('summary').textContent = label(c);
+  $('editor').querySelector('summary b').textContent = label(c);
   $('save').onclick = () => {
     saved.chars[id] = { level: clamp($('e-level')), rarity: clamp($('e-rarity')), bond: clamp($('e-bond')),
       skills: Object.fromEntries(c.skills.map(s => [s, clamp($(`e-s${s}`))])),
@@ -336,16 +344,20 @@ worker.onmessage = ({ data: { type, result } }) => {
       $('forget').hidden = false;
       store('put', capture, 'capture').catch(() => { $('status').textContent += ' This browser could not save the file for next time.'; });
     }
+  } else if (type === 'log') {
+    showLog(result);
   } else if (type === 'tower') {
     foes(result);
   } else if (type === 'run' && result.wins !== undefined) {
     $('status').textContent = 'Done.';
     $('out').innerHTML = `<b>Win rate ${(result.wins / result.runs * 100).toFixed(0)}%</b><br>${result.wins} of ${result.runs} runs won<br>Average turns ${result.turns.toFixed(1)}`;
+    askLog(asked, result);
   } else if (type === 'run') {
     $('status').textContent = 'Done.';
     fold();
     $('up').hidden = false; $('ups').innerHTML = '';
     $('out').innerHTML = `${scoreText(result, ran)}<br>Lowest ${fmt(result.min)}<br>Average stages cleared ${result.stage.toFixed(2)}, most ${result.best}<br>${result.runs} runs`;
+    askLog(asked, result);
   }
 };
 $('file').onchange = async e => {
@@ -363,8 +375,9 @@ $('go').onclick = () => {
   $('go').disabled = true; $('status').textContent = 'Simulating…';
   ran = $('enemy').value;
   const where = $('mode').value ? { tower: $('tower').value, floor: Number($('floor').value) || 1 } : { enemy: $('enemy').value };
-  startClock();
-  worker.postMessage({ type: 'run', payload: JSON.stringify({ slots, memories, ...where, runs: Math.min(500, Math.max(1, Number($('runs').value) || 1)) }) });
+  startClock(); clearLog();
+  asked = { slots, memories, ...where };
+  worker.postMessage({ type: 'run', payload: JSON.stringify({ ...asked, runs: Math.min(500, Math.max(1, Number($('runs').value) || 1)) }) });
 };
 
 // several engines side by side, each with its own copy of the capture
@@ -613,6 +626,7 @@ async function search(start, after, afterExtra) {
   await pool[0].ready;
   const check = await call(pool[0], 'run', JSON.stringify({ slots: team, memories, enemy, runs: 30, seed: 1000 }));
   ran_(30); step = null;
+  askLog({ slots: team, memories, enemy }, check);
   return { team, memories, check, enemy, adds, boxes: boxes.map(b => b.value) };
 }
 
@@ -796,15 +810,125 @@ async function busy(job) {
 }
 $('up').onclick = () => busy(upgrades);
 
-$('find').onclick = () => { mode = 'chars'; $('ups').innerHTML = ''; return busy(findTeam); };
+$('find').onclick = () => { clearLog(); mode = 'chars'; $('ups').innerHTML = ''; return busy(findTeam); };
 $('findm').onclick = () => {
   if (!picks('slots').some(s => Number(s.value))) { $('status').textContent = 'Put your characters in the team first.'; return; }
-  mode = 'mems'; $('ups').innerHTML = ''; return busy(findTeam);
+  clearLog(); mode = 'mems'; $('ups').innerHTML = ''; return busy(findTeam);
 };
 const empty = (...hosts) => { for (const host of hosts) picks(host).forEach(s => { s.value = 0; }); paint(); };
 $('clearSlots').onclick = () => empty('slots');
 $('clearMems').onclick = () => empty('mems');
 $('clearAll').onclick = () => empty('slots', 'mems');
+// ---- battle log: replay the seed of the best run with recording on
+let asked = null, logFile = null;
+function clearLog() { logFile = null; $('log').innerHTML = ''; $('dl').hidden = true; $('lognote').textContent = 'Run a simulation to see how its best run got that score.'; }
+function askLog(request, result) {
+  if (!result.bestSeed) return;
+  asked = request; asked.expect = result.max;
+  $('lognote').textContent = 'Replaying the best run…';
+  worker.postMessage({ type: 'log', payload: JSON.stringify({ ...request, seed: result.bestSeed }) });
+}
+const esc = t => String(t ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const words = t => String(t ?? '').replace(/^Status/, '').replace(/_/g, ' ').replace(/([a-z])([A-Z])/g, '$1 $2')
+  .replace(/^Attack$/, 'ATK').replace(/^Defense$/, 'DEF').replace(/Max Hp/, 'Max HP').replace(/Critical Chance/, 'Crit rate').replace(/Dealt Damage/, 'Damage dealt').replace(/Received Damage/, 'Damage taken');
+const n = x => Math.round(Number(x) || 0).toLocaleString();
+function showLog(data) {
+  const names = {}, byName = {};
+  for (const u of data.units) {
+    const c = u.id.startsWith('F_') && byId[u.id.slice(2)];
+    names[u.id] = byName[u.name] = c ? c.en.name : (byId[enemies.find(e => `E_${e.id}` === u.id)?.asset]?.en.name || u.name);
+    u.character = names[u.id];
+  }
+  data.memoryCards = data.memories.map(id => ({ id, name: cardById[id] ? memName(cardById[id]) : String(id) }));
+  data.teamSlots = asked.slots;
+  logFile = data;
+  const who = x => esc(names[x] || byName[x] || x);
+  const hp = e => e.hp_after === undefined ? '' : ` → ${n(e.hp_after)}${e.max_hp || e.target_max_hp ? ` / ${n(e.max_hp || e.target_max_hp)}` : ''} HP`;
+  const skill = id => D.s[id]?.[0] || '';
+  let html = '<h3>Before turn 1</h3>', fired = '';
+  const line = (cls, text) => { html += `<div class="${cls}">${text}</div>`; };
+  for (const e of data.events) {
+    const from = who(e.attacker_name), to = who(e.target_name);
+    switch (e.type) {
+      case 'turn_start': html += `<h3>Turn ${e.turn}</h3>`; break;
+      case 'ps_trigger': fired = `${e.owner_name}|${e.skill_name}`; line('act', `${who(e.owner_name)}: passive <i>${esc(e.skill_name)}</i> fires`); break;
+      case 'skill_use':
+        if (fired !== `${e.caster_name}|${e.skill_name}`) line('act', `${who(e.caster_name)} uses <i>${esc(e.skill_name)}</i>${e.target_name ? ` on ${who(e.target_name)}` : ''}`);
+        fired = ''; break;
+      case 'skill_targets': if (e.targets?.length > 1) line('sub', `Targets: ${e.targets.map(who).join(', ')}`); break;
+      case 'damage': case 'add_damage': case 'enchant_damage': case 'hp_ratio_damage': case 'sub_unit_damage':
+        line('sub', `${e.attacker_name ? `${from} hits ` : ''}${to} for <b>${n(e.damage)}</b>${e.crit ? ' (crit)' : ''}${hp(e)}`); break;
+      case 'burn_damage': case 'poison_damage': case 'action_damage':
+        line('sub', `${to} takes <b>${n(e.damage)}</b> ${words(e.type.replace('_damage', ''))} damage${hp(e)}`); break;
+      case 'damage_link_transfer': line('sub', `${who(e.linker_name)} takes ${n(e.transfer_dmg)} shared damage from ${who(e.source_target_name)}${hp(e)}`); break;
+      case 'reflect_damage_transfer': line('sub', `${from} takes ${n(e.reflect_dmg)} reflected damage${hp(e)}`); break;
+      case 'heal': line('sub', `${who(e.source_name)} heals ${to} for ${n(e.amount)}${hp(e)}`); break;
+      case 'lifesteal': line('sub', `${who(e.source_name)} drains ${n(e.heal_amount)}${hp(e)}`); break;
+      case 'effect': {
+        const source = e.source.startsWith('memory_') ? 'a memory card' : [e.sourceUnit && who(e.sourceUnit), skill(e.sourceSkillId) && esc(skill(e.sourceSkillId))].filter(Boolean).join(' · ');
+        line('sub fx', `${who(e.unit_id || e.unit)} ${e.change === 'lost' ? 'loses' : e.change === 'gained' ? 'gains' : 'has changed'} ${e.kind} ${esc(words(e.effect))}${typeof e.value === 'number' && e.value ? ` ${Math.round(e.value * 100) / 100}` : ''}${source ? ` (${source})` : ''}`); break;
+      }
+      case 'shield_added': line('sub', `${who(e.unit_name)} gains a shield of ${n(e.amount)}`); break;
+      case 'debuff_blocked': line('sub fx', `${to} blocks ${esc(words(e.effect))}`); break;
+      case 'evade': line('sub', `${to || who(e.unit_name)} evades`); break;
+      case 'death': line('sub', `<b>${who(e.unit_name)} is defeated</b>`); break;
+      case 'tactical_exercise_stage_up': line('sub', `<b>${who(e.unit_name)} revives at stage ${e.stage}: ${n(e.new_hp)} HP</b>`); break;
+      case 'stunned': line('sub', `${who(e.unit_name)} is stunned`); break;
+      case 'frozen': line('sub', `${who(e.unit_name)} is frozen`); break;
+      case 'standby': line('sub fx', `${who(e.unit_name)} waits`); break;
+    }
+  }
+  const r = data.result, score = r.max;
+  html += `<h3>Result</h3><div>${score === undefined ? `${r.wins ? 'Win' : 'Not a win'} after ${r.turns} turn(s)` : `Score <b>${n(score)}</b>`}</div>`
+    + data.units.filter(u => u.side === 'ALLY').sort((a, b) => b.damageDealt - a.damageDealt).map(u => `<div class="sub">${who(u.id)}: ${n(u.damageDealt)} damage</div>`).join('');
+  $('log').innerHTML = html;
+  $('dl').hidden = false;
+  const differs = score !== undefined && asked.expect !== undefined && score !== asked.expect;
+  $('lognote').textContent = differs ? `Warning: the replay scored ${n(score)}, not ${n(asked.expect)}, so this log is not the exact best run.` : 'Best run of the last simulation.';
+}
+$('dl').onclick = () => {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(logFile, null, 1)], { type: 'application/json' }));
+  a.download = 'battle_simulation.json'; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+};
+
+// ---- blocks: remember order and open state; drag by the handle, within one column
+const cols = [$('left'), $('right')];
+const blocks = col => [...col.querySelectorAll(':scope > .block')];
+const standard = cols.map(col => blocks(col).map(b => [b.id, b.open]));
+const desktop = matchMedia('(min-width:901px) and (pointer:fine)');
+let moving = null;
+function saveLayout() {
+  try { localStorage.setItem('sim-layout', JSON.stringify(cols.map(col => blocks(col).map(b => [b.id, b.open])))); } catch {}
+}
+function applyLayout(layout) {
+  layout.forEach((list, i) => { for (const [id, open] of list || []) { const b = $(id); if (b?.parentElement === cols[i]) { cols[i].append(b); b.open = open; } } });
+}
+try { applyLayout(JSON.parse(localStorage.getItem('sim-layout')) || []); } catch {}
+for (const col of cols) {
+  col.addEventListener('toggle', saveLayout, true);
+  col.addEventListener('click', e => { if (e.target.closest('.grip')) e.preventDefault(); });
+  col.addEventListener('dragstart', e => {
+    if (!e.target.classList?.contains('grip')) return;
+    moving = e.target.closest('.block'); moving.classList.add('moving');
+    e.dataTransfer.setData('application/x-block', moving.id); e.dataTransfer.setDragImage(moving.querySelector('summary'), 10, 10);
+  });
+  col.addEventListener('dragover', e => {
+    if (!moving || moving.parentElement !== col) return;
+    e.preventDefault();
+    const next = blocks(col).find(b => b !== moving && !b.hidden && e.clientY < b.getBoundingClientRect().top + b.getBoundingClientRect().height / 2);
+    if (next !== moving.nextElementSibling) next ? col.insertBefore(moving, next) : col.append(moving);
+  });
+  col.addEventListener('drop', e => { if (moving) e.preventDefault(); });
+  col.addEventListener('dragend', () => { if (!moving) return; moving.classList.remove('moving'); moving = null; saveLayout(); });
+}
+// handles must be draggable before the mouse goes down, including the one edit() redraws
+const arm = () => document.querySelectorAll('.grip').forEach(g => { g.draggable = desktop.matches; });
+arm(); desktop.addEventListener('change', arm);
+new MutationObserver(arm).observe($('editor'), { childList: true });
+$('resetLayout').onclick = () => { applyLayout(standard); try { localStorage.removeItem('sim-layout'); } catch {} };
+
 $('stop').onclick = () => { stopped = true; $('status').textContent = 'Stopping…'; };
 </script>
 </body>
