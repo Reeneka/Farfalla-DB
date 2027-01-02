@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Exercise Simulator | FarfallaDB</title><link rel="icon" href="/favicon.png"><link rel="stylesheet" href="/style.css">
+<title>Battle Simulator | FarfallaDB</title><link rel="icon" href="/favicon.png"><link rel="stylesheet" href="/style.css">
 <style>
 main{max-width:none;margin:0;padding:12px 24px}
 .cols{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:18px;align-items:start}
@@ -32,7 +32,7 @@ button{padding:8px 16px;border-radius:999px;cursor:pointer;margin:4px 4px 0 0}
 #stop{background:#d64545;color:#fff;border:0}
 .block>summary{display:flex;align-items:center;gap:8px;cursor:pointer;list-style:none;font-size:1.05rem}
 .block>summary::-webkit-details-marker{display:none}
-.block>summary::after{content:"⌄";margin-left:auto;font-size:1.3rem;line-height:1}.block[open]>summary::after{content:"⌃"}
+.block>summary::after{content:"";margin:0 4px 0 auto;width:7px;height:7px;flex:none;border:solid currentColor;border-width:0 2px 2px 0;border-radius:1px;opacity:.6;transform:rotate(45deg);transition:transform .15s}.block[open]>summary::after{transform:rotate(225deg)}
 .block[open]>summary{margin-bottom:10px}.block.moving{opacity:.4}
 .grip{cursor:grab;opacity:.6;padding:0 4px}
 .col{min-width:0}
@@ -43,9 +43,9 @@ button{padding:8px 16px;border-radius:999px;cursor:pointer;margin:4px 4px 0 0}
 #foes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 .foe{border:1px solid #8886;border-radius:8px;padding:6px;min-height:64px;text-align:center;font-size:13px}
 </style></head><body><main>
-<p><a href="/characters">← Back to FarfallaDB</a></p><h1>Exercise Simulator</h1>
+<p><a href="/characters">← Back to FarfallaDB</a></p><h1>Battle Simulator</h1>
 <p>Battle engine: <a href="https://github.com/senjyou/Izanami-Lab">Izanami Lab</a> (MIT).</p>
-<p>The searching logic is still in the works and may not be perfect, so take the result of <b>Find a strong team</b> with a grain of salt.</p>
+<p>The searching logic is still in the works and may not be perfect, so take the result of <b>Find Characters</b>, <b>Find Memories</b> and <b>Which upgrades help?</b> with a grain of salt.</p>
 <details class="card"><summary>How to get your roster_capture.json (Windows, PC version of the game)</summary>
 <p><b>ONLY DO THIS IF YOU KNOW WHAT MITMPROXY IS</b><br>
 Also check the code on GitHub so you know what it is actually trying to do <a href="https://github.com/Reeneka/Farfalla-DB/blob/simulation/public/capture.ps1">HERE</a></p>
